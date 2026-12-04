@@ -132,6 +132,13 @@ window.SG_BARS_DATA = {
       signature: 'Espresso Martini & seasonal Menuzine classics',
       summary: 'Warm, welcoming cocktail institution inside Amara Hotel known for its magazine-style "menuzines" and impeccably executed classics. Named Best Bar in Singapore 2026, with co-founder Indra Kantono winning the Roku Industry Icon Award.',
       the50Url: 'https://www.the50.com/bars/best-in-the-world/the-list/jigger-pony.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/jiggerandpony/reservations/create/search/',
+        platform: 'SevenRooms',
+        phone: '+65 9621 1074',
+        website: 'https://www.jiggerandpony.com/',
+        note: 'Online reservations via SevenRooms; walk-ins welcome subject to availability'
+      },
       alcohol: {
         specialties: {
           gin: 'Signature dirty & seasonal martinis and house-crafted gin classics',
@@ -172,6 +179,14 @@ window.SG_BARS_DATA = {
       signature: 'Shiok (gin, sage, lemongrass, sandalwood)',
       summary: 'Singapore\'s heritage takes centre stage in progressive cocktails celebrating the Lion City\'s neighbourhoods, hawker flavours, and spice-trade history.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Nutmeg-and-Clove.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/nutmegandclove',
+        platform: 'SevenRooms',
+        phone: '+65 9389 9301',
+        email: 'hello@nutmegclove.com',
+        website: 'https://www.nutmegclove.com/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Singapore-botanical & spice-route gin signatures like Shiok',
@@ -211,6 +226,14 @@ window.SG_BARS_DATA = {
       signature: 'Minty Grasshopper & Pan-Asian comfort bites',
       summary: 'Music-led neighbourhood drinking den where resident DJs, glowing retro wood interiors, and classic-leaning cocktails come together seamlessly.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Offtrack.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/offtrack',
+        platform: 'SevenRooms',
+        phone: '+65 8748 0408',
+        email: 'hello@offtrack.sg',
+        website: 'https://www.offtrack.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           amaro: 'Bitter-sweet retro classics, Negronis & herbal digestifs',
@@ -250,6 +273,12 @@ window.SG_BARS_DATA = {
       signature: 'Respect The Martini (sake-spiked)',
       summary: 'Housed in the flagship Shangri-La Singapore, Origin Bar explores cultural collisions in travel-inspired cocktails served with refined hospitality.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Origin-Bar.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/originbar/reservations/create/search',
+        platform: 'SevenRooms',
+        phone: '+65 6213 4595',
+        note: 'Online reservations via SevenRooms (Shangri-La Singapore)'
+      },
       alcohol: {
         specialties: {
           rum: 'One of Singapore\'s standout curated rum & sugarcane spirit collections',
@@ -289,6 +318,14 @@ window.SG_BARS_DATA = {
       signature: 'Korean-influenced cocktails, fried chicken & bossam',
       summary: '2026 debutant from the Jigger & Pony Group helmed by Uno Jang — a loud, joyful celebration of Korean dining and drinking culture in a renovated shophouse.',
       the50Url: 'https://www.the50.com/bars/best-in-asia/list/1-50',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/bop/main-website',
+        platform: 'SevenRooms',
+        phone: '+65 8985 5876',
+        email: 'info@bartendersofpony.com',
+        website: 'https://bartendersofpony.com/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           sake: 'Artisanal Korean soju, makgeolli & rice-spirit cocktails',
@@ -327,6 +364,13 @@ window.SG_BARS_DATA = {
       signature: 'Playful nostalgic cocktails & supper-club plates',
       summary: 'Run by bartender Bannie Kang and chef Tryson Quek, blurring the lines between a modern stylish cocktail bar and a cool dining room with equal craft.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Side-Door.html',
+      reservation: {
+        url: 'https://reserve.oddle.me/en_SG/sidedoor',
+        platform: 'Oddle',
+        phone: '+65 8835 8389',
+        email: 'sidedoorsg@gmail.com',
+        note: 'Online reservations via Oddle'
+      },
       alcohol: {
         specialties: {
           gin: 'Culinary-led nostalgic gin & botanical cocktails by Bannie Kang',
@@ -366,6 +410,14 @@ window.SG_BARS_DATA = {
       signature: 'Tekka Market pineapple & masala alcoholic chai',
       summary: 'Vibrant, multi-sensory celebration of Singapore\'s Little India enclave sourcing every spice and produce item directly from nearby Tekka Market.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/The-Elephant-Room.html',
+      reservation: {
+        url: 'https://www.opentable.sg/r/the-elephant-room-reservations-singapore?restref=308435&lang=en-US',
+        platform: 'OpenTable',
+        phone: '+65 9111 5131',
+        email: 'info@theelephantroom.sg',
+        website: 'https://www.theelephantroom.sg/',
+        note: 'Online reservations via OpenTable; walk-ins welcome'
+      },
       alcohol: {
         specialties: {
           gin: 'Indian botanical & Tekka Market spice-distilled gin serves',
@@ -403,6 +455,14 @@ window.SG_BARS_DATA = {
       signature: 'Aging Mary (gochujang-cured tomato & fish stock)',
       summary: 'Pioneer of zero-waste philosophies and hyper-local Southeast Asian sourcing across multiple shophouse floors on Amoy Street.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Native.html',
+      reservation: {
+        url: 'https://www.opentable.sg/booking/restref/availability?rid=289922&lang=en-US&restRef=289922',
+        platform: 'OpenTable',
+        phone: '+65 8869 6520',
+        email: 'info@tribenative.com',
+        website: 'https://www.tribenative.com/',
+        note: 'Online reservations via OpenTable'
+      },
       alcohol: {
         specialties: {
           rum: 'Regional Southeast Asian craft rums & sugarcane distillates',
@@ -440,6 +500,15 @@ window.SG_BARS_DATA = {
       signature: 'Cat Bite Margarita (agave & rice spirit fusion)',
       summary: 'Cheeky Duxton spot celebrating a playful fusion of agave (tequila/mezcal) and Asian rice spirits (soju/sake/shochu) in crisp, lively drinks.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Cat-Bite-Club.html',
+      reservation: {
+        url: 'https://www.opentable.sg/r/cat-bite-club-reservations-singapore?restref=289883&lang=en-US',
+        platform: 'OpenTable',
+        phone: '+65 8190 6597',
+        whatsapp: '6581906597',
+        email: 'meow@catbiteclub.com',
+        website: 'https://catbiteclub.com/',
+        note: 'Online reservations via OpenTable'
+      },
       alcohol: {
         specialties: {
           tequila: '100+ artisanal tequilas, mezcals, raicilla & the Cat Bite Margarita',
@@ -476,6 +545,13 @@ window.SG_BARS_DATA = {
       signature: 'Produce-driven seasonal cocktails & small plates',
       summary: 'Buzzy hi-fi offshoot of beloved Le Bon Funk by chef Keirin Buck, pairing cosy living-room acoustics with masterfully executed seasonal drinks.',
       the50Url: 'https://www.the50.com/bars/best-in-asia/list/1-50',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/barbonfunk',
+        platform: 'SevenRooms',
+        phone: '+65 9621 6076',
+        website: 'https://www.bonfunk.com/reservations',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: 'Natural & low-intervention wines curated by the Le Bon Funk team',
@@ -513,6 +589,14 @@ window.SG_BARS_DATA = {
       signature: 'Impeccably balanced modern classics',
       summary: 'Dual-concept Amoy Street venue bridging a vibrant daytime coffee bar with a sultry, rock-and-roll cocktail lounge led by Jerrold Khoo.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Stay-Gold-Flamingo.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/staygoldflamingo/',
+        platform: 'SevenRooms',
+        phone: '+65 8876 7364',
+        email: 'reachout@staygoldflamingo.com',
+        website: 'https://www.staygoldflamingo.com/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           whisky: 'Bold rock-and-roll Old Fashioneds, Japanese whisky & bourbon serves',
@@ -551,6 +635,13 @@ window.SG_BARS_DATA = {
       signature: 'ATLAS Martini & 1,300-bottle Gin Tower',
       summary: 'Roaring Twenties Art Deco gin palace inside Parkview Square boasting one of the world\'s finest gin and vintage champagne collections.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Atlas.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/atlassg/',
+        platform: 'SevenRooms',
+        phone: '+65 6396 4466',
+        website: 'https://atlasbar.sg/',
+        note: 'Online reservations via SevenRooms (advance booking recommended)'
+      },
       alcohol: {
         specialties: {
           gin: '1,300+ bottle Art Deco Gin Tower & legendary ATLAS Martini',
@@ -589,6 +680,14 @@ window.SG_BARS_DATA = {
       signature: 'Jellyfish Martini & futurist low-impact cocktails',
       summary: 'Sustainable gastrobar championing futurist drinking with bold, eco-conscious ingredients — crowned World\'s Best Bar at the 2026 Spirited Awards.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Fura.html',
+      reservation: {
+        url: 'https://book.bistrochat.com/fura',
+        platform: 'Bistrochat',
+        phone: '+65 8406 8899',
+        email: 'hi@fura.com.sg',
+        website: 'https://www.fura.space/',
+        note: 'Online reservations via Bistrochat'
+      },
       alcohol: {
         specialties: {
           gin: 'Avant-garde savoury martinis like the Jellyfish Martini',
@@ -626,6 +725,13 @@ window.SG_BARS_DATA = {
       signature: 'Solera-aged Negroni & rickhouse barrel-aged classics',
       summary: 'New York\'s golden age of cocktails alive at Conrad Singapore Orchard, featuring the world\'s first in-hotel barrel-aging rickhouse.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Manhattan.html',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/manhattan',
+        platform: 'Chope',
+        phone: '+65 6725 3377',
+        email: 'SINOD.Manhattan@ConradHotels.com',
+        note: 'Online reservations via Chope (Conrad Singapore Orchard)'
+      },
       alcohol: {
         specialties: {
           whisky: 'World\'s first in-hotel rickhouse: rare American bourbon, rye & barrel-aged Manhattans',
@@ -664,6 +770,13 @@ window.SG_BARS_DATA = {
       signature: 'Weekly-rotating 6-drink menu',
       summary: 'Cult-classic neighbourhood bar hand-built by its founders, serving an inventive six-cocktail menu that rotates every single week.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Sago-House.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/sagohousesingapore',
+        platform: 'SevenRooms',
+        phone: '+65 8233 9810',
+        email: 'team@sagohouse.sg',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Inventive weekly-rotating highballs & craft gin riffs',
@@ -702,6 +815,13 @@ window.SG_BARS_DATA = {
       signature: 'Spirited US-style cocktails & truffle mac \'n\' cheese',
       summary: 'Pioneer of Singapore\'s modern craft cocktail movement behind an unmarked shophouse door, celebrated for spirited US-style cocktails.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/28-Hongkong-Street.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/28hongkongstreet',
+        platform: 'SevenRooms',
+        phone: '+65 8318 0328',
+        email: 'Findus@28hks.com',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           whisky: 'Deep American bourbon, rye & spirited US-style craft cocktails',
@@ -740,6 +860,12 @@ window.SG_BARS_DATA = {
       signature: 'Echoes of Singapore skyline cocktails',
       summary: 'Floor-to-ceiling Marina Bay skyline views paired with a narrative cocktail menu celebrating the stories that shaped Singapore.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/MO-Bar.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/mosinmobar',
+        platform: 'SevenRooms',
+        phone: '+65 6885 3500',
+        note: 'Online reservations via SevenRooms (Mandarin Oriental Singapore)'
+      },
       alcohol: {
         specialties: {
           gin: 'Singapore-storytelling botanical gin signatures with Marina Bay views',
@@ -778,6 +904,14 @@ window.SG_BARS_DATA = {
       signature: 'Neo-futurist Edward Hopper-inspired serves',
       summary: 'Compact, design-forward neo-noir cocktail bar inspired by Edward Hopper\'s Nighthawks with sharp, conceptual serves.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Night-Hawk.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 9666 0928',
+        email: 'hello@nighthawkbar.sg',
+        website: 'https://www.nighthawk.sg/',
+        note: 'Walk-ins only — no online reservations. Call ahead to check seat availability before arrival.'
+      },
       alcohol: {
         specialties: {
           whisky: 'Spirit-forward neo-noir bourbon, rye & smoky Scotch creations',
@@ -815,6 +949,13 @@ window.SG_BARS_DATA = {
       signature: 'The Last Word & Japanese-leaning classics',
       summary: 'Sophisticated upstairs sanctuary right above Nutmeg & Clove dedicated to refined, deceptively simple classic cocktails.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Last-Word.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/lastword',
+        platform: 'SevenRooms',
+        email: 'lastword@nutmegclove.com',
+        website: 'https://www.lastword.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Masterful The Last Word, frozen martinis & precision gin classics',
@@ -853,6 +994,14 @@ window.SG_BARS_DATA = {
       signature: 'Swinging Sixties liquid history cocktails',
       summary: 'Plush Ritz-Carlton lounge steeped in 1960s nostalgia, celebrating cultural milestones across Singapore, the UK, the US, and Italy.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Republic.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/experiences/ritzcarltonmilleniasingapore?venues=republicsinrz',
+        platform: 'SevenRooms',
+        phone: '+65 6434 5288',
+        email: 'rc.sinrz.republic@ritzcarlton.com',
+        website: 'https://www.republicbar.com.sg/',
+        note: 'Online reservations via SevenRooms (The Ritz-Carlton, Millenia)'
+      },
       alcohol: {
         specialties: {
           champagne: 'Luxury Ritz-Carlton prestige cuvée & vintage champagne service',
@@ -891,6 +1040,12 @@ window.SG_BARS_DATA = {
       signature: 'Vesper Martini & Wagyu Katsu Sando',
       summary: 'Mid-century Japanese Ginza-inspired lounge from the Jigger & Pony Group known for crisp, stripped-back drinks and decadent sandos.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Live-Twice.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/livetwice/main-website',
+        platform: 'SevenRooms',
+        phone: '+65 9011 8304',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Silky Vesper Martini & Japanese-craft gin classics',
@@ -929,6 +1084,12 @@ window.SG_BARS_DATA = {
       signature: 'The Gibson with three house-pickled garnishes',
       summary: 'Welcoming second-floor shophouse bar pouring elevated classics with subtle Asian culinary twists alongside fresh oysters.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Gibson.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/gibsonsg',
+        platform: 'SevenRooms',
+        phone: '+65 9114 8385',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Signature Gibson Martini with three house-pickled garnishes',
@@ -967,6 +1128,14 @@ window.SG_BARS_DATA = {
       signature: 'Bespoke Ginza classics & rare sherry/Calvados',
       summary: 'Authentic Japanese Ginza-style parlour by Daiki Kanetaka where cocktails are individually crafted to match your mood and palate.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/D-Bespoke.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 8512 7767',
+        email: 'reservations@dbespoke.sg',
+        website: 'https://dbespoke.sg/',
+        note: 'No online booking portal — reserve directly by phone or email for Ginza-style counter seating.'
+      },
       alcohol: {
         specialties: {
           cognac: 'Unrivalled library of vintage Sherry, Calvados, Armagnac & Cognac',
@@ -1004,6 +1173,12 @@ window.SG_BARS_DATA = {
       signature: 'Amelia, Mata Hari & bone marrow poppers',
       summary: 'Supercool New York speakeasy transplant hidden behind a neon Psychic sign, famed for lively hospitality and bold cocktails.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Employees-Only-Singapore.html',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/employees-only-singapore',
+        platform: 'Chope',
+        phone: '+65 6221 7357',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: 'NYC-style Manhattan, rye & bourbon classics',
@@ -1042,6 +1217,14 @@ window.SG_BARS_DATA = {
       signature: 'Solera-aged & cask-finished spirits',
       summary: 'Clandestine Orchard speakeasy behind an unmarked matte-black door showcasing a vast library of solera-aged and cask-finished spirits.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/The-Other-Room.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/theotherroom',
+        platform: 'SevenRooms',
+        phone: '+65 8300 6085',
+        email: 'reservations@theotherroom.com.sg',
+        website: 'https://www.theotherroom.com.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           whisky: '400+ in-house cask-finished & solera-aged whiskies & smoked classics',
@@ -1079,6 +1262,13 @@ window.SG_BARS_DATA = {
       signature: 'Precision Japanese classics & bespoke serves',
       summary: 'Intimate tribute to Ginza bar craftsmanship tucked above Telok Ayer Street with understated elegance and razor-sharp classics.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Shin-Gi-Tai.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 9477 8755',
+        whatsapp: '6594778755',
+        note: 'No online booking page — call or WhatsApp ahead for intimate second-floor counter seating.'
+      },
       alcohol: {
         specialties: {
           gin: 'Razor-sharp Ginza martinis & bespoke botanical classics',
@@ -1116,6 +1306,15 @@ window.SG_BARS_DATA = {
       signature: '10-seat authentic Japanese counter-bar classics',
       summary: 'Secret 10-seat Japanese cocktail sanctuary hidden behind a discreet door on Scotts Road offering serene counter-bar craft.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/The-Bar-Kakure.html',
+      reservation: {
+        url: 'https://www.tablecheck.com/en/the-bar-kakure/reserve/landing',
+        platform: 'TableCheck',
+        phone: '+65 9061 6109',
+        whatsapp: '6590616109',
+        email: 'info@thebarkakure.com',
+        website: 'https://thebarkakure.com/',
+        note: 'Online reservations via TableCheck (10-seat counter, max 3 guests)'
+      },
       alcohol: {
         specialties: {
           whisky: 'Rare Japanese whiskies (Yamazaki, Hakushu, Chichibu) & hand-carved ice pours',
@@ -1152,6 +1351,14 @@ window.SG_BARS_DATA = {
       signature: 'Garden-to-glass botanical cocktails & tapas',
       summary: 'Innovative Fairmont hotel bar blending progressive mixology, an in-house herb garden, and curated modern tapas.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Anti-dote.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/antidote/reservations/create/search',
+        platform: 'SevenRooms',
+        phone: '+65 6431 6156',
+        email: 'dining.singapore@fairmont.com',
+        website: 'https://www.antidotebar.sg/',
+        note: 'Online reservations via SevenRooms (Fairmont Singapore)'
+      },
       alcohol: {
         specialties: {
           gin: 'Garden-to-glass herb-garden botanical gin cocktails',
@@ -1189,6 +1396,13 @@ window.SG_BARS_DATA = {
       signature: 'Rare Japanese shochu highballs & vinyl acoustics',
       summary: 'Vinyl listening bar and shochu hideaway by Daiki Kanetaka marrying warm analog records with rare Japanese craft spirits.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/RPM-by-D-Bespoke.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 8359 1334',
+        email: 'reservations@dbespoke.sg',
+        note: 'No online booking portal — call or email to reserve a table; walk-ins also welcome.'
+      },
       alcohol: {
         specialties: {
           sake: 'Singapore\'s premier rare Japanese shochu, awamori & artisanal sake library'
@@ -1224,6 +1438,14 @@ window.SG_BARS_DATA = {
       signature: 'Southeast Asian botanical cocktails & terrace',
       summary: 'Lavish botanical playground at Four Seasons Hotel Singapore with an alfresco garden terrace and regional botanical drinks.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/One-Ninety.html',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/one-ninety-bar',
+        platform: 'Chope',
+        phone: '+65 6831 7653',
+        whatsapp: '6594553466',
+        email: 'dining.singapore@fourseasons.com',
+        note: 'Online reservations via Chope (Four Seasons Hotel Singapore)'
+      },
       alcohol: {
         specialties: {
           gin: 'Southeast Asian botanical & garden-terrace gin cocktails',
@@ -1261,6 +1483,14 @@ window.SG_BARS_DATA = {
       signature: 'Homemade Japanese-infused cocktails & izakaya',
       summary: 'High-energy modern Japanese izakaya and cocktail bar on Carpenter Street driven by house-made Japanese ingredients.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Neon-Pigeon.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/neonpigeon',
+        platform: 'SevenRooms',
+        phone: '+65 3129 7551',
+        email: 'info@neonpigeonsg.com',
+        website: 'https://www.neonpigeonsg.com/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           sake: 'Curated modern izakaya sake flights, umeshu & yuzu-infused cocktails',
@@ -1298,6 +1528,13 @@ window.SG_BARS_DATA = {
       signature: 'Love You Long Time & infinity pool skyline serves',
       summary: 'Chic open-air lounge on Level 57 of Marina Bay Sands overlooking the infinity pool and sweeping city skyline.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Spago-Bar-and-Lounge.html',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/spago-bar-lounge',
+        platform: 'Chope',
+        phone: '+65 6688 9955',
+        website: 'https://www.marinabaysands.com/restaurants/spago-bar-and-lounge.html',
+        note: 'Online reservations via Chope (Marina Bay Sands Level 57)'
+      },
       alcohol: {
         specialties: {
           champagne: 'Infinity-poolside prestige champagne & sunset bubbles',
@@ -1336,6 +1573,13 @@ window.SG_BARS_DATA = {
       signature: 'Skyline sunset cocktails & 360° bay views',
       summary: 'Iconic Marina Bay Sands rooftop skybar offering sweeping 360-degree views across Marina Bay and the Singapore Strait.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Ce-La-Vi.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/celavisingapore/',
+        platform: 'SevenRooms',
+        email: 'reservation-sg@celavi.com',
+        website: 'https://sg.celavi.com/',
+        note: 'Online reservations via SevenRooms (Marina Bay Sands SkyPark)'
+      },
       alcohol: {
         specialties: {
           champagne: 'Iconic 360° skyline champagne bottle service & sunset flutes',
@@ -1374,6 +1618,14 @@ window.SG_BARS_DATA = {
       signature: 'Literary-inspired artisanal cocktails & vintages',
       summary: 'Intimate brass-and-marble tribute to Raffles Singapore\'s famous literary guests, pouring bespoke classics and rare champagnes.',
       the50Url: 'https://www.the50.com/discovery/Establishments/Singapore/Singapore/Writers-Bar.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/writersbar/writers-bar-rafflesbrandsite',
+        platform: 'SevenRooms',
+        phone: '+65 6412 1816',
+        email: 'singapore@raffles.com',
+        website: 'https://www.raffles.com/singapore/dining/writers-bar/',
+        note: 'Online reservations via SevenRooms (Raffles Singapore)'
+      },
       alcohol: {
         specialties: {
           champagne: 'Billecart-Salmon & rare grand marque vintage champagnes at Raffles',
@@ -1413,6 +1665,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 4pm – 12am',
       signature: 'Rare grower champagnes by the glass & oysters',
       summary: 'Singapore\'s dedicated temple to grower and prestige cuvée champagne by sommelier Yeo Xi Yang, featuring a 200+ bottle champagne vault and warm, unpretentious counter hospitality.',
+      reservation: {
+        url: 'https://www.tablecheck.com/en/convivial-champagne-bar/reserve/',
+        platform: 'TableCheck',
+        phone: '+65 8076 5674',
+        website: 'https://www.convivial.com.sg/',
+        note: 'Online reservations via TableCheck'
+      },
       alcohol: {
         specialties: {
           champagne: '200+ grower, blanc de blancs & prestige cuvée champagnes by glass & bottle',
@@ -1447,6 +1706,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5pm – 1am',
       signature: '1,000+ label wine vault, grower champagne & late-night vinyl',
       summary: 'Sultry, design-forward wine room and music lounge tucked inside Mondrian Duxton, housing an expansive walk-in cellar alongside sharp classics and late-night bites.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/temper/reservations/create/search/',
+        platform: 'SevenRooms',
+        phone: '+65 9722 1253',
+        email: 'enquiries@temper.sg',
+        website: 'https://www.temper.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: '1,000+ label walk-in wine vault spanning Burgundy, Piedmont & New World gems',
@@ -1483,6 +1750,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 6pm – 12am',
       signature: 'Walk-in wine cellar & Coravin fine pours by the glass',
       summary: 'Beloved Duxton Hill wine institution where approachable sommeliers guide guests through a vast walk-in cellar of rare Old World and boutique wines by glass or bottle.',
+      reservation: {
+        url: 'https://inline.app/booking/-Mx2H7DoCURQ_XD4kR6B:inline-live-2/-Mx2H7kCPsVsJwVxoN15?language=en',
+        platform: 'Inline',
+        phone: '+65 9022 0141',
+        website: 'https://praelum.com.sg/',
+        note: 'Online reservations via Inline'
+      },
       alcohol: {
         specialties: {
           wine: '1,000+ bottle walk-in cellar with Coravin fine Burgundy, Bordeaux & Piedmont pours',
@@ -1517,6 +1791,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5:30pm – 12am',
       signature: 'Singapore\'s first rooftop spritz bar & panoramic bay views',
       summary: 'Perched 19 floors above Collyer Quay with uninterrupted Marina Bay views, boasting Singapore\'s first dedicated rooftop spritz bar and a powerhouse champagne & wine cellar.',
+      reservation: {
+        url: 'https://www.tablecheck.com/en/shops/vue/reserve',
+        platform: 'TableCheck',
+        phone: '+65 8879 0923',
+        whatsapp: '6588790923',
+        email: 'dining@vue.com.sg',
+        website: 'https://www.vue.com.sg/',
+        note: 'Online reservations via TableCheck'
+      },
       alcohol: {
         specialties: {
           amaro: 'Singapore\'s first rooftop Spritz bar: bespoke Aperol, Campari & botanical spritzes',
@@ -1553,6 +1836,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Open until 11:50pm',
       signature: 'French organic wines, champagne & Parisian craft cocktails',
       summary: 'Chic, sunlit Club Street French social house seamlessly shifting from daytime café to buzzing evening wine and champagne bar with over 3,900 glowing reviews.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/mercimarcelclubstreet',
+        platform: 'SevenRooms',
+        website: 'https://mercimarcelgroup.com/merci-marcel/club-street-singapore/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: 'Curated French organic, biodynamic & natural wines by the glass',
@@ -1590,6 +1879,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Open until 1am',
       signature: 'Spanish Rioja, Cava, house sangria & late-night tapas',
       summary: 'Lively subterranean Spanish wine lounge inside historic CHIJMES pouring Old World Spanish and European bottles, crisp Cava, and sizzling late-night tapas until 1am.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/thewinerychijmes',
+        platform: 'SevenRooms',
+        phone: '+65 8388 8850',
+        whatsapp: '6583888850',
+        website: 'https://thewinery.com.sg/locations/chijmes',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: 'Extensive Spanish Rioja, Ribera del Duero, European wines & house sangria',
@@ -1626,6 +1923,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 11:30am – 11pm',
       signature: 'All-Italian wines, Franciacorta & Roman rooftop spritzes',
       summary: 'Breezy seventh-floor Southern Italian rooftop bar above Marina Bay pouring an all-Italian list of Franciacorta, Prosecco, coastal wines, and spritzes amidst lush garden terraces.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/sospiri/reservations/create/search/',
+        platform: 'SevenRooms',
+        phone: '+65 9478 0906',
+        email: 'book@sospiri.sg',
+        website: 'https://www.sospiri.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: 'All-Italian cellar celebrating Southern Italian reds, Etna whites & Barolo',
@@ -1663,6 +1968,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · until 10pm',
       signature: 'Mediterranean wine list & 40th-floor olive-tree terrace cocktails',
       summary: 'Soaring 40 floors above Raffles Place with a 100-year-old olive tree on its open-air sky terrace, pairing Mediterranean wines and champagne with panoramic CBD sunset views.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/artemissg/reservations/create/search',
+        platform: 'SevenRooms',
+        phone: '+65 9850 7954',
+        whatsapp: '6598507954',
+        website: 'https://artemisgrill.com.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           wine: 'Mediterranean Old World wine vault spanning France, Italy, Spain & Greece',
@@ -1701,6 +2014,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5pm – 12am',
       signature: 'Rare closed-distillery Scotch, Samaroli bottlings & vinyl',
       summary: 'The beloved reincarnation of cult whisky haven The Swan Song — an eclectic, soulful whisky and vinyl parlour pouring ghost-distillery Scotch, single-barrel bourbons, and crisp Guinness.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 9172 7081',
+        whatsapp: '6591727081',
+        website: 'http://www.theswansong.com.sg/',
+        note: 'No online booking portal — call or WhatsApp ahead for intimate whisky bar seating.'
+      },
       alcohol: {
         specialties: {
           whisky: 'Legendary vintage Scotch (Port Ellen, Brora, Samaroli), independent bottlings & single-barrel bourbon'
@@ -1736,6 +2057,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5pm – 2am',
       signature: '500+ rare whiskies & global dram tasting flights',
       summary: 'Singapore\'s highest-reviewed grand whisky lounge at 80 Middle Road, pouring over 500 rare Scotch, Japanese, and world whiskies alongside inventive whisky-led cocktails.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/quaich-bar-wanderlust',
+        platform: 'Chope',
+        phone: '+65 6825 1045',
+        whatsapp: '6581813832',
+        email: 'wanderlust@whiskystore.com.sg',
+        website: 'https://quaichbar.com.sg/quaich-bar-wanderlust/',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: '500+ single malt Scotch, rare Japanese whisky, bourbon & bespoke tasting flights'
@@ -1772,6 +2102,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 5pm – 2am',
       signature: 'Singapore\'s original 2007 whisky bar with 500+ drams',
       summary: 'Established in 2007 as Singapore\'s pioneering dedicated whisky bar along the river, offering 500+ boutique, vintage, and single-cask drams guided by seasoned whisky specialists.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/quaich-bar-waterfront-plaza',
+        platform: 'Chope',
+        phone: '+65 8181 3832',
+        whatsapp: '6581813832',
+        email: 'clair@whiskystore.com.sg',
+        website: 'https://quaichbar.com.sg/quaich-bar-collector/',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: '500+ boutique Scotch, Japanese whisky, Islay malts & vintage collector drams'
@@ -1807,6 +2146,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5pm – 12am',
       signature: 'Cask-strength independent whisky bottlings & bespoke flights',
       summary: 'Cozy upstairs sanctuary on Amoy Street dedicated to unchillfiltered, natural-colour independent single-cask whiskies — including the bar\'s own house single-cask bottlings.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-single-cask',
+        platform: 'Chope',
+        phone: '+65 8877 9072',
+        email: 'events@thesinglecask.sg',
+        website: 'https://www.thesinglecask.sg/',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: '400+ cask-strength independent bottlings, Scotch single malts & house single-cask releases'
@@ -1842,6 +2189,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Wed–Mon · 5pm – 1am',
       signature: '1,000+ vintage Scotch, Japanese whisky & rare Caroni rums',
       summary: 'Asia\'s most storied fine-and-rare spirits institution, now shining at Capitol Singapore with over 1,000 museum-grade bottles of vintage Scotch, Japanese whisky, Caroni rum, and antique cognac.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-auld-alliance',
+        platform: 'Chope',
+        phone: '+65 6337 2201',
+        website: 'https://theauldalliance.myshopify.com/',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: '1,000+ bottle library of antique Scotch, rare Japanese whisky & exclusive house bottlings',
@@ -1877,6 +2231,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 4pm – 12am',
       signature: '700+ curated whiskies & plush velvet library lounge',
       summary: 'Plush leather-and-velvet bespoke whisky library tucked on Level 2 of Palais Renaissance, boasting 700+ rare malts, Japanese whiskies, and hand-crafted spirit-forward classics.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-writing-club',
+        platform: 'Chope',
+        phone: '+65 9362 8626',
+        email: 'reservation@thewritingclub.com.sg',
+        website: 'https://thewritingclub.com.sg/',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           whisky: '700+ hand-picked single malt Scotch, rare Japanese whiskies, bourbon & rye'
@@ -1912,6 +2274,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Fri · 4pm – 11pm',
       signature: 'Backlit whisky wall of 400+ Scotch & Japanese malts',
       summary: 'Sleek, intimate weekday whisky sanctuary at Marina Square favoured by CBD executives for its 400+ backlit bottle collection, fair dram pricing, and calm dark-wood ambiance.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 9622 2869',
+        whatsapp: '6584944714',
+        website: 'https://www.malts.com.sg/',
+        note: 'No online booking portal — reserve via WhatsApp or call the bar directly (Mon–Fri evenings).'
+      },
       alcohol: {
         specialties: {
           whisky: '400+ single malt Scotch, Japanese whiskies & guided dram flights'
@@ -1948,6 +2318,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 5pm – 12am',
       signature: 'Japanese-craft cocktails, rare sake & Suntory highballs',
       summary: 'Hugely beloved 4.9★ Japanese bar above North Canal Road (1,500+ reviews), marrying Tokyo izakaya warmth with razor-sharp Japanese whisky highballs, craft sake, and signature cocktails.',
+      reservation: {
+        url: 'https://shakoba.oddle.me/en_SG/reservations',
+        platform: 'Oddle',
+        website: 'https://www.shakoba.com.sg/',
+        note: 'Online reservations via Oddle'
+      },
       alcohol: {
         specialties: {
           sake: 'Curated boutique Japanese sake, shochu & seasonal umeshu pours',
@@ -1984,6 +2360,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 5pm – 11:30pm',
       signature: 'Small-batch artisanal sake behind a tiny Alice-in-Wonderland door',
       summary: 'Duck through a whimsical half-height door at UE Square into this charismatic Japanese sake counter serving rare artisanal nihonshu, inventive sake pairings, and stellar izakaya bites.',
+      reservation: {
+        url: 'https://inline.app/booking/mobomoga/uesquare',
+        platform: 'Inline',
+        phone: '+65 6219 3430',
+        note: 'Online reservations via Inline'
+      },
       alcohol: {
         specialties: {
           sake: 'Rare artisanal small-batch junmai, daiginjo sake & seasonal Japanese shochu'
@@ -2018,6 +2400,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 5pm – 11pm',
       signature: '100+ Japanese umeshu plum wines behind fake vending machines',
       summary: 'Push through a glowing wall of retro Japanese vending machines at Fortune Centre to uncover Singapore\'s largest collection of 100+ artisanal umeshu (plum wines), yuzu highballs, and playful izakaya plates.',
+      reservation: {
+        url: 'https://inline.app/booking/-NkFHwdek3ed1NEGuscy:inline-live-3/-NkFHwq_ku0lznwAbtPC?language=en',
+        platform: 'Inline',
+        phone: '+65 8897 4575',
+        note: 'Online reservations via Inline'
+      },
       alcohol: {
         specialties: {
           sake: 'Singapore\'s largest collection of 100+ artisanal Japanese umeshu, plum wines & craft sake'
@@ -2053,6 +2441,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 6pm – 11pm',
       signature: 'Exclusive seasonal micro-brewery sake flights direct from Japan',
       summary: 'Warm timber sake hideout on South Bridge Road dedicated to ultra-fresh, unpasteurised micro-brewery sakes air-flown directly from independent Japanese kura.',
+      reservation: {
+        url: 'https://tableagent.com/singapore/sakemaru-artisan-sake-hideout/',
+        platform: 'TableAgent',
+        phone: '+65 6513 2789',
+        whatsapp: '6593700811',
+        website: 'https://sg.sakemaru.me/pages/hideout',
+        note: 'Online reservations via TableAgent'
+      },
       alcohol: {
         specialties: {
           sake: 'Direct-from-Japan micro-brewery junmai daiginjo, nama-sake & guided tasting flights'
@@ -2088,6 +2484,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 2am',
       signature: 'Intimate 15-seat Asian-spirit forward modern classics',
       summary: 'A serene, unmarked 15-seat wooden sanctuary tucked on Level 2 of InterContinental Robertson Quay, earning a spotless 5.0★ rating for its refined Asian-spirit-forward cocktails.',
+      reservation: {
+        url: 'https://inline.app/booking/CODA/rsv',
+        platform: 'Inline',
+        phone: '+65 8690 0910',
+        website: 'https://www.barcoda.asia/',
+        note: 'Online reservations via Inline'
+      },
       alcohol: {
         specialties: {
           whisky: 'Asian craft whiskies & spirit-forward stirred classics',
@@ -2124,6 +2527,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sun · 7pm – 1am',
       signature: 'Daily-changing bespoke Tanglin Gin & Asian culinary infusions',
       summary: 'Secret apothecary-like gin laboratory hidden upstairs inside The Spiffy Dapper, lined with jars of experimental Asian infusions where bartenders craft bespoke drinks to your palate.',
+      reservation: {
+        url: 'https://reserve.oddle.me/orientalelixir',
+        platform: 'Oddle',
+        phone: '+65 8949 1466',
+        website: 'https://orientalelixir.com/',
+        note: 'Online reservations via Oddle'
+      },
       alcohol: {
         specialties: {
           gin: 'House-infused Tanglin Gin laboratory with rotating daily experimental creations'
@@ -2159,6 +2569,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sun · 6pm – 1am',
       signature: 'Yuzu Cucumber Smash, Bitter Ume & Ginza-precision classics',
       summary: 'Effortlessly cool 2026 Hongkong Street opening by veteran bartender Gavin Teverasan, marrying warm Japanese towel hospitality and Ginza precision with bright, playful flavours.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/bar-middle',
+        platform: 'Chope',
+        phone: '+65 8814 3572',
+        note: 'Online reservations via Chope'
+      },
       alcohol: {
         specialties: {
           gin: 'Razor-sharp Japanese-style gin smashes, shiso martinis & classics',
@@ -2195,6 +2611,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 5pm – 1am',
       signature: 'Singapore bird-inspired theatrical cocktails',
       summary: 'Glamorous destination cocktail bar inside Pan Pacific Singapore celebrating Singapore\'s native birdlife through vivid, botanical cocktails and warm Art Deco styling.',
+      reservation: {
+        url: 'https://www.tablecheck.com/en/pan-pacific-singapore-plume/reserve/landing',
+        platform: 'TableCheck',
+        phone: '+65 9459 7165',
+        email: 'plume.ppsin@panpacific.com',
+        note: 'Online reservations via TableCheck (Pan Pacific Singapore)'
+      },
       alcohol: {
         specialties: {
           gin: 'Botanical bird-inspired gin signatures & theatrical hotel serves',
@@ -2231,6 +2654,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Wed–Sun · until 3am',
       signature: 'Sub-zero percolated cocktails & late-night Orchard glamour',
       summary: 'Hidden behind a passcode-protected doorway inside voco Orchard, Dario Knox\'s velvet-draped 37-seat cabaret speakeasy wows guests with fire-and-ice percolated cocktails until 3am.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-backdrop',
+        platform: 'Chope',
+        phone: '+65 9645 4780',
+        website: 'https://www.thebackdrop.sg/',
+        note: 'Online reservations via Chope only; walk-ins also welcome'
+      },
       alcohol: {
         specialties: {
           whisky: 'Open-flame percolated whisky signatures & rare late-night drams',
@@ -2267,6 +2697,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 2am',
       signature: 'Bespoke freezing-cold martinis & late-night Tanglin lounge',
       summary: 'Sleek 2026 Tanglin cocktail club devoted to the art of the sub-zero Martini — from bone-dry gin and dirty olive pours to espresso and Vesper variations served in frosted stemware.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-singapore-martini-club',
+        platform: 'Chope',
+        phone: '+65 9550 8080',
+        email: 'events@thesingaporemartiniclub.sg',
+        website: 'https://www.thesingaporemartiniclub.sg/',
+        note: 'Online reservations via Chope; walk-ins welcome'
+      },
       alcohol: {
         specialties: {
           gin: 'Dedicated menu of sub-zero dry, dirty, Gibson & botanical gin Martinis',
@@ -2303,6 +2741,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 4pm – 12am',
       signature: 'Experimental pantry cocktails & elevated bar food',
       summary: 'Warm brick-lined shophouse bar on Neil Road beloved for inventive house-tinctured cocktails, legendary bar burgers, and genuine neighbourhood hospitality from 4pm.',
+      reservation: {
+        url: 'https://www.chope.co/singapore-restaurants/restaurant/the-store-sg',
+        platform: 'Chope',
+        phone: '+65 8731 1883',
+        whatsapp: '6587311883',
+        email: 'hello@thestoresg.com',
+        website: 'https://www.thestoresg.com/',
+        note: 'Online reservations via Chope or WhatsApp'
+      },
       alcohol: {
         specialties: {
           gin: 'Pantry-infused botanical gin & savoury craft cocktails',
@@ -2340,6 +2787,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 11:30pm',
       signature: 'Curated rare independent spirits & sensory house cocktails',
       summary: 'Buzzy 2026 Neil Road opening opposite Maxwell MRT — an intimate 26-seat cocktail playground and independent spirits bottle shop glowing with warm sculptural curves.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/histranger/reservations/create/search/',
+        platform: 'SevenRooms',
+        website: 'https://www.histranger-sg.com/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           gin: 'Independent craft gins & bright sensory house serves',
@@ -2376,6 +2829,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · 6pm – 12am',
       signature: 'Approachable Asian-twist cocktails & Purvis Street charm',
       summary: 'Cosy, warmly lit gem on Purvis Street steps from Nutmeg & Clove, lauded for friendly counter banter and imaginative cocktails built around familiar Asian flavours.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 8221 1250',
+        whatsapp: '6582211250',
+        email: 'contact@hotelnuveheritage.com',
+        website: 'https://www.hotelnuveheritage.com/dimple/',
+        note: 'Walk-ins primarily — no online booking page. Call or WhatsApp to check table availability.'
+      },
       alcohol: {
         specialties: {
           gin: 'Approachable Asian-botanical gin sours & sparkling highballs',
@@ -2412,6 +2874,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 6pm – 12am',
       signature: 'Punchy craft cocktails, natural wines & sourdough pies',
       summary: 'No-ego Duxton Road favourite pairing leopard-spotted sourdough pizzas with seriously good, bartender-driven cocktails, cold Negronis, and breezy energy every night of the week.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@puffyboispizzas',
+        instagramUrl: 'https://www.instagram.com/puffyboispizzas/',
+        website: 'https://www.puffybois.com/',
+        note: 'Walk-ins always welcome — reservations are handled via Instagram DM (@puffyboispizzas).'
+      },
       alcohol: {
         specialties: {
           amaro: 'Crisp aperitivo spritzes, house Negronis & pizza-pairing bitters',
@@ -2449,6 +2919,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 12am',
       signature: 'Nostalgic hip-hop & cartoon-inspired cocktails behind the red door',
       summary: 'Up a staircase behind an unmarked red door with a goose decal on Stanley Street, Sago House alumni pour whimsical, deliciously balanced cocktails inspired by hip-hop and 90s cartoons.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 8618 3424',
+        whatsapp: '6586183424',
+        note: 'No online booking portal — message on WhatsApp or call ahead to reserve (Tue–Sat 6pm–12am).'
+      },
       alcohol: {
         specialties: {
           gin: 'Playful milk-clarified & nostalgic gin creations (Cereal Killers, Gin & Juice)',
@@ -2485,6 +2962,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 4pm – 12am',
       signature: 'Rotating indie craft beer taps & funky natural wines',
       summary: 'Laid-back upstairs shophouse hangout opposite Maxwell Food Centre celebrating rotating independent craft beer taps, chilled natural wines, and welcoming Chinatown vibes.',
+      reservation: {
+        url: 'https://dineout.grab.com/sg/en/restaurants/the-otherside-rooftop-craft-bar-natural-wine-the-scarlet-singapore--4-C7MGVJ4FMFWZJN',
+        platform: 'Grab Dine Out',
+        phone: '+65 9736 9768',
+        note: 'Online reservations via Grab Dine Out'
+      },
       alcohol: {
         specialties: {
           beer: 'Rotating independent craft beer taps: juicy IPAs, crisp lagers, sours & stouts',
@@ -2519,6 +3002,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 2am',
       signature: 'Black Olive Spritz, Green Mile Negroni & live bands',
       summary: 'Offtrack\'s vibrant 2026 sibling bar on North Canal Road bringing together live bands, international DJ takeovers, savoury-leaning spritzes, and killer Pan-Asian plates.',
+      reservation: {
+        url: 'https://book.bistrochat.com/earworm',
+        platform: 'Bistrochat',
+        phone: '+65 8891 8808',
+        email: 'hello@earworm.sg',
+        website: 'https://www.earworm.sg/',
+        note: 'Online reservations via Bistrochat'
+      },
       alcohol: {
         specialties: {
           amaro: 'Black Olive Spritz (Aperol, Cynar, olive brine) & Green Mile Negroni',
@@ -2556,6 +3047,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 6pm – 12am',
       signature: 'Puglian-inspired Italian cocktails, amari & artisanal wines',
       summary: 'Design-led Italian cocktail bar under barrel-vaulted ceilings at New Bahru from chef Mirko Febbrile, pairing soulful Puglian aperitifs, amari, and small-producer Italian wines.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/experiences/somma/somma-bar-5089982440030208',
+        platform: 'SevenRooms',
+        phone: '+65 9756 1590',
+        email: 'enquiry@somma.world',
+        website: 'https://www.somma.world/bar',
+        note: 'Online reservations via SevenRooms; walk-ins welcome'
+      },
       alcohol: {
         specialties: {
           amaro: 'Contemporary Italian aperitifs, rare Puglian amari & Negroni riffs',
@@ -2592,6 +3091,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · until 11pm',
       signature: 'Pacific Coast cocktails & 360° skyline views 62 floors up',
       summary: 'Soaring 10,000 sq ft culinary and music lounge spanning Levels 61–62 of One Raffles Place with sweeping Marina Bay panoramas, curated DJ sets, and vibrant Pacific Coast cocktails.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/highhouse/reservations/create/search/',
+        platform: 'SevenRooms',
+        phone: '+65 9677 8074',
+        email: 'hello@highhouse.sg',
+        website: 'https://highhouse.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           champagne: '360° skyline champagne service, grower bubbles & celebratory magnums',
@@ -2629,6 +3136,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Open until 3am (Fri–Sat)',
       signature: 'Bespoke craft cocktails, glowing bottle wall & late-night buzz',
       summary: 'Long-standing Seah Street institution (1,300+ glowing reviews) anchored by a soaring backlit spirits library, award-winning bartenders, and lively hospitality until 3am on weekends.',
+      reservation: {
+        url: 'https://book.bistrochat.com/tessbar-and-kitchen',
+        platform: 'Bistrochat',
+        phone: '+65 6337 7355',
+        whatsapp: '6598267355',
+        email: 'ops@tessbar.com',
+        website: 'http://www.tessbar.com/',
+        note: 'Online reservations via Bistrochat'
+      },
       alcohol: {
         specialties: {
           gin: 'Bespoke botanical gin signatures & crisp modern martinis',
@@ -2667,6 +3183,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 4pm – 12am',
       signature: 'Kopi, Teh Tarik & nostalgic Singapore-inspired cocktails',
       summary: 'Step past a nostalgic old-school Singaporean mama shop storefront on Prinsep Street into a buzzing speakeasy famed for local kopi- and kueh-inspired cocktails (2,600+ reviews).',
+      reservation: {
+        url: 'https://inline.app/booking/-OzP5RRZsyWFy5q7IJxQ:inline-live-4/-OzP5SP8gofwy4I6HJYr',
+        platform: 'Inline',
+        phone: '+65 8533 0792',
+        email: 'info@mamadiamsg.com',
+        website: 'https://www.mamadiamsg.com/',
+        note: 'Online reservations via Inline; walk-in tables also available'
+      },
       alcohol: {
         specialties: {
           rum: 'Chai Tarik Brew & nostalgic local-spiced rum creations',
@@ -2703,6 +3227,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 5pm – 12am',
       signature: 'Golden-era hip-hop soundtrack & bold NYC-style cocktails',
       summary: 'High-vibe Ann Siang Road hideout channelling 90s Brooklyn with golden-era hip-hop beats, illuminated arched bottle shelves, and punchy New York-inspired craft cocktails.',
+      reservation: {
+        url: 'https://www.eventful-sg.com/tables-brooklyn-bar',
+        platform: 'Eventful Tables',
+        phone: '+65 8495 9691',
+        website: 'https://thebrooklynbars.com/',
+        note: 'Online reservations via Eventful Tables'
+      },
       alcohol: {
         specialties: {
           whisky: 'Bold Brooklyn-style bourbon, rye Manhattans & Old Fashioneds',
@@ -2739,6 +3270,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Wed–Sat · 6pm – 12am',
       signature: 'Kaya Toast cocktail & bespoke bartender-led serves',
       summary: 'One of Singapore\'s beloved craft cocktail originals on Telok Ayer Street, famous for its iconic Kaya Toast cocktail, zero pretension, and custom-made drinks tailored to your mood.',
+      reservation: {
+        url: 'https://tableagent.com/singapore/bitters-love/',
+        platform: 'TableAgent',
+        phone: '+65 6438 1836',
+        note: 'Online reservations via TableAgent'
+      },
       alcohol: {
         specialties: {
           rum: 'Iconic Kaya Toast (Mount Gay rum, pandan kaya, Earl Grey) & bespoke tropical pours',
@@ -2775,6 +3312,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 4pm – 12am',
       signature: '160+ curated rums, Plantation 1840 & Kempinski heritage glamour',
       summary: 'Stately colonial-meets-modern hotel bar inside The Capitol Kempinski housing one of Singapore\'s finest collections of 160+ rums alongside historic Singapore Sling riffs and bespoke flights.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/thebarat15stamford',
+        platform: 'SevenRooms',
+        email: 'reservation.15stamford@kempinski.com',
+        website: 'https://www.kempinski.com/en/the-capitol-singapore/restaurants-bars/the-bar-at-15-stamford',
+        note: 'Online reservations via SevenRooms (The Capitol Kempinski)'
+      },
       alcohol: {
         specialties: {
           rum: '160+ rare Caribbean, Latin & single-estate rums with guided rum flights',
@@ -2812,6 +3356,12 @@ window.SG_BARS_DATA = {
       shortHours: 'Thu–Sat · 8pm – 2am',
       signature: 'Southeast Asian spice-route punch bowls in Yves Klein blue velvet',
       summary: 'Sultry Yves Klein blue velvet sanctuary at The Singapore EDITION — the first Punch Room in Asia — serving theatrical clarified punches for one or to share from silver bowls.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/reservations/punchroomsingapore',
+        platform: 'SevenRooms',
+        website: 'https://www.editionhotels.com/punch-room/',
+        note: 'Online reservations via SevenRooms (The Singapore EDITION)'
+      },
       alcohol: {
         specialties: {
           rum: 'Clarified & spiced Southeast Asian heritage punches served by glass or silver bowl',
@@ -2848,6 +3398,14 @@ window.SG_BARS_DATA = {
       shortHours: 'Open until 1am (Fri–Sat)',
       signature: 'Roman-inspired cocktails, Italian bubbles & Marina Bay sunset views',
       summary: 'Dramatic velvet-and-terracotta Italian rooftop lounge atop Esplanade Mall with front-row Marina Bay views, artisanal Roman cocktails by Proof & Co., and celebratory bubbles.',
+      reservation: {
+        url: 'https://www.sevenrooms.com/experiences/baia',
+        platform: 'SevenRooms',
+        phone: '+65 9070 1978',
+        email: 'book@baia.sg',
+        website: 'https://www.baia.sg/',
+        note: 'Online reservations via SevenRooms'
+      },
       alcohol: {
         specialties: {
           amaro: 'Roman-inspired aperitivo spritzes, bitter cocktails & velvet Negronis',
@@ -2884,6 +3442,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Mon–Sat · until 1am (Fri)',
       signature: 'Bespoke fitting-room cocktails behind a working Raffles Place tailor',
       summary: 'Walk past bespoke suiting bolts inside a real Raffles Place tailor shop and through a hidden fitting room into a dimly lit, globe-trotting speakeasy beloved by CBD cocktail fans.',
+      reservation: {
+        url: 'https://www.opentable.sg/r/taylor-adam-reservations-singapore?restref=290276&lang=en-US',
+        platform: 'OpenTable',
+        phone: '+65 8878 3395',
+        whatsapp: '6588783395',
+        email: 'info@tayloradamsg.com',
+        website: 'https://tayloradamsg.com/',
+        note: 'Online reservations via OpenTable'
+      },
       alcohol: {
         specialties: {
           whisky: 'Tailored globe-trotting Scotch, bourbon & smoked whisky classics',
@@ -2921,6 +3488,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sun · 5:30pm – 10:30pm',
       signature: '100% bespoke no-menu artisanal cocktails crafted to your mood',
       summary: 'Singapore\'s original bespoke no-menu cocktail bar thriving above Haji Lane for over 15 years — tell the bartender your favourite flavours and spirits and watch a one-off drink take shape.',
+      reservation: {
+        url: 'https://inline.app/booking/-MtmH3_-zR8TQ_GkG3Gq:inline-live-2/-MtmH44AZob8I4zSpdyw?language=en',
+        platform: 'Inline',
+        phone: '+65 6298 0838',
+        website: 'https://www.barstories.sg/',
+        note: 'Online reservations via Inline'
+      },
       alcohol: {
         specialties: {
           gin: 'Fresh herb, fruit & floral bespoke gin creations tailored to your palate',
@@ -2957,6 +3531,15 @@ window.SG_BARS_DATA = {
       shortHours: 'Tue–Sat · 4pm – 12am',
       signature: 'Sleek upstairs monochrome counter & clarified house cocktails',
       summary: 'Minimalist monochrome sanctuary tucked on the second floor of Duxton Road, serving sleek clarified cocktails, sharp classics, and relaxed early-evening aperitifs from 4pm.',
+      reservation: {
+        url: 'https://www.opentable.sg/r/goodbye-alibi-reservations-singapore?restref=312293&lang=en-US',
+        platform: 'OpenTable',
+        phone: '+65 8922 1818',
+        whatsapp: '6589221818',
+        email: 'goodbyealibi.sg@gmail.com',
+        website: 'https://goodbye-alibi.com/',
+        note: 'Online reservations via OpenTable'
+      },
       alcohol: {
         specialties: {
           gin: 'Ultra-clean clarified gin signatures & architectural martinis',
@@ -2993,6 +3576,13 @@ window.SG_BARS_DATA = {
       shortHours: 'Open 4pm – 12am',
       signature: 'S$18 nett breezy terrace cocktails overlooking Keong Saik',
       summary: 'Unpretentious sheltered rooftop terrace perched above Keong Saik Road serving breezy S$18 nett cocktails, prosecco spritzes, and glowing shophouse street views.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+65 8951 7178',
+        whatsapp: '6589517178',
+        note: 'No online booking portal — call or WhatsApp ahead to reserve a terrace table; early walk-ins welcome.'
+      },
       alcohol: {
         specialties: {
           champagne: 'Breezy terrace Prosecco cocktails (Doses & Mimosas) & sparkling pours',

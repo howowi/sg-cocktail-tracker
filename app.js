@@ -767,9 +767,170 @@
   }
 
   function closeDetail() {
+    closeReserveContactSheet();
     state.detailId = null;
     document.getElementById('detailBackdrop').classList.add('hidden');
     document.body.style.overflow = '';
+  }
+
+  function safeExternalUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+  }
+
+  function closeReserveContactSheet() {
+    const bd = document.getElementById('reserveSheetBackdrop');
+    if (bd) bd.classList.add('hidden');
+  }
+
+  function openReserveContactSheet(bar) {
+    const res = bar.reservation || {};
+    const bookUrl = safeExternalUrl(res.url);
+    const websiteUrl = safeExternalUrl(res.website);
+    const igUrl = safeExternalUrl(res.instagramUrl);
+    const phone = (res.phone || '').trim();
+    const telHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : '';
+    const waDigits = (res.whatsapp || '').replace(/\D/g, '');
+    const waMsg = encodeURIComponent(`Hi ${bar.name}, I'd like to enquire about a table reservation.`);
+    const waHref = waDigits ? `https://wa.me/${waDigits}?text=${waMsg}` : '';
+    const email = (res.email || '').trim();
+    const mailHref = email ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Reservation Enquiry — ${bar.name}`)}` : '';
+
+    const noteLower = (res.note || '').toLowerCase();
+    let statusLabel = 'Contact to Reserve';
+    let statusClass = '';
+    if (bookUrl) {
+      statusLabel = `Books via ${res.platform || 'Online'}`;
+      statusClass = 'online';
+    } else if (noteLower.includes('walk-in')) {
+      statusLabel = noteLower.includes('instagram') ? 'Walk-in / IG DM' : 'Walk-in / Call';
+    } else if (waDigits) {
+      statusLabel = 'WhatsApp / Phone';
+    }
+
+    const defaultNote = bookUrl
+      ? `Online reservations are available via ${res.platform || 'their booking page'}. You can also contact the bar directly below.`
+      : (phone || waDigits || email || igUrl)
+        ? 'No online reservation page is available for this bar. Contact them directly below to reserve or check table availability.'
+        : 'No online reservation link is listed for this bar. Check Google Maps below for the latest phone number and booking details.';
+
+    const policyNote = res.note || defaultNote;
+
+    const actions = [];
+
+    if (bookUrl) {
+      actions.push(`
+        <a href="${esc(bookUrl)}" target="_blank" rel="noopener noreferrer" class="reserve-action-btn reserve-btn-rausch">
+          <span class="reserve-action-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span class="reserve-action-label">Reserve online via ${esc(res.platform || 'Booking Page')}</span>
+          </span>
+          <span>↗</span>
+        </a>
+      `);
+    }
+
+    if (phone) {
+      actions.push(`
+        <div class="reserve-call-row">
+          <a href="${esc(telHref)}" class="reserve-action-btn ${bookUrl ? 'reserve-btn-outline' : 'reserve-btn-primary'}" style="flex:1;">
+            <span class="reserve-action-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <span class="reserve-action-label">Call ${esc(phone)}</span>
+            </span>
+            <span>↗</span>
+          </a>
+          <button type="button" id="resCopyPhoneBtn" class="reserve-copy-btn" data-copy-phone="${esc(phone)}" title="Copy phone number">Copy</button>
+        </div>
+      `);
+    }
+
+    if (waHref) {
+      actions.push(`
+        <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" class="reserve-action-btn reserve-btn-wa">
+          <span class="reserve-action-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span class="reserve-action-label">WhatsApp for Reservation</span>
+          </span>
+          <span>↗</span>
+        </a>
+      `);
+    }
+
+    if (igUrl) {
+      actions.push(`
+        <a href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer" class="reserve-action-btn reserve-btn-ig">
+          <span class="reserve-action-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="reserve-action-label">Message ${esc(res.instagram || 'Instagram')}</span>
+          </span>
+          <span>↗</span>
+        </a>
+      `);
+    }
+
+    if (email) {
+      actions.push(`
+        <a href="${esc(mailHref)}" class="reserve-action-btn reserve-btn-outline">
+          <span class="reserve-action-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            <span class="reserve-action-label">Email ${esc(email)}</span>
+          </span>
+          <span>↗</span>
+        </a>
+      `);
+    }
+
+    document.getElementById('reserveSheetTitle').textContent = bookUrl ? 'Reservation & Contact' : 'Contact for Reservation';
+    document.getElementById('reserveSheetBody').innerHTML = `
+      <div class="reserve-hero-card">
+        <div class="reserve-hero-top">
+          <div style="min-width:0;">
+            <div class="reserve-bar-name">${esc(bar.name)}</div>
+            <div class="reserve-bar-loc">${esc(bar.area)}${bar.landmark && bar.landmark !== bar.area ? ` · ${esc(bar.landmark)}` : ''}</div>
+          </div>
+          <span class="reserve-status-pill ${statusClass}">${esc(statusLabel)}</span>
+        </div>
+        <p class="reserve-policy-note">${esc(policyNote)}</p>
+      </div>
+
+      ${actions.length ? `<div class="reserve-action-list">${actions.join('')}</div>` : ''}
+
+      <div class="reserve-info-card">
+        <div class="reserve-info-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+          <div>
+            <strong>Opening hours</strong>
+            ${esc(bar.hours || 'Check Google Maps')}
+          </div>
+        </div>
+        <div class="reserve-info-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;margin-top:2px;"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <div>
+            <strong>Address</strong>
+            ${esc(bar.address)}
+          </div>
+        </div>
+      </div>
+
+      <div class="reserve-foot-links">
+        ${websiteUrl ? `<a href="${esc(websiteUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:10px 14px;font-size:13.5px;">Official Website ↗</a>` : ''}
+        <a href="${gmapsPlaceUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:10px 14px;font-size:13.5px;">Google Maps ↗</a>
+      </div>
+    `;
+
+    const copyBtn = document.getElementById('resCopyPhoneBtn');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        const num = copyBtn.dataset.copyPhone;
+        navigator.clipboard?.writeText(num)
+          .then(() => showToast(`Copied ${num}`))
+          .catch(() => showToast(num));
+      };
+    }
+
+    document.getElementById('reserveSheetBackdrop').classList.remove('hidden');
   }
 
   function renderDetailPourHtml(bar) {
@@ -816,6 +977,9 @@
     const r = getRecord(bar.id);
     const inCrawl = state.crawl.includes(bar.id);
     const isThe50 = bar.source === 'the50' || !!bar.the50Url;
+    const res = bar.reservation || {};
+    const reserveUrl = safeExternalUrl(res.url);
+    const hasContactInfo = !!(res.phone || res.whatsapp || res.email || res.instagramUrl || res.website);
 
     let laurelLeft, laurelLeftSub, laurelMid, laurelMidSub;
     if (isThe50) {
@@ -833,6 +997,28 @@
     const laurelRightSub = r.rating ? 'Your Rating' : (r.visited ? 'Visited' : 'Not rated');
 
     const embedMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(`${bar.name}, ${bar.address}`)}&z=16&output=embed`;
+
+    const reserveFeatureRowHtml = reserveUrl
+      ? `
+          <div class="feature-row">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+            <div>
+              <div class="feature-title">Online reservations</div>
+              <div class="feature-desc">
+                <a href="${esc(reserveUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;color:var(--ink);">Book a table via ${esc(res.platform || 'official page')} ↗</a>${hasContactInfo ? ` · <button type="button" id="detReserveContactLink" class="detail-inline-link">Contact details</button>` : ''}
+              </div>
+            </div>
+          </div>`
+      : `
+          <div class="feature-row">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+            <div>
+              <div class="feature-title">${(res.note || '').toLowerCase().includes('walk-ins only') ? 'Walk-in only' : 'Reservations &amp; contact'}</div>
+              <div class="feature-desc">
+                ${esc(res.note || 'No online booking link listed.')} <button type="button" id="detReserveContactLink" class="detail-inline-link">View contact details</button>
+              </div>
+            </div>
+          </div>`;
 
     document.getElementById('detailScroll').innerHTML = `
       <div class="detail-hero-wrap">
@@ -892,6 +1078,7 @@
               <div class="feature-desc">${esc(bar.hours)}</div>
             </div>
           </div>
+          ${reserveFeatureRowHtml}
           ${bar.the50Url ? `
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4 6.7 19.1l1-5.8-4.2-4.1 5.9-.9L12 3z" stroke-linejoin="round"/></svg>
@@ -955,14 +1142,22 @@
       </div>
     `;
 
+    const calendarSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+    const reserveStickyBtnHtml = reserveUrl
+      ? `<a id="detReserveBtn" href="${esc(reserveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-reserve" title="Reserve on ${esc(res.platform || 'official page')}">${calendarSvg}<span>Reserve ↗</span></a>`
+      : `<button id="detReserveBtn" type="button" class="btn-reserve" title="View contact details for reservation">${calendarSvg}<span>Reserve</span></button>`;
+
     document.getElementById('detailStickyBar').innerHTML = `
-      <div>
-        <div style="font-size:16px;font-weight:700;">${esc(bar.avgDrink || bar.price)} <span style="font-size:13.5px;font-weight:400;color:var(--ink-secondary);">avg drink</span></div>
-        <div style="font-size:12.5px;color:var(--ink-secondary);">${r.visited ? `Visited${r.visitDate ? ` on ${esc(r.visitDate)}` : ''}` : 'Not visited yet'}</div>
+      <div class="detail-sticky-price">
+        <div class="detail-sticky-price-main">${esc(bar.avgDrink || bar.price)} <span style="font-size:12.5px;font-weight:400;color:var(--ink-secondary);">avg</span></div>
+        <div class="detail-sticky-price-sub">${r.visited ? `Visited${r.visitDate ? ` · ${esc(r.visitDate)}` : ''}` : 'Not visited yet'}</div>
       </div>
-      <button id="detCheckIn" class="btn-rausch ${r.visited ? 'done' : ''}">
-        ${r.visited ? '✓ Checked in' : 'Check in'}
-      </button>
+      <div class="detail-sticky-actions">
+        ${reserveStickyBtnHtml}
+        <button id="detCheckIn" class="btn-rausch ${r.visited ? 'done' : ''}">
+          ${r.visited ? '✓ Visited' : 'Check in'}
+        </button>
+      </div>
     `;
 
     document.getElementById('detBack').onclick = closeDetail;
@@ -972,6 +1167,12 @@
       if (navigator.share) navigator.share(shareData).catch(() => {});
       else navigator.clipboard?.writeText(`${bar.name} — ${gmapsPlaceUrl(bar)}`).then(() => showToast('Copied Google Maps link'));
     };
+    if (!reserveUrl) {
+      const resBtn = document.getElementById('detReserveBtn');
+      if (resBtn) resBtn.onclick = () => openReserveContactSheet(bar);
+    }
+    const contactLink = document.getElementById('detReserveContactLink');
+    if (contactLink) contactLink.onclick = () => openReserveContactSheet(bar);
     document.getElementById('detCheckIn').onclick = () => {
       const next = !r.visited;
       updateRecord(bar.id, { visited: next, visitDate: next && !r.visitDate ? new Date().toISOString().slice(0, 10) : r.visitDate });
@@ -1572,6 +1773,16 @@
   });
 
   document.getElementById('detailBackdrop').addEventListener('click', e => { if (e.target.id === 'detailBackdrop') closeDetail(); });
+  document.getElementById('closeReserveSheet').onclick = closeReserveContactSheet;
+  document.getElementById('reserveSheetBackdrop').addEventListener('click', e => { if (e.target.id === 'reserveSheetBackdrop') closeReserveContactSheet(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('reserveSheetBackdrop').classList.contains('hidden')) {
+      closeReserveContactSheet();
+    } else if (state.detailId) {
+      closeDetail();
+    }
+  });
 
   // Filter Sheet
   const openFilterSheet = () => { renderFilterSheet(); document.getElementById('filterSheetBackdrop').classList.remove('hidden'); };
@@ -1648,6 +1859,8 @@
     const area = document.getElementById('cbArea').value;
     const base = areaCoords[area] || [1.286, 103.848];
     const sig = document.getElementById('cbSignature').value.trim() || 'House signature cocktail';
+    const customPhone = (document.getElementById('cbPhone')?.value || '').trim();
+    const customResUrl = safeExternalUrl(document.getElementById('cbReserveUrl')?.value || '');
     const bar = {
       id: 'custom-' + Date.now(), name: document.getElementById('cbName').value.trim(),
       source: 'custom',
@@ -1659,6 +1872,12 @@
       hours: 'Check Google Maps', shortHours: 'Open evenings',
       signature: sig,
       summary: 'Custom Singapore bar added to your personal passport.',
+      reservation: {
+        url: customResUrl || null,
+        platform: customResUrl ? 'Booking Page' : null,
+        phone: customPhone || null,
+        note: customResUrl ? 'Online reservation link added by you' : (customPhone ? 'Contact directly by phone to reserve.' : 'Check Google Maps for phone number and reservation options.')
+      },
       alcohol: { specialties: { gin: sig }, serves: { whisky: 'House spirits & classics' } }
     };
     state.customBars.push(bar); saveState(); document.getElementById('customBackdrop').classList.add('hidden'); e.target.reset();
