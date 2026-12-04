@@ -23,6 +23,8 @@ window.SG_BARS_DATA = {
       defaultPhoto: 'jigger-and-pony',
       defaultCrawl: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
       presetIds: ['tp-icons', 'amoy-river', 'grand-hotels', 'champagne-whisky'],
+      navProvider: 'google',
+      navName: 'Google Maps',
       map: {
         engine: 'onemap',
         providerLabel: 'OneMap Singapore (SLA)',
@@ -60,10 +62,12 @@ window.SG_BARS_DATA = {
       defaultPhoto: 'sh-speak-low',
       defaultCrawl: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'],
       presetIds: ['sh-ffc-icons', 'sh-jingan-craft', 'sh-bund-skyline', 'sh-whisky-wine'],
+      navProvider: 'amap',
+      navName: 'Amap',
       map: {
         engine: 'openfreemap',
         providerLabel: 'OpenFreeMap (OpenStreetMap)',
-        providerDesc: 'Interactive Shanghai map is powered by OpenFreeMap (OpenStreetMap vector tiles) — 100% free with zero API key, bilingual street labels, Light & Night styles, and live GPS.',
+        providerDesc: 'Interactive Shanghai map is powered by OpenFreeMap (OpenStreetMap vector tiles) — 100% free with zero API key, bilingual street labels, Light & Night styles, and live GPS. Place pins and walking navigation open natively in Amap (高德地图).',
         center: [31.2240, 121.4620],
         zoom: 13,
         minZoom: 10,

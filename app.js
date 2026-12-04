@@ -133,6 +133,10 @@
       userCircle: null,
       geoWatchId: null,
       userPos: null
+    },
+    detailMiniMap: {
+      map: null,
+      layer: null
     }
   };
 
@@ -353,12 +357,97 @@
     return { specialty, serves, total: specialty.length + serves.length, parsed };
   }
 
-  // Google Maps Universal URLs (open natively in iPhone Google Maps app!)
-  function gmapsPlaceUrl(b) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}`)}`; }
-  function gmapsDirUrl(b) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${b.name}, ${b.address}`)}&travelmode=walking`; }
-  function gmapsCrawlUrl(bars) {
+  // Exact WGS-84 -> GCJ-02 ("Mars coordinates") conversion for Amap (高德地图) accuracy in China
+  function wgs84ToGcj02(lat, lng) {
+    if (lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271) {
+      return { lat: +lat.toFixed(6), lng: +lng.toFixed(6) };
+    }
+    const PI = Math.PI;
+    const A = 6378245.0;
+    const EE = 0.00669342162296594323;
+    const x = lng - 105.0;
+    const y = lat - 35.0;
+
+    let dLat = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+    dLat += (20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0 / 3.0;
+    dLat += (20.0 * Math.sin(y * PI) + 40.0 * Math.sin(y / 3.0 * PI)) * 2.0 / 3.0;
+    dLat += (160.0 * Math.sin(y / 12.0 * PI) + 320.0 * Math.sin(y * PI / 30.0)) * 2.0 / 3.0;
+
+    let dLng = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    dLng += (20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0 / 3.0;
+    dLng += (20.0 * Math.sin(x * PI) + 40.0 * Math.sin(x / 3.0 * PI)) * 2.0 / 3.0;
+    dLng += (150.0 * Math.sin(x / 12.0 * PI) + 300.0 * Math.sin(x / 30.0 * PI)) * 2.0 / 3.0;
+
+    const radLat = (lat / 180.0) * PI;
+    let magic = Math.sin(radLat);
+    magic = 1 - EE * magic * magic;
+    const sqrtMagic = Math.sqrt(magic);
+    dLat = (dLat * 180.0) / (((A * (1 - EE)) / (magic * sqrtMagic)) * PI);
+    dLng = (dLng * 180.0) / ((A / sqrtMagic) * Math.cos(radLat) * PI);
+
+    return { lat: +(lat + dLat).toFixed(6), lng: +(lng + dLng).toFixed(6) };
+  }
+
+  function usesAmap(barOrCode) {
+    const code = typeof barOrCode === 'string'
+      ? barOrCode
+      : ((barOrCode && barOrCode.country) || state.country);
+    return getCountryConfig(code).navProvider === 'amap';
+  }
+
+  function navProviderName(barOrCode) {
+    const code = typeof barOrCode === 'string'
+      ? barOrCode
+      : ((barOrCode && barOrCode.country) || state.country);
+    return getCountryConfig(code).navName || 'Google Maps';
+  }
+
+  function amapSafeLabel(str) {
+    return String(str || '').replace(/[,|]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // City-aware Navigation & Map URLs: Amap (高德地图) for China, Google Maps for Singapore
+  function placeMapUrl(b) {
+    if (usesAmap(b)) {
+      const g = wgs84ToGcj02(b.lat, b.lng);
+      const label = encodeURIComponent(amapSafeLabel(b.name));
+      return `https://uri.amap.com/marker?position=${g.lng},${g.lat}&name=${label}&src=sh50bars&coordinate=gaode&callnative=1`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}`)}`;
+  }
+
+  function dirMapUrl(b, fromBar) {
+    if (usesAmap(b)) {
+      const g = wgs84ToGcj02(b.lat, b.lng);
+      const toParam = `${g.lng},${g.lat},${encodeURIComponent(amapSafeLabel(b.name))}`;
+      let fromParam = '';
+      if (fromBar && typeof fromBar.lat === 'number' && typeof fromBar.lng === 'number') {
+        const fg = wgs84ToGcj02(fromBar.lat, fromBar.lng);
+        fromParam = `from=${fg.lng},${fg.lat},${encodeURIComponent(amapSafeLabel(fromBar.name))}&`;
+      }
+      return `https://uri.amap.com/navigation?${fromParam}to=${toParam}&mode=walk&src=sh50bars&callnative=1`;
+    }
+    const originParam = fromBar ? `&origin=${encodeURIComponent(`${fromBar.name}, ${fromBar.address}`)}` : '';
+    return `https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent(`${b.name}, ${b.address}`)}&travelmode=walking`;
+  }
+
+  function crawlMapUrl(bars) {
+    if (usesAmap(bars[0] || state.country)) {
+      if (!bars.length) {
+        const c = getCountryConfig().map.center;
+        const g = wgs84ToGcj02(c[0], c[1]);
+        return `https://uri.amap.com/search?keyword=${encodeURIComponent('cocktail bar')}&center=${g.lng},${g.lat}&city=310000&src=sh50bars&callnative=1`;
+      }
+      if (bars.length === 1) return placeMapUrl(bars[0]);
+      if (bars.length === 2) return dirMapUrl(bars[1], bars[0]);
+      const markers = bars.slice(0, 10).map(b => {
+        const g = wgs84ToGcj02(b.lat, b.lng);
+        return `${g.lng},${g.lat},${encodeURIComponent(amapSafeLabel(b.name))}`;
+      }).join('|');
+      return `https://uri.amap.com/marker?markers=${markers}&src=sh50bars&callnative=1`;
+    }
     if (!bars.length) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`cocktail bars ${getCountryConfig().city}`)}`;
-    if (bars.length === 1) return gmapsPlaceUrl(bars[0]);
+    if (bars.length === 1) return placeMapUrl(bars[0]);
     const o = encodeURIComponent(`${bars[0].name}, ${bars[0].address}`);
     const d = encodeURIComponent(`${bars[bars.length - 1].name}, ${bars[bars.length - 1].address}`);
     const w = bars.slice(1, -1).map(b => encodeURIComponent(`${b.name}, ${b.address}`)).join('|');
@@ -784,7 +873,17 @@
     const all = getAllBars();
     const crawlIds = getCrawl();
     const stops = crawlIds.map(id => all.find(b => b.id === id)).filter(Boolean);
-    document.getElementById('btnOpenCrawlGmaps').href = gmapsCrawlUrl(stops);
+    const crawlBtn = document.getElementById('btnOpenCrawlGmaps');
+    if (crawlBtn) {
+      crawlBtn.href = crawlMapUrl(stops);
+      if (usesAmap()) {
+        crawlBtn.textContent = stops.length === 2
+          ? 'Open Walking Route in Amap ↗'
+          : (stops.length === 1 ? 'Open Stop in Amap ↗' : 'Open All Stops in Amap ↗');
+      } else {
+        crawlBtn.textContent = 'Open Walking Route in Google Maps ↗';
+      }
+    }
 
     const crawlSearchEl = document.getElementById('crawlSearch');
     if (crawlSearchEl) crawlSearchEl.placeholder = cfg.crawlSearchPlaceholder || `Search ${cfg.city} bars to add...`;
@@ -815,8 +914,9 @@
     if (!stops.length) {
       listEl.innerHTML = `<div style="padding:36px;text-align:center;border:1px dashed var(--border-strong);border-radius:16px;color:var(--ink-secondary);font-size:14px;">No stops planned yet.</div>`;
     } else {
+      const walkLbl = usesAmap() ? 'Amap Walk ↗' : 'Walk ↗';
       listEl.innerHTML = stops.map((bar, idx) => `
-        ${idx > 0 ? `<div class="walk-step"><span class="walk-bar"></span><span>${formatWalk(distKm(stops[idx - 1], bar))}</span></div>` : ''}
+        ${idx > 0 ? `<div class="walk-step"><span class="walk-bar"></span><span>${formatWalk(distKm(stops[idx - 1], bar))}</span><a href="${dirMapUrl(bar, stops[idx - 1])}" target="_blank" rel="noopener noreferrer" class="walk-step-link">${walkLbl}</a></div>` : ''}
         <div class="crawl-stop-card">
           <span class="crawl-num">${idx + 1}</span>
           <img class="crawl-thumb" src="${photoSrc(bar)}" alt="${esc(bar.name)}" data-open="${bar.id}" style="cursor:pointer;" />
@@ -963,13 +1063,81 @@
     const bar = getBarById(id);
     if (!bar) return;
     state.detailId = id;
-    renderDetailSheet();
     document.getElementById('detailBackdrop').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    renderDetailSheet();
+  }
+
+  function destroyDetailMiniMap() {
+    if (state.detailMiniMap.layer) {
+      try { state.detailMiniMap.layer.remove(); } catch (e) {}
+      state.detailMiniMap.layer = null;
+    }
+    if (state.detailMiniMap.map) {
+      try { state.detailMiniMap.map.remove(); } catch (e) {}
+      state.detailMiniMap.map = null;
+    }
+  }
+
+  function mountDetailMiniMap(bar) {
+    destroyDetailMiniMap();
+    const container = document.getElementById('detailMiniMap');
+    if (!container || !window.L) return;
+
+    const mini = L.map(container, {
+      zoomControl: true,
+      attributionControl: false,
+      scrollWheelZoom: false,
+      center: [bar.lat, bar.lng],
+      zoom: 16
+    });
+    L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(mini);
+
+    let baseLayer = null;
+    if (typeof L.maplibreGL === 'function' && supportsWebGL()) {
+      try {
+        baseLayer = L.maplibreGL({
+          style: OPENFREEMAP_STYLES.default,
+          interactive: false,
+          attribution: OPENFREEMAP_ATTR
+        });
+        baseLayer.getAttribution = () => OPENFREEMAP_ATTR;
+        baseLayer.addTo(mini);
+      } catch (e) {
+        baseLayer = null;
+      }
+    }
+    if (!baseLayer) {
+      baseLayer = L.tileLayer(OSM_FALLBACK_TILE, {
+        maxZoom: 19,
+        attribution: OSM_FALLBACK_ATTR
+      }).addTo(mini);
+    }
+
+    const pinIcon = L.divIcon({
+      className: 'leaflet-div-icon',
+      html: `<div class="airbnb-marker active" style="pointer-events:none;"><span>${esc(bar.name)}</span></div>`,
+      iconSize: [0, 0]
+    });
+    L.marker([bar.lat, bar.lng], { icon: pinIcon, interactive: false }).addTo(mini);
+
+    state.detailMiniMap.map = mini;
+    state.detailMiniMap.layer = baseLayer;
+
+    const resizeMini = () => {
+      if (state.detailMiniMap.map !== mini) return;
+      try { mini.invalidateSize(false); } catch (e) {}
+      if (baseLayer && baseLayer._glMap && typeof baseLayer._glMap.resize === 'function') {
+        try { baseLayer._glMap.resize(); } catch (e) {}
+      }
+    };
+    requestAnimationFrame(resizeMini);
+    setTimeout(resizeMini, 140);
   }
 
   function closeDetail() {
     closeReserveContactSheet();
+    destroyDetailMiniMap();
     state.detailId = null;
     document.getElementById('detailBackdrop').classList.add('hidden');
     document.body.style.overflow = '';
@@ -988,6 +1156,7 @@
 
   function openReserveContactSheet(bar) {
     const res = bar.reservation || {};
+    const mapAppName = navProviderName(bar);
     const bookUrl = safeExternalUrl(res.url);
     const websiteUrl = safeExternalUrl(res.website);
     const igUrl = safeExternalUrl(res.instagramUrl);
@@ -1018,7 +1187,7 @@
       ? `Online reservations are available via ${res.platform || 'their booking page'}. You can also contact the bar directly below.`
       : (phone || wechat || waDigits || email || igUrl)
         ? 'No online reservation page is available for this bar. Contact them directly below to reserve or check table availability.'
-        : 'No online reservation link is listed for this bar. Check Google Maps below for the latest phone number and booking details.';
+        : `No online reservation link is listed for this bar. Check ${mapAppName} below for the latest phone number and booking details.`;
 
     const policyNote = res.note || defaultNote;
 
@@ -1119,7 +1288,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
           <div>
             <strong>Opening hours</strong>
-            ${esc(bar.hours || 'Check Google Maps')}
+            ${esc(bar.hours || `Check ${mapAppName}`)}
           </div>
         </div>
         <div class="reserve-info-row">
@@ -1133,7 +1302,7 @@
 
       <div class="reserve-foot-links">
         ${websiteUrl ? `<a href="${esc(websiteUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:10px 14px;font-size:13.5px;">Official Website ↗</a>` : ''}
-        <a href="${gmapsPlaceUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:10px 14px;font-size:13.5px;">Google Maps ↗</a>
+        <a href="${placeMapUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:10px 14px;font-size:13.5px;">${esc(mapAppName)} ↗</a>
       </div>
     `;
 
@@ -1224,7 +1393,14 @@
     const laurelRight = r.rating ? `${r.rating}.0 ★` : (r.visited ? '✓' : '—');
     const laurelRightSub = r.rating ? 'Your Rating' : (r.visited ? 'Visited' : 'Not rated');
 
+    const isAmap = usesAmap(bar);
+    const mapAppName = navProviderName(bar);
     const embedMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(`${bar.name}, ${bar.address}`)}&z=16&output=embed`;
+    const mapEmbedInnerHtml = isAmap
+      ? `<div id="detailMiniMap" class="detail-mini-map" aria-label="Map location for ${esc(bar.name)}"></div>`
+      : `<iframe src="${embedMapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps for ${esc(bar.name)}"></iframe>`;
+
+    destroyDetailMiniMap();
 
     const reserveFeatureRowHtml = reserveUrl
       ? `
@@ -1335,18 +1511,18 @@
 
         <div class="detail-divider"></div>
 
-        <!-- Where you'll be — Google Maps section -->
+        <!-- Where you'll be — Maps & Navigation section -->
         <div style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <div style="font-size:18px;font-weight:700;">Where you'll be</div>
             <div style="font-size:14px;color:var(--ink-secondary);margin-top:3px;">${esc(bar.address)}</div>
           </div>
           <div class="detail-map-embed">
-            <iframe src="${embedMapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps for ${esc(bar.name)}"></iframe>
+            ${mapEmbedInnerHtml}
           </div>
           <div class="btn-row">
-            <a href="${gmapsPlaceUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;">Open in Google Maps ↗</a>
-            <a href="${gmapsDirUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;">Walking Directions ↗</a>
+            <a href="${placeMapUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;">Open in ${esc(mapAppName)} ↗</a>
+            <a href="${dirMapUrl(bar)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;">${isAmap ? 'Walk in Amap ↗' : 'Walking Directions ↗'}</a>
           </div>
           <button id="detCrawlToggle" class="btn-outline" style="width:100%;">
             ${inCrawl ? '✓ Added to Bar Crawl (Tap to remove)' : '+ Add to Bar Crawl Route'}
@@ -1370,6 +1546,8 @@
       </div>
     `;
 
+    if (isAmap) mountDetailMiniMap(bar);
+
     const calendarSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
     const reserveStickyBtnHtml = reserveUrl
       ? `<a id="detReserveBtn" href="${esc(reserveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-reserve" title="Reserve on ${esc(res.platform || 'official page')}">${calendarSvg}<span>Reserve ↗</span></a>`
@@ -1391,9 +1569,10 @@
     document.getElementById('detBack').onclick = closeDetail;
     document.getElementById('detHeart').onclick = () => { updateRecord(bar.id, { wishlist: !r.wishlist }); showToast(!r.wishlist ? 'Saved to Wishlists' : 'Removed from Wishlists'); };
     document.getElementById('detShare').onclick = () => {
-      const shareData = { title: bar.name, text: `${bar.name} (${bar.area}) — ${bar.signature}`, url: gmapsPlaceUrl(bar) };
+      const link = placeMapUrl(bar);
+      const shareData = { title: bar.name, text: `${bar.name} (${bar.area}) — ${bar.signature}`, url: link };
       if (navigator.share) navigator.share(shareData).catch(() => {});
-      else navigator.clipboard?.writeText(`${bar.name} — ${gmapsPlaceUrl(bar)}`).then(() => showToast('Copied Google Maps link'));
+      else navigator.clipboard?.writeText(`${bar.name} — ${link}`).then(() => showToast(`Copied ${mapAppName} link`));
     };
     if (!reserveUrl) {
       const resBtn = document.getElementById('detReserveBtn');
@@ -1748,8 +1927,8 @@
           ${pourLine}
         </div>
         <div class="mpc-actions">
-          <a href="${gmapsPlaceUrl(bar)}" target="_blank" rel="noopener noreferrer" class="mini-cta primary" onclick="event.stopPropagation()">Google Maps ↗</a>
-          <a href="${gmapsDirUrl(bar)}" target="_blank" rel="noopener noreferrer" class="mini-cta" onclick="event.stopPropagation()">Walk ↗</a>
+          <a href="${placeMapUrl(bar)}" target="_blank" rel="noopener noreferrer" class="mini-cta primary" onclick="event.stopPropagation()">${esc(navProviderName(bar))} ↗</a>
+          <a href="${dirMapUrl(bar)}" target="_blank" rel="noopener noreferrer" class="mini-cta" onclick="event.stopPropagation()">Walk ↗</a>
         </div>
       </div>
     `;
@@ -1859,7 +2038,7 @@
     const list = getCrawl();
     const i = list.indexOf(id);
     if (i >= 0) { list.splice(i, 1); showToast('Removed from bar crawl'); }
-    else { if (list.length >= 10) { showToast('Google Maps supports up to 10 stops'); return; } list.push(id); showToast('Added to bar crawl'); }
+    else { if (list.length >= 10) { showToast(`${navProviderName()} supports up to 10 stops`); return; } list.push(id); showToast('Added to bar crawl'); }
     setCrawl(list);
     saveState(); renderAll();
   }
@@ -1914,16 +2093,17 @@
     }).join('')}</Folder>`).join('');
     const slug = cfg.city.toLowerCase();
     dl(`${slug}-bars-guide.kml`, `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xmlEsc(cfg.brandText.toUpperCase())} — ${xmlEsc(cfg.city)} Cocktail &amp; Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
-    showToast(`Downloaded ${cfg.city} KML for Google My Maps`);
+    showToast(usesAmap() ? `Downloaded ${cfg.city} KML file` : `Downloaded ${cfg.city} KML for Google My Maps`);
   }
 
   function exportCSV() {
     const cfg = getCountryConfig();
-    const cols = ['City', 'Name', 'Source', 'Rating', 'World 2026', 'Asia 2026', 'District', 'Address', 'Style', 'Avg Drink', 'Alcohol Specialties', 'Visited', 'Wishlist', 'My Rating', 'Drink', 'Notes', 'Google Maps'];
+    const mapCol = navProviderName();
+    const cols = ['City', 'Name', 'Source', 'Rating', 'World 2026', 'Asia 2026', 'District', 'Address', 'Style', 'Avg Drink', 'Alcohol Specialties', 'Visited', 'Wishlist', 'My Rating', 'Drink', 'Notes', mapCol];
     const rows = getAllBars().map(b => {
       const r = getRecord(b.id);
       const specs = Object.keys((b.alcohol && b.alcohol.specialties) || {}).join('; ');
-      return [cfg.city, b.name, b.source === 'google_top' ? 'Top Rated 4.6★+' : 'the50.com', b.googleRating || '', b.worldRank || '', b.asiaRank || '', b.area, b.address, b.style, b.avgDrink || b.price, specs, r.visited ? 'Yes' : 'No', r.wishlist ? 'Yes' : 'No', r.rating || '', r.drink || '', r.notes || '', gmapsPlaceUrl(b)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      return [cfg.city, b.name, b.source === 'google_top' ? 'Top Rated 4.6★+' : 'the50.com', b.googleRating || '', b.worldRank || '', b.asiaRank || '', b.area, b.address, b.style, b.avgDrink || b.price, specs, r.visited ? 'Yes' : 'No', r.wishlist ? 'Yes' : 'No', r.rating || '', r.drink || '', r.notes || '', placeMapUrl(b)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     });
     dl(`${cfg.city.toLowerCase()}-bars-guide.csv`, [cols.join(','), ...rows].join('\n'), 'text/csv');
     showToast(`Downloaded ${cfg.city} CSV`);
@@ -2191,11 +2371,12 @@
   });
   document.getElementById('btnShareCrawl').onclick = () => {
     const cfg = getCountryConfig();
+    const mapAppName = navProviderName();
     const stops = getCrawl().map(id => getAllBars().find(b => b.id === id)).filter(Boolean);
     if (!stops.length) return;
-    const text = `${cfg.city} Bar Crawl\n` + stops.map((b, i) => `${i + 1}. ${b.name} (${b.area})`).join('\n') + `\n\nGoogle Maps Walking Route:\n${gmapsCrawlUrl(stops)}`;
+    const text = `${cfg.city} Bar Crawl\n` + stops.map((b, i) => `${i + 1}. ${b.name} (${b.area})`).join('\n') + `\n\n${mapAppName} Route:\n${crawlMapUrl(stops)}`;
     if (navigator.share) navigator.share({ title: `${cfg.city} Bar Crawl`, text }).catch(() => {});
-    else navigator.clipboard?.writeText(text).then(() => showToast('Copied itinerary + Google Maps link'));
+    else navigator.clipboard?.writeText(text).then(() => showToast(`Copied itinerary + ${mapAppName} link`));
   };
   document.getElementById('crawlList').addEventListener('click', e => {
     const del = e.target.closest('[data-del]'); if (del) { toggleCrawl(del.dataset.del); return; }
@@ -2221,7 +2402,9 @@
     document.getElementById('pwaStatusText').textContent = isStandalone ? 'Installed on Home Screen ✓ (Offline ready)' : 'Works offline with native full-screen UI';
     const descEl = document.getElementById('settingsMapDesc');
     if (descEl) descEl.textContent = cfg.map.providerDesc;
-    document.getElementById('setExportKml').textContent = `Export All ${getAllBars().length} ${cfg.city} Bars to Google My Maps (.kml)`;
+    document.getElementById('setExportKml').textContent = usesAmap()
+      ? `Export All ${getAllBars().length} ${cfg.city} Bars (.kml)`
+      : `Export All ${getAllBars().length} ${cfg.city} Bars to Google My Maps (.kml)`;
     document.getElementById('setAddCustomBar').textContent = `+ Add a Custom ${cfg.city} Bar`;
     document.getElementById('settingsBackdrop').classList.remove('hidden');
   };
@@ -2267,6 +2450,7 @@
   document.getElementById('customBarForm').onsubmit = e => {
     e.preventDefault();
     const cfg = getCountryConfig();
+    const mapAppName = navProviderName();
     const area = document.getElementById('cbArea').value;
     const base = areaCoords[area] || cfg.map.center;
     const sig = document.getElementById('cbSignature').value.trim() || 'House signature cocktail';
@@ -2282,14 +2466,14 @@
       lat: base[0] + (Math.random() - 0.5) * 0.002, lng: base[1] + (Math.random() - 0.5) * 0.002,
       style: document.getElementById('cbStyle').value.trim() || 'Cocktail Bar', cats: ['speakeasy'],
       photo: cfg.defaultPhoto, googleRating: 4.8, price: '$$$', avgDrink: cfg.defaultAvgDrink,
-      hours: 'Check Google Maps', shortHours: 'Open evenings',
+      hours: `Check ${mapAppName}`, shortHours: 'Open evenings',
       signature: sig,
       summary: `Custom ${cfg.city} bar added to your personal passport.`,
       reservation: {
         url: customResUrl || null,
         platform: customResUrl ? 'Booking Page' : null,
         phone: customPhone || null,
-        note: customResUrl ? 'Online reservation link added by you' : (customPhone ? 'Contact directly by phone to reserve.' : 'Check Google Maps for phone number and reservation options.')
+        note: customResUrl ? 'Online reservation link added by you' : (customPhone ? 'Contact directly by phone to reserve.' : `Check ${mapAppName} for phone number and reservation options.`)
       },
       alcohol: { specialties: { gin: sig }, serves: { whisky: 'House spirits & classics' } }
     };
