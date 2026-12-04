@@ -14,7 +14,7 @@
   const STORAGE_KEY = 'sg50_airbnb_pwa_v1';
   const MAP_THEME_STORAGE = 'sg50_map_theme';
   const COUNTRY_STORAGE = 'sg50_country_v1';
-  const COUNTRY_ORDER = ['sg', 'sh'].filter(code => countries[code]);
+  const COUNTRY_ORDER = ['sg', 'my', 'sh'].filter(code => countries[code]);
 
   // Crisp inline circular SVG flags (consistent across iOS, Android, macOS, Windows, Linux)
   const COUNTRY_FLAGS = {
@@ -30,6 +30,20 @@
         <circle cx="11.9" cy="10.2" r="0.95"/>
         <circle cx="10.9" cy="7.1" r="0.95"/>
       </g>
+    </svg>`,
+    my: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" fill="#FFFFFF"/>
+      <rect y="0" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="4.57" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="9.14" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="13.71" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="18.29" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="22.86" width="32" height="2.29" fill="#CC0001"/>
+      <rect y="27.43" width="32" height="2.29" fill="#CC0001"/>
+      <rect width="18" height="18.29" fill="#010066"/>
+      <circle cx="9.2" cy="10.5" r="3.85" fill="#FFCC00"/>
+      <circle cx="10.5" cy="10.5" r="3.15" fill="#010066"/>
+      <polygon fill="#FFCC00" points="13.7,7.8 14.0,9.3 14.9,8.0 14.5,9.5 15.9,8.8 14.8,10.0 16.4,9.9 14.9,10.5 16.4,11.1 14.8,11.0 15.9,12.2 14.5,11.5 14.9,13.0 14.0,11.7 13.7,13.2 13.4,11.7 12.5,13.0 12.9,11.5 11.5,12.2 12.6,11.0 11.0,11.1 12.4,10.5 11.0,9.9 12.6,10.0 11.5,8.8 12.9,9.5 12.5,8.0 13.4,9.3"/>
     </svg>`,
     sh: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="32" height="32" fill="#DE2910"/>
@@ -91,6 +105,9 @@
     'chinese whisky': ['chinese single malt', 'laizhou', 'chinese whisky'],
     'baijiu': ['baijiu', 'huangjiu', 'shaoxing'],
     'huangjiu': ['huangjiu', 'shaoxing', 'baijiu'],
+    'tuak': ['tuak', 'rice spirit', 'rice wine'],
+    'pisco': ['pisco', 'brandy'],
+    'jungle bird': ['jungle bird', 'rum'],
     'grower champagne': ['grower', 'blanc de blancs'],
     'natural wine': ['natural wine', 'natural wines', 'low-intervention', 'skin-contact', 'pét-nat', 'pet-nat', 'biodynamic'],
     'pet-nat': ['pét-nat', 'pet-nat'],
@@ -112,6 +129,7 @@
     customBars: [],
     crawls: {
       sg: [...((countries.sg && countries.sg.defaultCrawl) || ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'])],
+      my: [...((countries.my && countries.my.defaultCrawl) || ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'])],
       sh: [...((countries.sh && countries.sh.defaultCrawl) || ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'])]
     },
     tab: 'explore', // explore | wishlists | crawl | passport
@@ -167,8 +185,9 @@
           state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
         }
         if (p.crawls && typeof p.crawls === 'object') {
-          if (Array.isArray(p.crawls.sg)) state.crawls.sg = p.crawls.sg;
-          if (Array.isArray(p.crawls.sh)) state.crawls.sh = p.crawls.sh;
+          COUNTRY_ORDER.forEach(c => {
+            if (Array.isArray(p.crawls[c])) state.crawls[c] = p.crawls[c];
+          });
         } else if (Array.isArray(p.crawl)) {
           state.crawls.sg = p.crawl;
         }
@@ -2091,7 +2110,7 @@
       const desc = [b.ribbon || (b.googleRating ? `${b.googleRating.toFixed(1)}★ Rating` : `${cfg.city} Bar`), `${b.area} · ${b.style}`, b.address, b.hours, specKeys ? `Specializes in: ${specKeys}` : '', r.visited ? `Visited (${r.visitDate || 'Yes'})` : '', r.rating ? `My Rating: ${'★'.repeat(r.rating)}` : '', r.drink ? `Tried: ${r.drink}` : '', r.notes].filter(Boolean).join('\n');
       return `<Placemark><name>${xmlEsc(b.name)}</name><description>${xmlEsc(desc)}</description><Point><coordinates>${b.lng},${b.lat},0</coordinates></Point></Placemark>`;
     }).join('')}</Folder>`).join('');
-    const slug = cfg.city.toLowerCase();
+    const slug = cfg.city.toLowerCase().replace(/\s+/g, '-');
     dl(`${slug}-bars-guide.kml`, `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xmlEsc(cfg.brandText.toUpperCase())} — ${xmlEsc(cfg.city)} Cocktail &amp; Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
     showToast(usesAmap() ? `Downloaded ${cfg.city} KML file` : `Downloaded ${cfg.city} KML for Google My Maps`);
   }
@@ -2105,7 +2124,8 @@
       const specs = Object.keys((b.alcohol && b.alcohol.specialties) || {}).join('; ');
       return [cfg.city, b.name, b.source === 'google_top' ? 'Top Rated 4.6★+' : 'the50.com', b.googleRating || '', b.worldRank || '', b.asiaRank || '', b.area, b.address, b.style, b.avgDrink || b.price, specs, r.visited ? 'Yes' : 'No', r.wishlist ? 'Yes' : 'No', r.rating || '', r.drink || '', r.notes || '', placeMapUrl(b)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     });
-    dl(`${cfg.city.toLowerCase()}-bars-guide.csv`, [cols.join(','), ...rows].join('\n'), 'text/csv');
+    const slug = cfg.city.toLowerCase().replace(/\s+/g, '-');
+    dl(`${slug}-bars-guide.csv`, [cols.join(','), ...rows].join('\n'), 'text/csv');
     showToast(`Downloaded ${cfg.city} CSV`);
   }
 
@@ -2421,8 +2441,9 @@
       if (p.records) state.records = p.records;
       if (Array.isArray(p.customBars)) state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
       if (p.crawls && typeof p.crawls === 'object') {
-        if (Array.isArray(p.crawls.sg)) state.crawls.sg = p.crawls.sg;
-        if (Array.isArray(p.crawls.sh)) state.crawls.sh = p.crawls.sh;
+        COUNTRY_ORDER.forEach(c => {
+          if (Array.isArray(p.crawls[c])) state.crawls[c] = p.crawls[c];
+        });
       } else if (Array.isArray(p.crawl)) {
         state.crawls.sg = p.crawl;
       }

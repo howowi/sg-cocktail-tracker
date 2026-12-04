@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sg50-bars-v11';
+const CACHE_NAME = 'sg50-bars-v12';
 
 const CORE_ASSETS = [
   './',

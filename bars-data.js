@@ -1,5 +1,6 @@
-// Curated Singapore & Shanghai Bars Directory (2026)
+// Curated Singapore, Kuala Lumpur & Shanghai Bars Directory (2026)
 // Singapore: 34 active bars from the50.com + 45 Central Area 4.6★–5.0★ Google Maps bars (79 bars)
+// Kuala Lumpur: 10 active bars from the50.com + 34 Central KL 4.6★–5.0★ & 2026 acclaimed bars (44 bars)
 // Shanghai: 10 active bars from the50.com + 31 Central Shanghai 4.6★+ & 2026 acclaimed bars (41 bars)
 // Every bar includes verified real venue photos, reservations/contact details, and Alcohol Search pours.
 
@@ -43,6 +44,45 @@ window.SG_BARS_DATA = {
         ]
       },
       areas: ['Tanjong Pagar', 'Amoy Street', 'Duxton Hill', 'Bugis & Purvis St', 'Boat Quay', 'Marina Bay', 'Orchard', 'River Valley']
+    },
+    my: {
+      id: 'my',
+      name: 'Kuala Lumpur',
+      dropdownTitle: 'Kuala Lumpur, Malaysia',
+      dropdownSub: 'KLCC, Chinatown & Bangsar',
+      shortLabel: 'KL',
+      brandText: 'kl50',
+      city: 'Kuala Lumpur',
+      regionLabel: 'Central KL',
+      searchPlaceholder: 'Anywhere in KL',
+      crawlSearchPlaceholder: 'Search KL bars to add...',
+      addressPlaceholder: 'Street address in Kuala Lumpur',
+      currency: 'RM',
+      defaultAvgDrink: 'RM52',
+      phonePlaceholder: 'Phone (optional, +60 ...)',
+      defaultPhoto: 'kl-three-x-co',
+      defaultCrawl: ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'],
+      presetIds: ['kl-chinatown-icons', 'kl-bangsar-damansara', 'kl-klcc-trx-skyline', 'kl-whisky-wine-vinyl'],
+      navProvider: 'google',
+      navName: 'Google Maps',
+      map: {
+        engine: 'openfreemap',
+        providerLabel: 'OpenFreeMap (OpenStreetMap)',
+        providerDesc: 'Interactive Kuala Lumpur map is powered by OpenFreeMap (OpenStreetMap vector tiles) — 100% free with zero API key, Light & Night styles, and live GPS. Walking directions and place links open natively in Google Maps.',
+        center: [3.1480, 101.6960],
+        zoom: 13,
+        minZoom: 10,
+        maxZoom: 18,
+        bounds: [[2.98, 101.52], [3.28, 101.84]],
+        focusViews: [
+          { key: 'all', label: 'Central KL', view: [3.1480, 101.6960, 13] },
+          { key: 'chinatown', label: 'Chinatown', view: [3.1430, 101.6975, 16] },
+          { key: 'klcc', label: 'KLCC & TRX', view: [3.1530, 101.7160, 15] },
+          { key: 'bb', label: 'Bukit Bintang', view: [3.1470, 101.7095, 16] },
+          { key: 'bangsar', label: 'Bangsar & Damansara', view: [3.1410, 101.6660, 14] }
+        ]
+      },
+      areas: ['Chinatown & Petaling St', 'KLCC & TRX', 'Bukit Bintang', 'Bangsar & Damansara', 'Chow Kit & KL Sentral']
     },
     sh: {
       id: 'sh',
@@ -126,14 +166,14 @@ window.SG_BARS_DATA = {
       label: 'Rum',
       fullLabel: 'Aged Rum & Tiki',
       emoji: '🏴‍☠️',
-      aliases: ['rum', 'rhum', 'agricole', 'caroni', 'jamaican rum', 'dark rum', 'spiced rum', 'daiquiri', 'mai tai', 'mojito', 'tiki', 'cachaca', 'cachaça', 'punch']
+      aliases: ['rum', 'rhum', 'agricole', 'caroni', 'jamaican rum', 'dark rum', 'spiced rum', 'daiquiri', 'mai tai', 'mojito', 'tiki', 'cachaca', 'cachaça', 'punch', 'jungle bird']
     },
     {
       id: 'sake',
       label: 'Sake & Shochu',
       fullLabel: 'Sake, Shochu & Asian Spirits',
       emoji: '🍶',
-      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'shochu', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'chu-hi', 'baijiu', 'huangjiu', 'moutai', 'shaoxing']
+      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'shochu', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'chu-hi', 'baijiu', 'huangjiu', 'moutai', 'shaoxing', 'tuak']
     },
     {
       id: 'amaro',
@@ -5452,6 +5492,1960 @@ window.SG_BARS_DATA = {
           whisky: 'Classic highballs & Old Fashioneds'
         }
       }
+    },
+
+    // ==================== THE50.COM KUALA LUMPUR COLLECTION (10 ACTIVE BARS) ====================
+    {
+      id: 'kl-three-x-co',
+      country: 'my',
+      name: 'Three X Co',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 32,
+      ribbon: 'Best in MY · #32',
+      area: 'Bangsar & Damansara',
+      landmark: 'Bangsar Shopping Centre L3',
+      address: 'Lot T6A, Level 3, Bangsar Shopping Centre, 285 Jalan Maarof, Bangsar, 59000 Kuala Lumpur',
+      lat: 3.14322,
+      lng: 101.66729,
+      style: 'Art-Deco Oriental Barbershop Speakeasy',
+      cats: ['top50', 'world', 'toprated', 'speakeasy'],
+      photo: 'kl-three-x-co',
+      googleRating: 4.6,
+      reviewCount: 238,
+      price: '$$$',
+      avgDrink: 'RM55',
+      hours: 'Mon–Thu 5pm–12am · Fri–Sat 5pm–1am · Sun Closed',
+      shortHours: 'Mon–Sat · until 1am',
+      signature: 'Whimsy Wabbit, Mellow Michel, Smokey Sierra & heritage Malaysian-Chinese signatures',
+      summary: 'Crowned Best Bar in Malaysia at #32 on Asia\'s 50 Best Bars 2026, Three X Co hides behind an emerald barbershop door in Bangsar — serving jewel-like, hyper-technical cocktails rooted in Southeast Asian pantry flavours and legendary warm hospitality.',
+      the50Url: 'https://www.the50.com/bars/best-in-asia/the-list/three-x-co.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 19-336 6031',
+        whatsapp: '60193366031',
+        email: 'hello@threexco.com',
+        website: 'https://www.threexco.com/',
+        note: 'WhatsApp or call +60 19-336 6031 to reserve bar counter or lounge seats, especially on Fridays & Saturdays.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Botanical & clarified Malaysian-accented gin signatures & precision Martinis',
+          whisky: 'Smoky tea-infused Scotch, Japanese whisky twists & Old Fashioned riffs (Smokey Sierra)'
+        },
+        serves: {
+          rum: 'Spiced & tropical clarified rum signatures',
+          tequila: 'Bright agave & citrus cocktails',
+          sake: 'Umeshu, sake & Sarawak tuak-accented Asian spirit creations',
+          amaro: 'Herbal aperitivo & bitter-sweet house riffs',
+          champagne: 'Champagne & sparkling pours by the bottle',
+          mocktails: 'Artisanal zero-proof botanical & tea cocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-bar-trigona',
+      country: 'my',
+      name: 'Bar Trigona',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 38,
+      ribbon: 'Asia #38 · Sustainable',
+      area: 'KLCC & TRX',
+      landmark: 'Four Seasons Hotel KL L6',
+      address: 'Level 6, Four Seasons Hotel Kuala Lumpur, 145 Jalan Ampang, 50450 Kuala Lumpur',
+      lat: 3.15938,
+      lng: 101.71484,
+      style: 'Sustainable Luxury Hotel Cocktail Bar',
+      cats: ['top50', 'world', 'hotel', 'sustainable'],
+      photo: 'kl-bar-trigona',
+      googleRating: 4.5,
+      reviewCount: 685,
+      price: '$$$$',
+      avgDrink: 'RM68',
+      hours: 'Daily 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: 'Trigona stingless-bee honey flights, claypot-aged cocktails & Telmont Champagne',
+      summary: 'Perched beneath soaring mirrored arches at Four Seasons Hotel KL, #38 Asia\'s 50 Best Bar Trigona champions Malaysia\'s farm-to-glass movement — working directly with local stingless-bee keepers, fig orchards, and sustainable growers.',
+      the50Url: 'https://www.the50.com/bars/best-in-asia/the-list/bar-trigona.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2382 8670',
+        website: 'https://www.fourseasons.com/kualalumpur/dining/lounges/bar-trigona/',
+        note: 'Call +60 3-2382 8670 or book via Four Seasons KL Concierge for skyline window tables.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Claypot-aged Scotch & trigona honey Old Fashioned flights plus rare single malts',
+          champagne: 'Sustainable Maison Telmont & prestige cuvée Champagne by the glass and bottle',
+          gin: 'Foraged Malaysian botanical & citrus-peel sustainable gin cocktails'
+        },
+        serves: {
+          rum: 'Root-to-shoot tropical spiced & aged rum serves',
+          tequila: 'Artisanal blanco & mezcal signatures',
+          wine: 'Sommelier-selected Old & New World cellar wines',
+          cognac: 'Vintage Cognac & artisanal digestifs',
+          mocktails: 'Zero-waste farm-to-glass non-alcoholic elixirs'
+        }
+      }
+    },
+    {
+      id: 'kl-reka-bar',
+      country: 'my',
+      name: 'Reka:Bar',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 63,
+      ribbon: 'Asia #63 · Flavour Lab',
+      area: 'Bangsar & Damansara',
+      landmark: 'Jalan Setia Bakti',
+      address: '67M, Jalan Setia Bakti, Bukit Damansara, 50490 Kuala Lumpur',
+      lat: 3.15469,
+      lng: 101.65612,
+      style: 'Post-Modern Culinary Cocktail Flavour Lab',
+      cats: ['top50', 'world', 'toprated', 'sustainable'],
+      photo: 'kl-reka-bar',
+      googleRating: 4.8,
+      reviewCount: 284,
+      price: '$$$',
+      avgDrink: 'RM55',
+      hours: 'Mon & Thu 6pm–1am · Wed 6pm–12am · Fri–Sat 6pm–2am · Sun 5pm–12am · Tue Closed',
+      shortHours: 'Wed–Mon · until 2am',
+      signature: 'Naughty Congee, rotary-evaporated savoury spirits & neon sci-fi bar counter',
+      summary: 'Ranked #63 on Asia\'s 50 Best Bars 2026 and Tatler\'s Best Innovation winner, Reka:Bar pairs a sleek retro-futuristic Damansara lounge with a full rotary-evaporator flavour lab turning local dishes into crystal-clear cocktails.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Reka.html',
+      reservation: {
+        url: 'https://reservation.umai.io/en/widget/reka-bar',
+        platform: 'UMAI',
+        phone: '+60 10-287 8908',
+        whatsapp: '60102878908',
+        note: 'Reserve counter seats via UMAI or WhatsApp +60 10-287 8908.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Rotary-distilled savoury & aromatic botanical gin signatures',
+          vodka: 'Clarified culinary spirit creations including the signature Naughty Congee'
+        },
+        serves: {
+          whisky: 'Redistilled & fat-washed single malt & bourbon signatures',
+          tequila: 'Clarified smoky mezcal & agave highballs',
+          rum: 'Tropical clarified rum & lacto-fermented fruit pours',
+          amaro: 'House-built bitter aperitifs & herbal vermouth riffs',
+          mocktails: 'Lab-distilled zero-proof culinary cocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-penrose',
+      country: 'my',
+      name: 'Penrose KL',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 64,
+      ribbon: 'Asia #64 · 5-Pillar Craft',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Jalan Petaling',
+      address: '149 Jalan Petaling, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14143,
+      lng: 101.69790,
+      style: 'Minimalist Counter-Style Craft Cocktail Bar',
+      cats: ['top50', 'world', 'toprated', 'ginza', 'heritage'],
+      photo: 'kl-penrose',
+      googleRating: 4.6,
+      reviewCount: 471,
+      price: '$$$',
+      avgDrink: 'RM60',
+      hours: 'Wed–Sun 7pm–1am · Mon–Tue Closed',
+      shortHours: 'Wed–Sun · 7pm – 1am',
+      signature: 'Ume Fuji, Xoco Negro, Rum Musa & 5-pillar minimalist modern classics',
+      summary: 'Jon Lee\'s razor-sharp 25-seat Chinatown flagship — Asia #64 (2026), former #10 Asia, and Tatler Malaysia Bar of the Year — builds every cocktail around five disciplined pillars: Alcohol, Taste, Flavour, Dilution, and Body.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Penrose.html',
+      reservation: {
+        url: 'https://reservation.umai.io/en/widget/penrose',
+        platform: 'UMAI',
+        note: 'Reservations strongly recommended via UMAI; intimate 25-seat counter fills quickly.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Architectural dry Martinis, Gibsons & botanical five-pillar gin classics',
+          whisky: 'Crystal-clear ice highballs, stirred Scotch & bourbon masterpieces',
+          rum: 'Banana-infused Rum Musa & spirit-forward aged rum riffs'
+        },
+        serves: {
+          sake: 'Umeshu & Japanese plum signatures (Ume Fuji)',
+          tequila: 'Precision agave & cacao cocktails (Xoco Negro)',
+          cognac: 'Structured Cognac & sherry-accented nightcaps',
+          amaro: 'Balanced Negronis & bitter-sweet digestifs',
+          mocktails: 'Five-pillar calibrated zero-proof cocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-cabinet-8',
+      country: 'my',
+      name: 'Cabinet 8 KL',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 65,
+      ribbon: 'Asia #65 · Bookshelf Door',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Jalan Sultan',
+      address: '70 Jalan Sultan, Chinatown, 50000 Kuala Lumpur (behind Neighbour Club bookshelf)',
+      lat: 3.14402,
+      lng: 101.69852,
+      style: 'Hidden Tea-Infused Bookshelf Speakeasy',
+      cats: ['top50', 'world', 'toprated', 'speakeasy'],
+      photo: 'kl-cabinet-8',
+      googleRating: 4.7,
+      reviewCount: 158,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Daily 7pm–1am',
+      shortHours: 'Daily · 7pm – 1am',
+      signature: 'Jasmine Tea Sour, Pu Er Tea Fizzy, Lapsang Souchong Old Fashioned & Guava Paloma',
+      summary: 'A breakout 2026 Asia\'s 50 Best #65 new entry hidden behind a sliding bookshelf inside Chinatown\'s Neighbour Club, celebrating artisanal Chinese loose-leaf teas paired with modern cocktail craft in a warm, low-lit room.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Cabinet-8-KL.html',
+      reservation: {
+        url: 'https://www.myfunnow.com/en/branches/3368404763712',
+        platform: 'FunNow',
+        note: 'Book counter or booth seating via FunNow; walk into Neighbour Club and look for Cabinet 8.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Lapsang Souchong Old Fashioned & tea-steeped Scotch & bourbon pours',
+          gin: 'Jasmine Tea Sour & floral Chinese tea-infused gin cocktails'
+        },
+        serves: {
+          tequila: 'Guava Paloma & citrus agave refreshers',
+          rum: 'Pu Er Tea Fizzy & aged rum serves',
+          amaro: 'Herbal tea-vermouth aperitivo riffs',
+          mocktails: 'Cold-brewed artisanal Chinese tea zero-proof pours'
+        }
+      }
+    },
+    {
+      id: 'kl-coley',
+      country: 'my',
+      name: 'Coley',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 83,
+      ribbon: 'Asia #83 · KL Institution',
+      area: 'Bangsar & Damansara',
+      landmark: 'Jalan Abdullah, Bangsar',
+      address: '6-G, Jalan Abdullah, Bangsar, 59000 Kuala Lumpur',
+      lat: 3.13034,
+      lng: 101.67845,
+      style: 'Unpretentious Neighbourhood Cocktail Institution',
+      cats: ['top50', 'world', 'toprated', 'heritage'],
+      photo: 'kl-coley',
+      googleRating: 4.6,
+      reviewCount: 520,
+      price: '$$$',
+      avgDrink: 'RM46',
+      hours: 'Mon–Sat 5pm–1am · Sun Closed',
+      shortHours: 'Mon–Sat · 5pm – 1am',
+      signature: 'Gin & Coconut, claypot-aged Hanky Panky & classic cocktail mastery',
+      summary: 'Named after Savoy legend Ada "Coley" Coleman, CK Kho\'s beloved Bangsar pioneer (#83 Asia\'s 50 Best 2026) sets the gold standard for warm, zero-pretension neighbourhood hospitality and pitch-perfect classics.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Coley.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 19-270 9179',
+        whatsapp: '60192709179',
+        note: 'WhatsApp or call +60 19-270 9179 for table reservations; bar stools welcome walk-ins.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Signature Gin & Coconut, claypot-aged Hanky Panky & classic Martinis',
+          amaro: 'Fernet-Branca & sweet vermouth classics honoring Ada Coleman'
+        },
+        serves: {
+          whisky: 'Balanced Boulevardiers, Whisky Sours & single malt drams',
+          rum: 'Crisp Daiquiris & tropical Malaysian-fruit rum pours',
+          tequila: 'Clean Margaritas & agave highballs',
+          cognac: 'Sidecars & classic brandy cocktails',
+          mocktails: 'Fresh tropical citrus & botanical zero-proof coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-junglebird',
+      country: 'my',
+      name: 'JungleBird',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Rum Temple',
+      area: 'Bangsar & Damansara',
+      landmark: 'Plaza Damansara',
+      address: '61M, Jalan Medan Setia 1, Plaza Damansara, Bukit Damansara, 50490 Kuala Lumpur',
+      lat: 3.15026,
+      lng: 101.65345,
+      style: 'Malaysia\'s First Dedicated Rum & Tiki Bar',
+      cats: ['top50'],
+      photo: 'kl-junglebird',
+      googleRating: 4.5,
+      reviewCount: 508,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Mon–Thu 5pm–1am · Fri 5pm–2am · Sat 3pm–2am · Sun 3pm–1am',
+      shortHours: 'Daily · until 2am',
+      signature: 'House Jungle Bird, Cendol Piña Colada & 100+ Caribbean and Asian rums',
+      summary: 'Named after Malaysia\'s most famous contribution to cocktail history, this breezy, rattan-clad 50 Best Discovery rum temple in Plaza Damansara boasts 100+ rums from Jamaica to Martinique alongside infectious island hospitality.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/JungleBird.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 13-839 5715',
+        whatsapp: '60138395715',
+        note: 'WhatsApp or call +60 13-839 5715 to book a booth or tropical lounge table.'
+      },
+      alcohol: {
+        specialties: {
+          rum: '100+ rare Caribbean, agricole & spiced rums, House Jungle Bird & Cendol Piña Colada',
+          amaro: 'Campari-driven Jungle Bird riffs & bittersweet tropical aperitifs'
+        },
+        serves: {
+          tequila: 'Agave & charred-pineapple tropical serves',
+          gin: 'Botanical island sours & highballs',
+          whisky: 'Rum-cask finished whiskies & stirred classics',
+          beer: 'Crisp tropical lagers & craft brews',
+          mocktails: 'Fresh pineapple, pandan & coconut zero-proof tiki coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-bar-mizukami',
+      country: 'my',
+      name: 'Bar Mizukami',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 4.9★ Omakase',
+      area: 'KLCC & TRX',
+      landmark: 'Bangunan Ming Annexe',
+      address: 'Bangunan Ming Annexe, 9 Jalan Ampang, City Centre, 50100 Kuala Lumpur',
+      lat: 3.15135,
+      lng: 101.69772,
+      style: '10-Seat Ginza-Style No-Menu Omakase Bar',
+      cats: ['top50', 'toprated', 'ginza', 'speakeasy'],
+      photo: 'kl-bar-mizukami',
+      googleRating: 4.9,
+      reviewCount: 91,
+      price: '$$$',
+      avgDrink: 'RM55',
+      hours: 'Tue–Fri 6pm–12am · Sat 1pm–7pm · Sun–Mon Closed',
+      shortHours: 'Tue–Sat · Omakase',
+      signature: 'FloWari (umeshu & Hinoki bitters) & bespoke Midnight Diner omakase cocktails',
+      summary: 'A newly minted 2026 50 Best Discovery gem tucked inside Ming Annexe, where Malaysian bartending legend Shawn Chong crafts bespoke, zero-menu cocktails across an intimate 10-seat Japanese-minimalist wooden counter.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Bar-Mizukami.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 16-301 6498',
+        whatsapp: '60163016498',
+        website: 'https://solo.to/bar.mizukami',
+        note: 'Only 10 counter seats — WhatsApp +60 16-301 6498 in advance to secure a seating.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Artisanal umeshu, shochu & Japanese mizuwari craft pours (FloWari)',
+          whisky: 'Hand-carved ice Japanese whisky highballs & bespoke single malt cocktails',
+          gin: 'Ginza-precision dry Martinis & seasonal fruit omakase serves'
+        },
+        serves: {
+          rum: 'Aged rum stirred bespoke nightcaps',
+          cognac: 'Brandy & seasonal orchard fruit classics',
+          amaro: 'Bitter-sweet Japanese herbal digestifs',
+          mocktails: 'Tailored bespoke zero-proof omakase pours on request'
+        }
+      }
+    },
+    {
+      id: 'kl-franks-bar',
+      country: 'my',
+      name: "Frank's Bar",
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Jazz Speakeasy',
+      area: 'KLCC & TRX',
+      landmark: 'Avenue K Level 3',
+      address: 'Unit 06, Level 3, Avenue K, 156 Jalan Ampang, KLCC, 50450 Kuala Lumpur',
+      lat: 3.15927,
+      lng: 101.71351,
+      style: 'Sinatra-Era Classic Speakeasy & Vinyl Lounge',
+      cats: ['top50', 'speakeasy', 'listening'],
+      photo: 'kl-franks-bar',
+      googleRating: 4.5,
+      reviewCount: 240,
+      price: '$$$',
+      avgDrink: 'RM52',
+      hours: 'Sun–Mon 6pm–12am · Tue–Sat 6pm–2am',
+      shortHours: 'Daily · until 2am',
+      signature: 'Sound-aged Negronis & Manhattans, bespoke Martinis & live jazz vinyl sets',
+      summary: 'Hidden behind a discreet door off Avenue K directly across from the Petronas Twin Towers, this 50 Best Discovery velvet-and-brass speakeasy pays homage to Frank Sinatra with sound-aged spirits and timeless cocktails.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Franks-Bar.html',
+      reservation: {
+        url: 'https://www.sevenrooms.com/explore/franksinatrascocktailbar/reservations/create/search/',
+        platform: 'SevenRooms',
+        phone: '+60 12-674 4860',
+        whatsapp: '60126744860',
+        note: 'Reserve plush velvet booths or bar seats online via SevenRooms.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Sound-aged Manhattans, Old Fashioneds & vintage Bourbon/Scotch pours',
+          gin: 'Ice-cold Sinatra-era Dry Martinis & Gibsons',
+          amaro: 'Barrel & sonic-aged Negronis & classic Italian aperitifs'
+        },
+        serves: {
+          champagne: 'Classic Champagne cocktails & celebratory bottles',
+          cognac: 'Vintage Cognac, Armagnac & Sidecars',
+          rum: 'Dark rum sours & Old Cuban serves',
+          wine: 'Curated Italian & French red and white pours'
+        }
+      }
+    },
+    {
+      id: 'kl-terumi',
+      country: 'my',
+      name: 'TERUMI the tender bar',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 4.8★ Tender Bar',
+      area: 'Bangsar & Damansara',
+      landmark: 'Taman Paramount',
+      address: '9a, Jalan 20/16, Taman Paramount, 46300 Petaling Jaya, Selangor (Greater KL)',
+      lat: 3.10819,
+      lng: 101.62411,
+      style: 'Female-Led Japanese-Inspired Intimate Cocktail Bar',
+      cats: ['top50', 'toprated', 'ginza'],
+      photo: 'kl-terumi',
+      googleRating: 4.8,
+      reviewCount: 164,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Tue–Thu & Sun 6pm–12am · Fri–Sat 6pm–1am · Mon Closed',
+      shortHours: 'Tue–Sun · until 1am',
+      signature: 'Delicate seasonal fruit & botanical signatures with Japanese omotenashi service',
+      summary: 'A serene 50 Best Discovery sanctuary led by industry veteran Grace Choong — blending Japanese "tender bar" poise, crystal-clear hand-cut ice, and deeply comforting local-meets-Japanese flavour profiles.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/Malaysia/Kuala-Lumpur/Terumi.html',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 11-5915 0308',
+        whatsapp: '601159150308',
+        note: 'WhatsApp +60 11-5915 0308 to reserve counter seating; intimate space fills on weekends.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Silky Japanese-style botanical gin sours, florals & precision Martinis',
+          sake: 'Delicate sake, umeshu & yuzu-accented Japanese cocktail creations'
+        },
+        serves: {
+          whisky: 'Japanese whisky highballs & gently stirred classics',
+          rum: 'Light orchard-fruit & spiced rum signatures',
+          amaro: 'Subtle bitter-sweet vermouth & herbal nightcaps',
+          mocktails: 'Thoughtfully crafted zero-proof seasonal fruit infusions'
+        }
+      }
+    },
+
+    // ==================== CENTRAL KL 4.6★–5.0★ & 2026 ACCLAIMED BARS (34 BARS) ====================
+    {
+      id: 'kl-ps150',
+      country: 'my',
+      name: 'PS150',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Toy-Shop Speakeasy',
+      area: 'Chinatown & Petaling St',
+      landmark: '150 Jalan Petaling',
+      address: 'Ground Floor, 150 Jalan Petaling, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14102,
+      lng: 101.69811,
+      style: 'Iconic Heritage Toy-Shop Speakeasy',
+      cats: ['toprated', 'speakeasy', 'heritage'],
+      photo: 'kl-ps150',
+      googleRating: 4.6,
+      reviewCount: 1875,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'Lychee No. 3, Pandan-infused classics & 5-era Southeast Asian cocktail menu',
+      summary: 'KL\'s most iconic speakeasy enters its 10th year behind a vintage Petaling Street toy shop — unfolding across an intimate Opium Den, open-air tropical courtyard, and moody main bar with Southeast Asian-spiced classics.',
+      reservation: {
+        url: 'https://inline.app/booking/-N_iRMV2BeMC_RCtV6jK:inline-live-3/-N_iRMgeZlEn9Le3bvp5',
+        platform: 'Inline',
+        phone: '+60 3-7622 8777',
+        email: 'cocktails@ps150.my',
+        note: 'Book courtyard or main bar tables via Inline; walk-ins accepted subject to space.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Lychee No. 3 & Southeast Asian botanical gin twists across five cocktail eras',
+          rum: 'Spiced pandan & dark rum heritage cocktails'
+        },
+        serves: {
+          whisky: 'Smoky & spiced whisky sours, Old Fashioneds & highballs',
+          tequila: 'Chili, tamarind & citrus agave signatures',
+          amaro: 'Tropical-bitter Negronis & digestifs',
+          champagne: 'Sparkling cocktails & celebratory bottles',
+          mocktails: 'Asian-botanical zero-proof house creations'
+        }
+      }
+    },
+    {
+      id: 'kl-lavantha',
+      country: 'my',
+      name: 'Lavantha',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Best New Bar 2026',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Moxy KL Chinatown Vault',
+      address: 'Lower Ground Floor, Moxy Kuala Lumpur Chinatown, 1 Jalan Hang Lekiu, 50100 Kuala Lumpur',
+      lat: 3.14854,
+      lng: 101.69828,
+      style: 'Bank-Vault Library of Modern Classics',
+      cats: ['toprated', 'speakeasy', 'hotel'],
+      photo: 'kl-lavantha',
+      googleRating: 4.7,
+      reviewCount: 130,
+      price: '$$$$',
+      avgDrink: 'RM65',
+      hours: 'Tue–Thu 5:30pm–12am · Fri 5:30pm–2am · Sat 7pm–2am · Sun–Mon Closed',
+      shortHours: 'Tue–Sat · until 2am',
+      signature: 'Corpse Revivor #6 & 120 made-to-order modern classics across 10 spirits',
+      summary: 'Crowned Tatler Best New Bar 2026, Penrose founder Jon Lee\'s dramatic second act hides behind the heavy steel door of the historic Oriental Bank vault — housing black marble, champagne light, and a 120-drink library of modern classics.',
+      reservation: {
+        url: 'https://reservation.umai.io/en/widget/lavantha',
+        platform: 'UMAI',
+        phone: '+60 11-1706 3680',
+        whatsapp: '601117063680',
+        note: 'Reserve counter, lounge couches, or private vault room via UMAI.'
+      },
+      alcohol: {
+        specialties: {
+          cognac: 'Corpse Revivor #6 (Martell Noblige, fino sherry, blackberry & fig) & classic brandy pours',
+          champagne: 'Dedicated Champagne & sparkling classic cocktail chapter plus vintage bottles',
+          whisky: 'Spotlight bottle-to-cocktail service & rare Scotch, Bourbon and Japanese whisky'
+        },
+        serves: {
+          gin: 'Dedicated Martini section & 10-spirit classic library',
+          rum: 'Refined vintage & spiced rum classics',
+          tequila: 'Spirit-forward agave & mezcal classics',
+          amaro: 'Layered bittersweet aperitivo & sherry signatures',
+          vodka: 'Crisp modern classic vodka cocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-cacao-mixology',
+      country: 'my',
+      name: 'Cacao Mixology & Chocolate',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Level 75 Sky Bar',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Park Hyatt KL · Merdeka 118',
+      address: 'Level 75, Park Hyatt Kuala Lumpur, Presint Merdeka 118, 50118 Kuala Lumpur',
+      lat: 3.14162,
+      lng: 101.70069,
+      style: 'KL\'s Highest Chocolate & Cocktail Sky Bar',
+      cats: ['toprated', 'rooftop', 'hotel', 'listening'],
+      photo: 'kl-cacao-mixology',
+      googleRating: 4.6,
+      reviewCount: 411,
+      price: '$$$$',
+      avgDrink: 'RM72',
+      hours: 'Daily 5pm–12am',
+      shortHours: 'Daily · 5pm – 12am',
+      signature: 'The Cacao Club, Cacao Semai Martini, single-origin Malaysian cacao pairings & bossa nova',
+      summary: 'Floating 75 storeys up inside Merdeka 118 at Park Hyatt Kuala Lumpur — KL\'s highest cocktail bar and a Tatler Best 20 Malaysia 2026 standout — pairing single-origin Malaysian cacao infusions with live bossa nova and jaw-dropping clouds-eye views.',
+      reservation: {
+        url: 'https://www.tablecheck.com/en/park-hyatt-kl-cacao-mixology/reserve/message',
+        platform: 'TableCheck',
+        phone: '+60 19-235 1234',
+        email: 'diningreservations.kulph@hyatt.com',
+        note: 'Reserve window sunset seating well ahead via TableCheck (smart-casual dress code).'
+      },
+      alcohol: {
+        specialties: {
+          cognac: 'Single-origin Malaysian cacao-paired XO Cognac, Armagnac & dessert-spirit flights',
+          gin: 'Cacao Semai Martini & aromatic cacao-husk botanical gin creations',
+          champagne: 'Prestige Champagne pairings served 75 floors above KL'
+        },
+        serves: {
+          whisky: 'Sherry-cask single malts & cacao-butter washed Old Fashioneds',
+          rum: 'Dark aged rum & spiced chocolate elixirs',
+          wine: 'Sommelier-selected dessert, red & sparkling wines',
+          mocktails: 'Artisanal single-origin cacao & botanical zero-proof pours'
+        }
+      }
+    },
+    {
+      id: 'kl-pahit',
+      country: 'my',
+      name: 'Pahit',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Heritage Gin Bar',
+      area: 'Bukit Bintang',
+      landmark: 'Jalan Sin Chew Kee',
+      address: '3 Jalan Sin Chew Kee, Bukit Bintang, 50150 Kuala Lumpur',
+      lat: 3.14336,
+      lng: 101.70513,
+      style: '1920s Courtyard Shophouse Gin Temple',
+      cats: ['toprated', 'heritage'],
+      photo: 'kl-pahit',
+      googleRating: 4.6,
+      reviewCount: 733,
+      price: '$$$',
+      avgDrink: 'RM45',
+      hours: 'Tue–Sun 5pm–1am · Mon Closed',
+      shortHours: 'Tue–Sun · 5pm – 1am',
+      signature: 'Gin Pahit #2, Kopi Negroni, Jackfruit G&T & 80+ artisanal gins',
+      summary: 'Set beneath a glowing "Juniper & Joy" sign inside a crumbling 1920s shophouse courtyard on Jalan Sin Chew Kee, CK Kho\'s beloved gin temple celebrates 80+ global gins and sous-vide Malaysian tropical fruit infusions.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2110 0776',
+        whatsapp: '601123392756',
+        note: 'Call +60 3-2110 0776 or WhatsApp +60 11-2339 2756 to reserve courtyard or bar seats.'
+      },
+      alcohol: {
+        specialties: {
+          gin: '80+ independent global gins, Gin Pahit #2 & sous-vide Malaysian fruit G&Ts (pomelo, jackfruit, calamansi)',
+          amaro: 'Kopi Negroni & colonial aromatic-bitters aperitivo serves'
+        },
+        serves: {
+          whisky: 'Classic highballs & stirred whisky pours',
+          rum: 'Clean tropical rum sours',
+          wine: 'Refreshing crisp white & sparkling wines',
+          mocktails: 'Botanical house-infused non-alcoholic tonics'
+        }
+      }
+    },
+    {
+      id: 'kl-humboldt',
+      country: 'my',
+      name: 'Humboldt',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · South American',
+      area: 'Bangsar & Damansara',
+      landmark: 'Bukit Damansara',
+      address: '73-1, Jalan Setia Bakti, Bukit Damansara, 50490 Kuala Lumpur',
+      lat: 3.15487,
+      lng: 101.65624,
+      style: 'South American Pisco, Agave & Rum Cocktail Bar',
+      cats: ['toprated'],
+      photo: 'kl-humboldt',
+      googleRating: 4.9,
+      reviewCount: 64,
+      price: '$$$',
+      avgDrink: 'RM50',
+      hours: 'Wed–Thu & Sun 5pm–1am · Fri–Sat 5pm–2am · Mon–Tue Closed',
+      shortHours: 'Wed–Sun · until 2am',
+      signature: 'Chilcano, Chocolate Santafereño, Anisada & rare Latin American spirits',
+      summary: 'From the JungleBird founders and honoured in Tatler Best-in-Class 2026, Humboldt channels the Chilean ocean current through glowing amber geometric interiors, penguin art, and vivid Peruvian, Chilean & Colombian cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 17-325 6448',
+        whatsapp: '60173256448',
+        note: 'WhatsApp or call +60 17-325 6448 to reserve counter or lounge tables.'
+      },
+      alcohol: {
+        specialties: {
+          cognac: 'Chilean & Peruvian Pisco signatures including the vibrant ginger-citrus Chilcano',
+          rum: 'Clarified Chocolate Santafereño (parmesan & cacao rum) & Latin cane spirits',
+          tequila: 'Artisanal Mexican mezcal, agave & Andean botanical serves'
+        },
+        serves: {
+          gin: 'Anisada (Tanqueray No. 10, Aperol, fig & eucalyptus) & botanical highballs',
+          wine: 'South American Chilean & Argentinian wine pours',
+          amaro: 'Bitter-citrus aperitivos',
+          mocktails: 'Dedicated low-proof & zero-proof South American coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-bar-gaya',
+      country: 'my',
+      name: 'Bar Gaya',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '5.0★ · Bangsar Hit 2026',
+      area: 'Bangsar & Damansara',
+      landmark: 'Jalan Telawi 5',
+      address: '11A Jalan Telawi 5, Bangsar Baru, 59100 Kuala Lumpur',
+      lat: 3.13284,
+      lng: 101.67143,
+      style: 'Nostalgic Malaysian Craft Cocktail Bar',
+      cats: ['toprated', 'heritage'],
+      photo: 'kl-bar-gaya',
+      googleRating: 5.0,
+      reviewCount: 345,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Mon–Sat 5pm–1am · Sun Closed',
+      shortHours: 'Mon–Sat · 5pm – 1am',
+      signature: 'Balik Pulau, Pei Pa Koa Gin Tonic & playful Malaysian nostalgia cocktails',
+      summary: 'Boasting a stellar 5.0★ rating across 345+ reviews, ex-Three X Co veteran David Hans\'s warm Bangsar bar celebrates Malaysian childhood memories in liquid form — from nutmeg-spiced Balik Pulau to soothing Pei Pa Koa G&Ts.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 11-3941 3019',
+        whatsapp: '601139413019',
+        note: 'WhatsApp +60 11-3941 3019 to reserve bar stools or tables; lively Bangsar crowd on weekends.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Pei Pa Koa Gin Tonic, Balik Pulau nutmeg & Malaysian-herb gin creations',
+          whisky: 'Nostalgic kopitiam & local-spice whisky riffs'
+        },
+        serves: {
+          rum: 'Tropical gula melaka & pandan rum signatures',
+          tequila: 'Bright calamansi & asam boi agave highballs',
+          sake: 'Umeshu & Asian rice-spirit signatures',
+          mocktails: 'Herbal & tropical Malaysian zero-proof mocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-bar-none',
+      country: 'my',
+      name: 'Bar None',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Day-to-Night Craft',
+      area: 'Bangsar & Damansara',
+      landmark: 'Jalan Kemuja, Bangsar',
+      address: '28A Jalan Kemuja, Bangsar, 59000 Kuala Lumpur',
+      lat: 3.12880,
+      lng: 101.67905,
+      style: 'Art-Filled AM-to-PM Modern Classics Bar',
+      cats: ['toprated'],
+      photo: 'kl-bar-none',
+      googleRating: 4.7,
+      reviewCount: 23,
+      price: '$$$',
+      avgDrink: 'RM46',
+      hours: 'Mon–Thu 3pm–12am · Fri 3pm–1am · Sat 6pm–1am · Sun Closed',
+      shortHours: 'Mon–Sat · 3pm – 1am',
+      signature: 'None-tini, Carinosa, charred-pineapple Jungle Bird & 24-drink classic roster',
+      summary: 'Created by ex-Sugarhall veterans Raz Ng and Ash Mariano Jr., this intimate 40-seat Jalan Kemuja gem champions sophisticated afternoon day-drinking and razor-sharp modern classics surrounded by Malaysian local art.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@barnone.kl',
+        instagramUrl: 'https://www.instagram.com/barnone.kl/',
+        note: 'Walk-ins welcome from 3pm; DM @barnone.kl on Instagram for evening group reservations.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Ice-cold None-tini & sunlit daytime botanical aperitif cocktails',
+          rum: 'Charred-pineapple Jungle Bird & crisp Sugarhall-pedigree Daiquiris'
+        },
+        serves: {
+          whisky: 'Crisp highballs & stirred evening classics',
+          tequila: 'Bright agave Palomas & citrus sours',
+          amaro: 'Afternoon spritzes & bitter-sweet Negroni riffs',
+          mocktails: 'Daytime low-ABV & zero-proof refreshers'
+        }
+      }
+    },
+    {
+      id: 'kl-the-riff-district',
+      country: 'my',
+      name: 'The Riff District',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '5.0★ · Local Flavours',
+      area: 'Bangsar & Damansara',
+      landmark: 'Jalan Maarof, Bangsar',
+      address: '54-1 Jalan Maarof, Bangsar, 59100 Kuala Lumpur',
+      lat: 3.12687,
+      lng: 101.67595,
+      style: 'Modern Malaysian Culinary Cocktail Lounge',
+      cats: ['toprated'],
+      photo: 'kl-the-riff-district',
+      googleRating: 5.0,
+      reviewCount: 100,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Mon & Wed–Sun 3pm–12am · Tue Closed',
+      shortHours: 'Wed–Mon · 3pm – 12am',
+      signature: 'Nasi Kerabu cocktail, Papatini & creative zero-proof flavour riffs',
+      summary: 'A cobalt-lit Bangsar standout with a spotless 5.0★ rating, known for playful, balanced riffs on classic cocktails infused with Malaysian culinary icons like Nasi Kerabu herbs, papaya, and pandan.',
+      reservation: {
+        url: 'https://reservation.umai.io/widget/the-riff-district',
+        platform: 'UMAI',
+        phone: '+60 12-434 5401',
+        whatsapp: '60124345401',
+        note: 'Book bar counter or lounge booths online via UMAI.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Blue-pea Nasi Kerabu botanical gin riff & silky Papatini',
+          mocktails: 'Dedicated zero-proof culinary mocktail program mirroring every signature flavour'
+        },
+        serves: {
+          whisky: 'Spiced & smoked whisky riffs and highballs',
+          rum: 'Tropical Malaysian-fruit rum cocktails',
+          tequila: 'Zesty chili-lime agave pours',
+          vodka: 'Crisp fruit-infused Martinis'
+        }
+      }
+    },
+    {
+      id: 'kl-whisky-house',
+      country: 'my',
+      name: 'Whisky House Kuala Lumpur',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · Level 47 Whisky',
+      area: 'Bukit Bintang',
+      landmark: 'TSLAW Tower L47',
+      address: 'Level 47, TSLAW Tower, 39 Jalan Kamuning, Imbi, 55100 Kuala Lumpur',
+      lat: 3.14418,
+      lng: 101.71980,
+      style: '47th-Floor Skyline Whisky & Live Jazz Lounge',
+      cats: ['toprated', 'rooftop', 'listening'],
+      photo: 'kl-whisky-house',
+      googleRating: 4.9,
+      reviewCount: 2209,
+      price: '$$$$',
+      avgDrink: 'RM65',
+      hours: 'Daily 3pm–3am',
+      shortHours: 'Daily · 3pm – 3am',
+      signature: '100+ single malts & Japanese whiskies, TRX skyline panoramas & nightly live bands',
+      summary: 'Perched on the 47th floor of TSLAW Tower with sweeping floor-to-ceiling TRX and KLCC views (4.9★ across 2,200+ reviews), Whisky House combines an encyclopaedic single-malt vault, velvet lounges, and nightly live jazz until 3am.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 11-2795 8866',
+        whatsapp: '601127958866',
+        website: 'https://whiskyhouse.asia/kl/',
+        note: 'WhatsApp or call +60 11-2795 8866 to reserve skyline window sofas or private tasting rooms.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: '100+ rare Scotch, Speyside, Islay, Japanese single malts & curated tasting flights',
+          cognac: 'Premium XO Cognac, Armagnac & vintage cigar-pairing digestifs'
+        },
+        serves: {
+          champagne: 'Prestige Champagne bottles for skyline celebrations',
+          wine: 'Cellar-aged Bordeaux, Burgundy & New World reds',
+          gin: 'Classic dry Martinis & botanical G&Ts',
+          rum: 'Aged sipping rums & stirred classics'
+        }
+      }
+    },
+    {
+      id: 'kl-the-whisky-bar',
+      country: 'my',
+      name: 'The Whisky Bar KL',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · 800+ Whiskies',
+      area: 'Bukit Bintang',
+      landmark: 'Changkat Bukit Bintang',
+      address: '46–48 Changkat Bukit Bintang, 50200 Kuala Lumpur',
+      lat: 3.14733,
+      lng: 101.70848,
+      style: 'Malaysia\'s Largest Dedicated Whisky Bar',
+      cats: ['toprated'],
+      photo: 'kl-the-whisky-bar',
+      googleRating: 4.6,
+      reviewCount: 881,
+      price: '$$$',
+      avgDrink: 'RM55',
+      hours: 'Daily 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: '800+ global whiskies, bespoke 6-dram tasting flights & Scottish bar classics',
+      summary: 'A KL institution since 2010 along Changkat Bukit Bintang, housing over 800 bottles spanning Scottish independent bottlings, rare Japanese malts, Taiwanese Kavalan, and American ryes with expert guided tasting flights.',
+      reservation: {
+        url: 'https://inline.app/booking/-OeoYMLubNo4oHuSGbCO:inline-live-3/-OeoYMS-pNO_lqXYmr9P',
+        platform: 'Inline',
+        phone: '+60 12-735 6709',
+        whatsapp: '60127356709',
+        website: 'https://thewhiskybarkl.com/',
+        note: 'Reserve indoor leather booths or tasting flight tables via Inline.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: '800+ single malts, independent bottlings, Japanese whiskies, Bourbon & bespoke regional tasting flights'
+        },
+        serves: {
+          gin: 'Small-batch Scottish & craft gins',
+          rum: 'Cask-strength & aged dark sipping rums',
+          cognac: 'Fine Cognac & Armagnac digestifs',
+          beer: 'Scottish & craft ales on bottle and draft',
+          wine: 'Curated red & white pours'
+        }
+      }
+    },
+    {
+      id: 'kl-luna-champagne',
+      country: 'my',
+      name: 'Luna Champagne Bar',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · Champagne & Caviar',
+      area: 'KLCC & TRX',
+      landmark: 'Seibu · The Exchange TRX',
+      address: 'G.C1–G.DS, Seibu, The Exchange TRX, Persiaran TRX, 55188 Kuala Lumpur',
+      lat: 3.14254,
+      lng: 101.71808,
+      style: 'Intimate Luxury Champagne, Caviar & Oyster Bar',
+      cats: ['toprated'],
+      photo: 'kl-luna-champagne',
+      googleRating: 4.9,
+      reviewCount: 130,
+      price: '$$$$',
+      avgDrink: 'RM85',
+      hours: 'Daily 11:30am–10pm',
+      shortHours: 'Daily · 11:30am – 10pm',
+      signature: 'Pol Roger & vintage Grower Champagnes by the glass, Kaluga caviar & fresh oysters',
+      summary: 'A jewel-box Champagne sanctuary tucked discreetly inside Seibu at The Exchange TRX (4.9★), pouring prestigious Grande Marque and grower cuvées by the flute alongside freshly shucked oysters and caviar pairings.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 12-243 8816',
+        whatsapp: '60122438816',
+        instagram: '@lunachampagnebar',
+        instagramUrl: 'https://www.instagram.com/lunachampagnebar/',
+        note: 'WhatsApp +60 12-243 8816 to book the intimate Champagne counter or table seating.'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Pol Roger, Blanc de Blancs, vintage & Grower Champagnes poured by glass and bottle with caviar',
+          wine: 'Chilled Chablis, Burgundy whites & French oysters-pairing pours'
+        },
+        serves: {
+          gin: 'French 75 & delicate sparkling gin aperitifs',
+          cognac: 'Fine French digestif pours',
+          mocktails: 'Sparkling non-alcoholic botanical cuvées'
+        }
+      }
+    },
+    {
+      id: 'kl-four-siblings',
+      country: 'my',
+      name: 'Four Siblings Bar & Lounge',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · TRX Rooftop L26',
+      area: 'KLCC & TRX',
+      landmark: 'Kimpton Naluria KL L26',
+      address: 'Level 26, Kimpton Naluria Kuala Lumpur, Lingkaran TRX, 55188 Kuala Lumpur',
+      lat: 3.14277,
+      lng: 101.72001,
+      style: 'Spice-Themed TRX Rooftop Cocktail Bar',
+      cats: ['toprated', 'rooftop', 'hotel'],
+      photo: 'kl-four-siblings',
+      googleRating: 4.9,
+      reviewCount: 84,
+      price: '$$$',
+      avgDrink: 'RM58',
+      hours: 'Daily 10am–12am',
+      shortHours: 'Daily · 10am – 12am',
+      signature: 'Bees Sneeze, Flor Do Mar, Sip Happens & Malaysian 4-spice cocktails',
+      summary: 'TRX\'s only rooftop bar crowns the 26th floor of Kimpton Naluria — celebrating Malaysia\'s four culinary spices (star anise, cinnamon, cardamom & clove) through bold tropical-Latin cocktails and dazzling Merdeka 118 views.',
+      reservation: {
+        url: 'https://eatigo.com/en/branches/3396297198363',
+        platform: 'Eatigo',
+        phone: '+60 19-826 1785',
+        whatsapp: '60198261785',
+        website: 'https://www.ihg.com/kimptonhotels/hotels/gb/en/kuala-lumpur/kulte/hoteldetail/dining/four-siblings',
+        note: 'Reserve sunset terrace tables via Eatigo or WhatsApp +60 19-826 1785; live DJ Sky High Sessions Fri–Sat.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'Bees Sneeze (cardamom-coconut Jungle Bird), Sip Happens (pandan-star anise Neslo) & clove-spiced rum pours',
+          vodka: 'Rosca (vodka, Sarawak tuak, guava shrub & cardamom dirty martini riff)'
+        },
+        serves: {
+          sake: 'Sarawak tuak & spiced Asian-spirit signatures',
+          gin: 'Spiced citrus & Flor Do Mar low-ABV strawberry-coconut fizz',
+          champagne: 'Rooftop Champagne & celebratory sparkling bottles',
+          wine: 'Curated international wines by glass & bottle',
+          mocktails: 'Aromatic Malaysian spice-infused zero-proof coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-santai-ruma',
+      country: 'my',
+      name: 'SANTAI Pool Bar & Lounge',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · Twin Towers Pool',
+      area: 'KLCC & TRX',
+      landmark: 'The RuMa Hotel L6',
+      address: 'Level 6, The RuMa Hotel & Residences, 7 Jalan Kia Peng, 50450 Kuala Lumpur',
+      lat: 3.15272,
+      lng: 101.71448,
+      style: 'Luxury Infinity-Pool Skyline Bar & Lounge',
+      cats: ['toprated', 'rooftop', 'hotel'],
+      photo: 'kl-santai-ruma',
+      googleRating: 4.9,
+      reviewCount: 279,
+      price: '$$$',
+      avgDrink: 'RM56',
+      hours: 'Daily 10am–12am',
+      shortHours: 'Daily · 10am – 12am',
+      signature: 'Sundowner tropical cocktails, chilled Champagne & Petronas Twin Towers terrace views',
+      summary: 'An understated urban oasis beside The RuMa\'s cantilevered infinity pool (4.9★), offering plush cabanas, breezy Malaysian-inspired sundowners, and glowing golden-hour vistas directly toward the Twin Towers.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2778 0614',
+        website: 'https://theruma.com/en/kuala-lumpur-luxury-hotel-dining/santai-pool-bar-and-lounge/',
+        note: 'Call +60 3-2778 0614 to reserve sunset poolside cabanas or lounge tables.'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Chilled Champagne & poolside sparkling bottles for KLCC sundowners',
+          rum: 'Crisp tropical poolside rum cocktails & spritzes'
+        },
+        serves: {
+          gin: 'Botanical G&Ts & cooling cucumber-citrus serves',
+          amaro: 'Aperol & sunset citrus spritzes',
+          wine: 'Crisp rosé, Sauvignon Blanc & chilled whites',
+          beer: 'Cold craft & draft lagers',
+          mocktails: 'Fresh tropical fruit poolside mocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-seven-lobby-bar',
+      country: 'my',
+      name: 'SEVEN Lobby Bar',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · 77 Craft Gins',
+      area: 'KLCC & TRX',
+      landmark: 'The RuMa Hotel Lobby',
+      address: 'Lobby Level, The RuMa Hotel & Residences, 7 Jalan Kia Peng, 50450 Kuala Lumpur',
+      lat: 3.15256,
+      lng: 101.71466,
+      style: 'Luxury Conservatory Gin & Cocktail Bar',
+      cats: ['toprated', 'hotel'],
+      photo: 'kl-seven-lobby-bar',
+      googleRating: 4.9,
+      reviewCount: 108,
+      price: '$$$$',
+      avgDrink: 'RM60',
+      hours: 'Daily 7am–12am',
+      shortHours: 'Daily · 7am – 12am',
+      signature: '77 craft gins paired with 7 artisanal tonics & bespoke botanical garnishes',
+      summary: 'Framed in warm Malaysian timber, copper lanterns, and glass conservatory light at The RuMa Hotel, SEVEN is KL\'s most refined hotel gin bar — pairing 77 global craft gins with seven tonics and elegant classics.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2778 0751',
+        email: 'seven@theruma.com',
+        website: 'https://theruma.com/en/kuala-lumpur-luxury-hotel-dining/seven-lobby-bar/',
+        note: 'Call +60 3-2778 0751 or email seven@theruma.com for evening conservatory seating.'
+      },
+      alcohol: {
+        specialties: {
+          gin: '77 curated global craft gins paired with 7 artisanal tonics & bespoke spice/herb garnishes',
+          champagne: 'Elegant Champagne by the glass & celebratory vintage bottles'
+        },
+        serves: {
+          whisky: 'Rare single malt Scotch, Japanese whiskies & classic Old Fashioneds',
+          wine: 'Fine French & Italian hotel cellar selections',
+          cognac: 'XO Cognac & after-dinner digestifs',
+          mocktails: 'Zero-proof botanical distillate & tonic pairings'
+        }
+      }
+    },
+    {
+      id: 'kl-fuego-troika',
+      country: 'my',
+      name: 'Fuego at Troika Sky Dining',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Iconic KLCC View',
+      area: 'KLCC & TRX',
+      landmark: 'The Troika L23A',
+      address: 'Level 23A, Tower B, The Troika, 19 Persiaran KLCC, 50450 Kuala Lumpur',
+      lat: 3.15808,
+      lng: 101.71794,
+      style: 'Open-Air Latin American Rooftop Bar & Terrace',
+      cats: ['toprated', 'rooftop'],
+      photo: 'kl-fuego-troika',
+      googleRating: 4.7,
+      reviewCount: 3564,
+      price: '$$$$',
+      avgDrink: 'RM55',
+      hours: 'Daily 6pm–12am',
+      shortHours: 'Daily · 6pm – 12am',
+      signature: 'Fuego Mojito, smoky mezcal & Latin cocktails with unobstructed Twin Towers views',
+      summary: 'One of KL\'s most celebrated sunset perches (4.7★ across 3,560+ reviews), Fuego\'s sweeping open-air 23A terrace frames the Petronas Twin Towers head-on with vibrant South American grill plates and bright agave & rum cocktails.',
+      reservation: {
+        url: 'https://reservation.umai.io/widget/fuego',
+        platform: 'UMAI',
+        phone: '+60 3-2162 0886',
+        website: 'https://fuegodining.com/',
+        note: 'Book sunset terrace tables well in advance via UMAI (smart-casual closed-toe dress code).'
+      },
+      alcohol: {
+        specialties: {
+          tequila: 'Smoky mezcal & zesty South American agave Margaritas and Palomas',
+          rum: 'Fuego Mojito, dark rum punches & grilled-pineapple Latin cocktails'
+        },
+        serves: {
+          wine: 'Argentinian Malbec, Chilean reds & crisp whites',
+          champagne: 'Sparkling wine & Champagne bottles for sunset toasts',
+          whisky: 'Fuego Whiskey Sour & classic pours',
+          mocktails: 'Vibrant tropical passionfruit & citrus zero-proof coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-canopy-lounge',
+      country: 'my',
+      name: 'Canopy Lounge Rooftop Bar KL',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · 7.6K Reviews',
+      area: 'KLCC & TRX',
+      landmark: 'Jalan Mayang · KLCC',
+      address: '183 Jalan Mayang, KLCC, 50450 Kuala Lumpur',
+      lat: 3.16069,
+      lng: 101.71269,
+      style: 'Lush Open-Air Twin Towers Rooftop Lounge',
+      cats: ['toprated', 'rooftop'],
+      photo: 'kl-canopy-lounge',
+      googleRating: 4.8,
+      reviewCount: 7616,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Daily 4pm–3am',
+      shortHours: 'Daily · 4pm – 3am',
+      signature: 'Skyline cocktails, Champagne & late-night KLCC open-air lounge sofas',
+      summary: 'A massively popular open-air rooftop lounge just steps from KLCC (4.8★ from 7,600+ guests), offering up-close views of the illuminated Twin Towers, plush outdoor sofas, fruity house cocktails, and 3am late-night energy.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2181 7907',
+        note: 'Call +60 3-2181 7907 to reserve front-row Twin Towers terrace sofas.'
+      },
+      alcohol: {
+        specialties: {
+          vodka: 'Fruity rooftop signature martinis, Espresso Martinis & crowd-pleasing pitcher cocktails',
+          champagne: 'Champagne & sparkling bottle service under the KLCC skyline'
+        },
+        serves: {
+          gin: 'Refreshing botanical G&Ts & berry spritzes',
+          rum: 'Mojitos & tropical rooftop serves',
+          whisky: 'Scotch & bourbon bottle service and classics',
+          wine: 'International wines by glass & bottle',
+          mocktails: 'Fresh fruit & mint zero-proof rooftop coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-marquis-sky-lounge',
+      country: 'my',
+      name: 'Marquis Sky Lounge',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Level 29 · 5am',
+      area: 'KLCC & TRX',
+      landmark: 'GTower Rooftop L29',
+      address: 'Level 29, Rooftop GTower, 199 Jalan Tun Razak, 50450 Kuala Lumpur',
+      lat: 3.15911,
+      lng: 101.71996,
+      style: 'Panoramic 29th-Floor KLCC Skyline Lounge',
+      cats: ['toprated', 'rooftop'],
+      photo: 'kl-marquis-sky-lounge',
+      googleRating: 4.7,
+      reviewCount: 1169,
+      price: '$$$',
+      avgDrink: 'RM50',
+      hours: 'Tue–Thu 5pm–3am · Fri–Sun 5pm–5am · Mon Closed',
+      shortHours: 'Tue–Sun · until 5am',
+      signature: 'Panoramic KLCC skyline views, classic cocktails, single malts & late-night DJs',
+      summary: 'Occupying the soaring 29th-floor glass rooftop of GTower along Jalan Tun Razak (4.7★ across 1,160+ reviews), Marquis blends sunset cocktails and panoramic skyline windows with one of KL\'s best late-night lounges open till 5am.',
+      reservation: {
+        url: 'https://eatigo.com/en/branches/3371818511921',
+        platform: 'Eatigo',
+        phone: '+60 11-3716 5530',
+        whatsapp: '601137165530',
+        note: 'Book online via Eatigo or WhatsApp +60 11-3716 5530 for window booths.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Single malt Scotch, Japanese whisky bottles & late-night Old Fashioneds',
+          champagne: 'Celebratory Champagne & sparkling bottles overlooking KLCC'
+        },
+        serves: {
+          gin: 'Classic G&Ts & dry Martinis',
+          vodka: 'Espresso Martinis & late-night cocktails',
+          wine: 'Old & New World wines by glass and bottle',
+          beer: 'Cold draught & bottled beers'
+        }
+      }
+    },
+    {
+      id: 'kl-suzie-wong',
+      country: 'my',
+      name: 'Suzie Wong',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Theatrical Lounge',
+      area: 'Bukit Bintang',
+      landmark: 'Wisma Lim Foo Yong',
+      address: 'Ground Floor, Wisma Lim Foo Yong, 86 Jalan Raja Chulan, 50200 Kuala Lumpur',
+      lat: 3.15091,
+      lng: 101.70931,
+      style: 'Vintage 1950s Oriental Cabaret & Cocktail Lounge',
+      cats: ['toprated', 'speakeasy', 'heritage', 'listening'],
+      photo: 'kl-suzie-wong',
+      googleRating: 4.8,
+      reviewCount: 4162,
+      price: '$$$$',
+      avgDrink: 'RM58',
+      hours: 'Fri–Sat 7:30pm–11:30pm · Sun–Thu Closed (Weekend Dinner Party Experience)',
+      shortHours: 'Fri–Sat · 7:30 – 11:30pm',
+      signature: 'Oriental glamour cocktails, live burlesque/band performances & hidden noodle-stall entry',
+      summary: 'KL\'s most flamboyant vintage speakeasy (4.8★ from 4,160+ guests) — now revamped into a dazzling Friday–Saturday dinner-party theatrical experience packed with crimson velvet, live cabaret, and bold Asian-spiced cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 17-226 6480',
+        whatsapp: '60172266480',
+        website: 'https://www.suziewong.asia/',
+        note: 'Advance reservation required for Fri–Sat dinner-party shows — WhatsApp +60 17-226 6480.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Asian-botanical & lychee-rose theatrical signature cocktails',
+          champagne: 'Showtime Champagne bottles & sparkling bellinis'
+        },
+        serves: {
+          whisky: 'Aged Scotch, Bourbon & smoky Old Fashioned twists',
+          vodka: 'Glamorous Espresso & passionfruit martinis',
+          wine: 'Curated red & white bottles for dinner tables',
+          rum: 'Spiced oriental rum cocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-yaki-soul',
+      country: 'my',
+      name: 'Yaki Soul KL',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Late-Night Izakaya',
+      area: 'Bukit Bintang',
+      landmark: 'Jalan Mesui',
+      address: '1 Jalan Mesui, Bukit Bintang, 50200 Kuala Lumpur',
+      lat: 3.14890,
+      lng: 101.70809,
+      style: 'Maximalist Japanese Izakaya & Sake Highball Bar',
+      cats: ['toprated', 'ginza'],
+      photo: 'kl-yaki-soul',
+      googleRating: 4.8,
+      reviewCount: 3522,
+      price: '$$$',
+      avgDrink: 'RM42',
+      hours: 'Daily 4pm–3am',
+      shortHours: 'Daily · 4pm – 3am',
+      signature: 'Junmai Daiginjo sake, Japanese whisky highballs, umeshu & charcoal sand-grilled kinki',
+      summary: 'Glowing with crimson neon and timber beams off Bukit Bintang (4.8★ across 3,500+ reviews), Yaki Soul is KL\'s premier late-night Japanese izakaya bar pouring premium sake, shochu, crisp Kakubin highballs, and acoustic soul till 3am.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 12-458 1683',
+        whatsapp: '60124581683',
+        website: 'https://yakisoul.com/',
+        note: 'WhatsApp or call +60 12-458 1683 to book counter or izakaya tables; open nightly till 3am.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Curated Junmai Daiginjo sakes, chilled shochu, yuzu sake & artisan umeshu pours',
+          whisky: 'Crisp Japanese whisky highballs (Kakubin, Toki, Hibiki) & single malts'
+        },
+        serves: {
+          beer: 'Ice-cold Japanese Asahi & Sapporo draft beers',
+          gin: 'Japanese craft gin highballs (Roku, Ki No Bi)',
+          wine: 'Light pairing whites & sparkling wines',
+          mocktails: 'Yuzu & Japanese green tea zero-proof refreshers'
+        }
+      }
+    },
+    {
+      id: 'kl-the-deceased',
+      country: 'my',
+      name: 'The Deceased',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Folklore Speakeasy',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Jalan Sultan',
+      address: '55 Jalan Sultan, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14260,
+      lng: 101.69848,
+      style: 'Asian-Folklore Horror Speakeasy & Rooftop',
+      cats: ['toprated', 'speakeasy', 'rooftop'],
+      photo: 'kl-the-deceased',
+      googleRating: 4.7,
+      reviewCount: 255,
+      price: '$$',
+      avgDrink: 'RM42',
+      hours: 'Daily 5:30pm–2am',
+      shortHours: 'Daily · 5:30pm – 2am',
+      signature: 'Theatrical Asian-folklore cocktails, smoking potions & Chinatown rooftop terrace',
+      summary: 'Walk up an unassuming Jalan Sultan staircase past Taoist talismans into KL\'s most playfully macabre speakeasy (4.7★), serving theatrical smoking potions indoors plus breezy cocktails on its hidden Chinatown rooftop.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 11-6259 5355',
+        whatsapp: '601162595355',
+        note: 'WhatsApp +60 11-6259 5355 to book indoor booth or rooftop terrace tables.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'Theatrical smoking spiced rum & tropical-herb horror-themed house potions',
+          gin: 'Chinese herbal, chrysanthemum & botanical gin signatures'
+        },
+        serves: {
+          whisky: 'Smoked cinnamon & dark whisky sours',
+          tequila: 'Fiery chili-lime agave concoctions',
+          sake: 'Umeshu & Asian rice-wine infused serves',
+          beer: 'Cold bottled beers & ciders'
+        }
+      }
+    },
+    {
+      id: 'kl-poo-loong',
+      country: 'my',
+      name: 'Poo Loong & Co',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '5.0★ · New Chinatown Gem',
+      area: 'Chinatown & Petaling St',
+      landmark: '141 Jalan Petaling',
+      address: '141 Jalan Petaling, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14163,
+      lng: 101.69789,
+      style: 'Intimate Classic & Late-Night Cocktail Bar',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'kl-poo-loong',
+      googleRating: 5.0,
+      reviewCount: 17,
+      price: '$$$',
+      avgDrink: 'RM48',
+      hours: 'Sun–Thu 6pm–2am · Fri–Sat 6pm–3am',
+      shortHours: 'Daily · until 3am',
+      signature: 'Gula Apong Daiquiri, smoky Mezcal Bloody Mary & freshly pulled Espresso Martini',
+      summary: 'A 2026 Chinatown newcomer helmed by veteran bartender Jordan Lim (5.0★), tucked steps from Penrose and PS150 — winning instant cult love for its warm timber bar, late 3am pours, and hyper-dialed modern classics.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 16-311 3369',
+        whatsapp: '60163113369',
+        note: 'WhatsApp +60 16-311 3369 to reserve counter stools; great late-night Chinatown stop till 3am.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'Sarawak Gula Apong Daiquiri & crisp classic cane-spirit cocktails',
+          tequila: 'Smoky Mezcal Bloody Mary & agave highballs',
+          vodka: 'Fresh-pull espresso shot Espresso Martini'
+        },
+        serves: {
+          gin: 'Bone-dry classic Martinis & crisp sours',
+          whisky: 'Late-night stirred Old Fashioneds & highballs',
+          amaro: 'Classic Negronis & bitter-sweet nightcaps'
+        }
+      }
+    },
+    {
+      id: 'kl-kapitan-haus',
+      country: 'my',
+      name: 'Kapitan Haus',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Pre-War Shophouse',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Above Da Bao · Petaling St',
+      address: '1st Floor, 145 Jalan Petaling, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14152,
+      lng: 101.69790,
+      style: 'Heritage Pre-War Chinatown Cocktail & Bao Bar',
+      cats: ['toprated', 'heritage'],
+      photo: 'kl-kapitan-haus',
+      googleRating: 4.7,
+      reviewCount: 73,
+      price: '$$',
+      avgDrink: 'RM42',
+      hours: 'Mon–Thu 4pm–12am · Fri–Sun 3pm–12am',
+      shortHours: 'Daily · 3pm – 12am',
+      signature: 'Asam Boi Tequila, Jackfruit Pisco, Jasmine Fino Sherry & crispy bao bites',
+      summary: 'Perched upstairs above Da Bao in an exposed-brick pre-war Petaling Street shophouse (4.7★), Kapitan Haus is a relaxed heritage hangout serving clever local-fruit cocktails, sherry spritzes, and killer pork baos.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 12-602 2680',
+        whatsapp: '60126022680',
+        note: 'WhatsApp +60 12-602 2680 to reserve tables; walk-ins welcome from mid-afternoon.'
+      },
+      alcohol: {
+        specialties: {
+          tequila: 'Asam Boi Tequila & tangy Malaysian salted-plum agave refreshers',
+          cognac: 'Jackfruit Pisco & Jasmine Fino Sherry aperitivo cocktails'
+        },
+        serves: {
+          gin: 'Local-botanical G&Ts & tea-infused gin serves',
+          rum: 'Tropical fruit & spiced rum punches',
+          whisky: 'Approachable highballs & sours',
+          beer: 'Crisp craft & Asian lagers'
+        }
+      }
+    },
+    {
+      id: 'kl-ds-wine-bar',
+      country: 'my',
+      name: "D's Wine Bar",
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · Grower Champagne',
+      area: 'Chinatown & Petaling St',
+      landmark: '135G Jalan Petaling',
+      address: '135G Jalan Petaling, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14180,
+      lng: 101.69787,
+      style: 'Sommelier Grower Champagne & Artisanal Wine Bar',
+      cats: ['toprated'],
+      photo: 'kl-ds-wine-bar',
+      googleRating: 4.9,
+      reviewCount: 43,
+      price: '$$$',
+      avgDrink: 'RM52',
+      hours: 'Tue–Thu & Sun 4:30pm–11pm · Fri–Sat 4:30pm–12am · Mon Closed',
+      shortHours: 'Tue–Sun · 4:30pm – 12am',
+      signature: 'Grower Champagne, Burgundy Pinot Noir, volcanic Canary Islands & artisanal wines',
+      summary: 'A passionate sommelier-driven jewel on Petaling Street (4.9★) where wine lovers gather over hard-to-find Grower Champagnes, small-parcel Burgundy, and volcanic Canary Islands bottles without stiff fine-dining markups.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 12-857 6870',
+        whatsapp: '60128576870',
+        note: 'WhatsApp +60 12-857 6870 to reserve an intimate wine table.'
+      },
+      alcohol: {
+        specialties: {
+          wine: 'Small-production Burgundy, volcanic Canary Islands, Piedmont & artisanal Old World wines',
+          champagne: 'Hand-picked Grower Champagnes, Blanc de Blancs & vintage Franciacorta'
+        },
+        serves: {
+          amaro: 'Artisanal vermouths & wine-based aperitivos',
+          cognac: 'Boutique eau-de-vie & Armagnac digestifs'
+        }
+      }
+    },
+    {
+      id: 'kl-yellow-fin-horse',
+      country: 'my',
+      name: 'Yellow Fin Horse',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Natty Wine & Fire',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Else Hotel 4F',
+      address: '4th Floor, Else Hotel Kuala Lumpur, 145 Jalan Tun H S Lee, 50000 Kuala Lumpur',
+      lat: 3.14289,
+      lng: 101.69651,
+      style: 'Boutique Hotel Natural Wine & Open-Fire Bar',
+      cats: ['toprated', 'hotel', 'sustainable'],
+      photo: 'kl-yellow-fin-horse',
+      googleRating: 4.8,
+      reviewCount: 277,
+      price: '$$$',
+      avgDrink: 'RM52',
+      hours: 'Wed–Sun 6pm–12am · Mon–Tue Closed',
+      shortHours: 'Wed–Sun · 6pm – 12am',
+      signature: 'Low-intervention natural wines, lacto-fermented open-fire cocktails & seafood plates',
+      summary: 'Set inside Chinatown\'s design-forward Else Hotel (4.8★), chef Jun Wong\'s sunlit open-fire dining bar pairs wild-fermented natural wines and pét-nats with culinary cocktails built from house ferments and hearth-charred botanicals.',
+      reservation: {
+        url: 'https://reservation.umai.io/en/widget/yellow-fin-horse',
+        platform: 'UMAI',
+        phone: '+60 18-211 0313',
+        whatsapp: '60182110313',
+        note: 'Reserve bar counter or dining tables online via UMAI.'
+      },
+      alcohol: {
+        specialties: {
+          wine: 'Biodynamic, skin-contact orange & low-intervention natural wines curated for open-fire dining',
+          champagne: 'Artisanal pét-nats & grower sparkling wines'
+        },
+        serves: {
+          gin: 'Lacto-fermented citrus & botanical house cocktails',
+          amaro: 'Herbal aperitivo & bitter vermouth spritzes',
+          whisky: 'Hearth-smoked whisky highballs',
+          mocktails: 'House-fermented kombucha & zero-proof botanical infusions'
+        }
+      }
+    },
+    {
+      id: 'kl-ni-kizoku',
+      country: 'my',
+      name: 'Ní.KIZOKU Modern Japanese Dining Bar',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Chinatown Sake Bar',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Jalan Sultan',
+      address: '59A Jalan Sultan, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14278,
+      lng: 101.69862,
+      style: 'Retro-Glam Japanese Sake & Shochu Dining Bar',
+      cats: ['toprated', 'ginza'],
+      photo: 'kl-ni-kizoku',
+      googleRating: 4.7,
+      reviewCount: 546,
+      price: '$$$',
+      avgDrink: 'RM42',
+      hours: 'Sun–Thu 12–3pm & 5:30–11pm · Fri–Sat 12–3pm & 5:30pm–12am',
+      shortHours: 'Daily · until 12am',
+      signature: 'Yuzu Chu-Hi, Tomato Zuke Sangria, craft sake flights & Japanese whisky highballs',
+      summary: 'A velvet-and-chandelier Japanese dining bar upstairs on Jalan Sultan (4.7★ across 540+ reviews), pairing creative modern izakaya dishes with crisp shochu chu-his, artisanal umeshu, and chilled sake carafes.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-2022 3889',
+        note: 'Call +60 3-2022 3889 for evening booth reservations.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Junmai & Daiginjo sake carafes, house Yuzu Chu-Hi shochu & chilled umeshu pours',
+          whisky: 'Japanese whisky highballs & single malt pours'
+        },
+        serves: {
+          wine: 'Signature Tomato Zuke Sangria & crisp Japanese-friendly whites',
+          gin: 'Japanese craft gin & yuzu tonics',
+          beer: 'Cold Japanese draft beers',
+          mocktails: 'Sparkling yuzu & white peach zero-proof sodas'
+        }
+      }
+    },
+    {
+      id: 'kl-teetoturtle',
+      country: 'my',
+      name: 'TeetoTurtle',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '5.0★ · Zero-Proof Bar',
+      area: 'Chinatown & Petaling St',
+      landmark: 'Jalan Hang Kasturi',
+      address: '62-1 Jalan Hang Kasturi, Chinatown, 50000 Kuala Lumpur',
+      lat: 3.14414,
+      lng: 101.69579,
+      style: 'KL\'s First 100% Zero-Proof Craft Cocktail Bar',
+      cats: ['toprated', 'sustainable'],
+      photo: 'kl-teetoturtle',
+      googleRating: 5.0,
+      reviewCount: 8,
+      price: '$$',
+      avgDrink: 'RM32',
+      hours: 'Tue 11:30am–8pm · Wed–Sat 11:30am–11pm · Sun 3pm–11pm · Mon Closed',
+      shortHours: 'Tue–Sun · Zero-Proof',
+      signature: 'Emerald Chill, Kyoto Mist, Apple Pie Sour & house Jamu / Pudina zero-proof distillates',
+      summary: 'Co-created by Bar Mizukami\'s Shawn Chong above Jalan Hang Kasturi, this warm ochre-toned art gallery and sober cocktail lounge crafts serious, layered 0.0% ABV cocktails using house-built Jamu and Pudina botanical bases.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 14-621 2773',
+        whatsapp: '60146212773',
+        note: 'Walk-ins welcome; WhatsApp +60 14-621 2773 for evening lounge tables or private tastings.'
+      },
+      alcohol: {
+        specialties: {
+          mocktails: '100% Zero-Proof craft mixology built on house Jamu & Pudina botanical spirits (Emerald Chill, Kyoto Mist, Apple Pie Sour)'
+        },
+        serves: {}
+      }
+    },
+    {
+      id: 'kl-studio-fono',
+      country: 'my',
+      name: 'Studio Fono',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Audiophile Vinyl',
+      area: 'Chinatown & Petaling St',
+      landmark: 'The Zhongshan Building',
+      address: 'The Zhongshan Building, 80C Jalan Rotan, Kampung Attap, 50460 Kuala Lumpur',
+      lat: 3.13782,
+      lng: 101.69679,
+      style: 'Independent Audiophile Vinyl Listening Bar',
+      cats: ['toprated', 'listening'],
+      photo: 'kl-studio-fono',
+      googleRating: 4.6,
+      reviewCount: 65,
+      price: '$$',
+      avgDrink: 'RM38',
+      hours: 'Wed–Thu 8pm–12am · Fri–Sat 8pm–1am · Sun–Tue Closed',
+      shortHours: 'Wed–Sat · 8pm – 1am',
+      signature: 'Custom rotary-mixer vinyl DJ sets, crisp highballs & Kampung Attap indie energy',
+      summary: 'KL\'s cult independent listening bar tucked inside Kampung Attap\'s creative Zhongshan Building — built around warm custom speakers, an obsessive vinyl selector roster, and unfussy highballs and cold craft beers.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@fono.kl',
+        instagramUrl: 'https://www.instagram.com/fono.kl/',
+        note: 'Walk-ins welcome — check @fono.kl on Instagram for weekly vinyl selector lineups & live sets.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Crisp highballs & late-night listening-room pours',
+          beer: 'Cold craft cans & indie-scene lagers'
+        },
+        serves: {
+          gin: 'Clean G&Ts & citrus highballs',
+          rum: 'Dark & Stormy and tropical coolers',
+          wine: 'Approachable natural & house wines'
+        }
+      }
+    },
+    {
+      id: 'kl-aviary-bar',
+      country: 'my',
+      name: 'Aviary Bar',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Jungle Bird Birthplace',
+      area: 'Chow Kit & KL Sentral',
+      landmark: 'Hilton Kuala Lumpur',
+      address: 'Lobby Level, Hilton Kuala Lumpur, 3 Jalan Stesen Sentral, 50470 Kuala Lumpur',
+      lat: 3.13522,
+      lng: 101.68610,
+      style: 'Historic Birthplace of the Jungle Bird Cocktail',
+      cats: ['toprated', 'hotel', 'heritage'],
+      photo: 'kl-aviary-bar',
+      googleRating: 4.7,
+      reviewCount: 37,
+      price: '$$$',
+      avgDrink: 'RM52',
+      hours: 'Daily 5pm–12am',
+      shortHours: 'Daily · 5pm – 12am',
+      signature: 'Original 1978 Jungle Bird cocktail served in a signature ceramic bird vessel',
+      summary: 'Cocktail history lives here: invented in the 1970s at the original KL Hilton Aviary Bar, Malaysia\'s world-famous Jungle Bird (dark rum, Campari, pineapple & lime) is still poured with golden-age hotel glamour at KL Sentral.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 19-228 1253',
+        whatsapp: '60192281253',
+        website: 'https://www.hilton.com/en/hotels/kulhihi-hilton-kuala-lumpur/dining/',
+        note: 'Call or WhatsApp +60 19-228 1253 to reserve lounge seating at Hilton KL.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'The Original 1970s Kuala Lumpur Jungle Bird & modern aged-rum Jungle Bird variations',
+          amaro: 'Campari & bittersweet heritage hotel aperitifs'
+        },
+        serves: {
+          whisky: 'Classic hotel single malts, Old Fashioneds & highballs',
+          gin: 'Classic dry Martinis & botanical G&Ts',
+          champagne: 'Champagne by glass & bottle',
+          wine: 'International five-star hotel wine list',
+          mocktails: 'Zero-proof Virgin Jungle Bird & tropical hotel coolers'
+        }
+      }
+    },
+    {
+      id: 'kl-kiku',
+      country: 'my',
+      name: 'Kiku',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Japanese Jazz Kissa',
+      area: 'Chow Kit & KL Sentral',
+      landmark: 'Yap Ah Shak House 3F',
+      address: 'Third Floor, Yap Ah Shak House, 17 Jalan Yap Ah Shak, Chow Kit, 50300 Kuala Lumpur',
+      lat: 3.15778,
+      lng: 101.70055,
+      style: 'Japanese Jazzu Kissa Vinyl Listening & Sake Bar',
+      cats: ['toprated', 'listening', 'ginza'],
+      photo: 'kl-kiku',
+      googleRating: 4.7,
+      reviewCount: 163,
+      price: '$$$',
+      avgDrink: 'RM46',
+      hours: 'Tue–Thu & Sun 12pm–10pm · Fri–Sat 12pm–11pm · Mon Closed',
+      shortHours: 'Tue–Sun · Jazz & Vinyl',
+      signature: 'Takeshi\'s Cooler, Japanese jazz vinyl wall, sake cocktails & artisan highballs',
+      summary: 'A jewel-toned Japanese *jazzu kissa* on the third floor of Chow Kit\'s Yap Ah Shak House (4.7★), where glowing marble counters, 1,000+ jazz records, and velvety sake-and-whisky cocktails create pure Tokyo serenity.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 18-268 0656',
+        whatsapp: '60182680656',
+        note: 'WhatsApp +60 18-268 0656 to book bar seats in front of the audiophile speakers.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Takeshi\'s Cooler, chilled Junmai sake pours & yuzu-umeshu Japanese cocktails',
+          whisky: 'Hand-carved ice Japanese whisky highballs & quiet jazz-room drams'
+        },
+        serves: {
+          gin: 'Japanese craft gin Martinis & matcha-botanical serves',
+          wine: 'Curated boutique bottles & glass pours',
+          mocktails: 'Artisanal Japanese tea & yuzu zero-proof mocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-up-kl',
+      country: 'my',
+      name: 'UP KL',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · The Row Natural Wine',
+      area: 'Chow Kit & KL Sentral',
+      landmark: 'The Row · Jalan Doraisamy',
+      address: '40A Jalan Doraisamy, The Row, Chow Kit, 50300 Kuala Lumpur',
+      lat: 3.15794,
+      lng: 101.69952,
+      style: 'Heritage-Row Natural Wine & Turkish Mezze Bar',
+      cats: ['toprated', 'heritage', 'sustainable'],
+      photo: 'kl-up-kl',
+      googleRating: 4.8,
+      reviewCount: 204,
+      price: '$$$',
+      avgDrink: 'RM45',
+      hours: 'Tue–Thu 5pm–11:30pm · Fri–Sun 1pm–12am · Mon Closed',
+      shortHours: 'Tue–Sun · until 12am',
+      signature: 'Global natural & orange wines, sparkling teas & Istanbul mezze plates',
+      summary: 'Set upstairs along Chow Kit\'s historic 1940s shophouse strip The Row (4.8★ across 200+ reviews), UP KL pairs an adventurous wall of global natural reds, skin-contact orange wines, and pét-nats with vibrant Turkish mezze.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 14-636 0401',
+        whatsapp: '60146360401',
+        note: 'WhatsApp +60 14-636 0401 to snag the coveted Jalan Doraisamy window seats.'
+      },
+      alcohol: {
+        specialties: {
+          wine: 'Organic, biodynamic & skin-contact orange wines, chillable natural reds & crisp whites from around the globe',
+          champagne: 'Natural sparkling wines & artisanal pét-nats'
+        },
+        serves: {
+          beer: 'Small-batch craft beers',
+          amaro: 'Mediterranean aperitivo spritzes',
+          mocktails: 'Non-alcoholic sparkling teas for zero-proof wine-style sipping'
+        }
+      }
+    },
+    {
+      id: 'kl-dissolved-solids',
+      country: 'my',
+      name: 'Dissolved Solids',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Coffee & Vermouth Lab',
+      area: 'Bangsar & Damansara',
+      landmark: 'Damansara Kim',
+      address: '43-1 Jalan SS 20/11, Damansara Kim, 47400 Petaling Jaya (Greater KL)',
+      lat: 3.13459,
+      lng: 101.62730,
+      style: 'Experimental Coffee-Cocktail & Vermouth Lab',
+      cats: ['toprated', 'sustainable'],
+      photo: 'kl-dissolved-solids',
+      googleRating: 4.8,
+      reviewCount: 297,
+      price: '$$$',
+      avgDrink: 'RM46',
+      hours: 'Tue–Thu 3pm–12am · Fri–Sun 3pm–1am · Mon Closed',
+      shortHours: 'Tue–Sun · 3pm – 1am',
+      signature: 'Clarified specialty-coffee cocktails, house-made vermouths & precision Martinis',
+      summary: 'Honoured in Tatler Best 20 Malaysia 2026 (4.8★ across nearly 300 reviews), Dissolved Solids bridges specialty coffee science and cocktail alchemy — crafting crystal-clear coffee spirits, house vermouths, and sculptural Martinis.',
+      reservation: {
+        url: null,
+        platform: null,
+        website: 'https://dissolvedsolids.co/',
+        note: 'Check dissolvedsolids.co for WhatsApp booking link and seasonal experimental tasting flights.'
+      },
+      alcohol: {
+        specialties: {
+          vodka: 'Clarified single-origin coffee Espresso Martinis & experimental cold-extraction spirits',
+          amaro: 'House-infused artisanal vermouths, bitter aperitivos & coffee Negronis',
+          gin: 'Silky botanical Martinis & clarified citrus-coffee gin signatures'
+        },
+        serves: {
+          whisky: 'Coffee-washed & roasted-grain whisky signatures',
+          rum: 'Cacao & cascara rum infusions',
+          mocktails: 'Precision zero-proof specialty coffee & botanical mocktails'
+        }
+      }
+    },
+    {
+      id: 'kl-basic-wine-store',
+      country: 'my',
+      name: 'Basic Wine Store',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Low-Intervention Wine',
+      area: 'Bangsar & Damansara',
+      landmark: 'Arcoris Mont Kiara',
+      address: 'Lot 13A, Ground Floor, Arcoris, 10 Jalan Kiara, Mont Kiara, 50480 Kuala Lumpur',
+      lat: 3.16785,
+      lng: 101.65183,
+      style: 'Boutique Low-Intervention Wine Bar & Bottle Shop',
+      cats: ['toprated', 'sustainable'],
+      photo: 'kl-basic-wine-store',
+      googleRating: 4.7,
+      reviewCount: 96,
+      price: '$$$',
+      avgDrink: 'RM44',
+      hours: 'Wed–Thu 5:30–11pm · Fri 1pm–12am · Sat 11am–12am · Sun 11am–11pm · Mon–Tue Closed',
+      shortHours: 'Wed–Sun · until 12am',
+      signature: 'Small-batch natural wines, skin-contact pours, grower fizz & weekend wine tastings',
+      summary: 'A warm timber-lined neighborhood wine sanctuary in Arcoris Mont Kiara (4.7★), featured in Tatler\'s hottest wine bars for its unintimidating staff, rotating small-batch Corevino bottles, and laid-back al-fresco tables.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@basicwinestore',
+        instagramUrl: 'https://www.instagram.com/basicwinestore/',
+        note: 'Walk-ins welcome indoors & outdoors; DM @basicwinestore on Instagram for group tables or tasting nights.'
+      },
+      alcohol: {
+        specialties: {
+          wine: 'Small-batch European & Australian low-intervention, biodynamic, orange & natural wines by glass or retail bottle',
+          champagne: 'Grower Champagne, Crémant & lively pét-nats'
+        },
+        serves: {
+          amaro: 'Small-batch vermouths & aperitivo spritzes',
+          beer: 'Curated artisanal craft cans'
+        }
+      }
+    },
+    {
+      id: 'kl-tap-room-bamboo-hills',
+      country: 'my',
+      name: 'Tap Room Bamboo Hills',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · 4.2K Reviews · Craft Beer',
+      area: 'Chow Kit & KL Sentral',
+      landmark: 'Bamboo Hills · Segambut',
+      address: 'Lot P10, Bamboo Hills, Off Lebuhraya DUKE, Taman Bamboo, 51200 Kuala Lumpur',
+      lat: 3.19375,
+      lng: 101.67426,
+      style: 'Glasshouse Craft Beer Taproom & Microbrewery Bar',
+      cats: ['toprated'],
+      photo: 'kl-tap-room-bamboo-hills',
+      googleRating: 4.7,
+      reviewCount: 4206,
+      price: '$$',
+      avgDrink: 'RM34',
+      hours: 'Sun–Thu 11am–12am · Fri–Sat 11am–1am',
+      shortHours: 'Daily · 11am – 1am',
+      signature: 'PaperKite Malaysian craft beers on tap, tasting flights & 72-hour sourdough pizza',
+      summary: 'Set inside a soaring glasshouse surrounded by lush Bamboo Hills greenery (4.7★ across 4,200+ reviews), Tap Room is the flagship home of Malaysian craft brewer PaperKite with crisp fresh-pour taps and wood-fired Neapolitan pizza.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 12-942 8525',
+        whatsapp: '60129428525',
+        note: 'WhatsApp or call +60 12-942 8525 for weekend glasshouse tables; huge space welcomes walk-ins.'
+      },
+      alcohol: {
+        specialties: {
+          beer: 'Fresh-tapped Malaysian PaperKite craft beers (Copper Ale, Pale Ale, IPA, Hoppy Lager), guest microbrews & tasting paddles'
+        },
+        serves: {
+          gin: 'Crisp G&Ts & botanical taproom highballs',
+          wine: 'Approachable wines by the glass',
+          whisky: 'Highballs & pub-classic pours',
+          mocktails: 'House citrus coolers & zero-proof sodas'
+        }
+      }
+    },
+    {
+      id: 'kl-ales-and-lagers',
+      country: 'my',
+      name: 'Ales & Lagers',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Hidden Beer Bar',
+      area: 'Chow Kit & KL Sentral',
+      landmark: 'Publika · Solaris Dutamas',
+      address: 'D5-G4-3, Publika Shopping Gallery, 1 Jalan Dutamas 1, Solaris Dutamas, 50480 Kuala Lumpur',
+      lat: 3.17119,
+      lng: 101.66585,
+      style: 'Hidden Craft Beer Bottle Shop & Taproom',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'kl-ales-and-lagers',
+      googleRating: 4.6,
+      reviewCount: 198,
+      price: '$$',
+      avgDrink: 'RM26',
+      hours: 'Daily 3pm–10pm',
+      shortHours: 'Daily · 3pm – 10pm',
+      signature: 'Rotating Modern Madness craft taps & 100+ global rare craft bottles (Garage Project, BrewDog)',
+      summary: 'KL\'s best-kept craft beer secret hidden upstairs inside Publika\'s D5 block (4.6★) — stocked floor-to-ceiling with rare New Zealand, Belgian, American, and local Modern Madness IPAs, stouts, and sours at bottle-shop prices.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+60 3-6419 0328',
+        website: 'https://alesnlagers.beepit.com/',
+        note: 'Walk-ins welcome daily 3pm–10pm; call +60 3-6419 0328 to check today\'s rotating tap list.'
+      },
+      alcohol: {
+        specialties: {
+          beer: 'Rotating local Modern Madness draft taps & 100+ rare global craft IPAs, hazy ales, Belgian quads, stouts & fruit ciders'
+        },
+        serves: {}
+      }
     }
   ],
 
@@ -5479,6 +7473,30 @@ window.SG_BARS_DATA = {
       title: 'Champagne & Whisky Trail',
       subtitle: '5 stops · Convivial, Emerald Room to ATLAS',
       stops: ['convivial', 'the-emerald-room', 'shako-ba', 'the-auld-alliance', 'atlas']
+    },
+    'kl-chinatown-icons': {
+      country: 'my',
+      title: 'Chinatown & Petaling St Icons',
+      subtitle: '5 stops · Penrose, PS150, Cabinet 8 to Lavantha',
+      stops: ['kl-penrose', 'kl-ps150', 'kl-poo-loong', 'kl-cabinet-8', 'kl-lavantha']
+    },
+    'kl-bangsar-damansara': {
+      country: 'my',
+      title: 'Bangsar & Damansara 50 Best',
+      subtitle: '5 stops · Three X Co, Coley, Bar Gaya to Reka',
+      stops: ['kl-three-x-co', 'kl-bar-gaya', 'kl-coley', 'kl-reka-bar', 'kl-junglebird']
+    },
+    'kl-klcc-trx-skyline': {
+      country: 'my',
+      title: 'KLCC & TRX Skyline Trail',
+      subtitle: '5 stops · Bar Trigona, Fuego, SANTAI to Four Siblings',
+      stops: ['kl-bar-trigona', 'kl-fuego-troika', 'kl-santai-ruma', 'kl-four-siblings', 'kl-cacao-mixology']
+    },
+    'kl-whisky-wine-vinyl': {
+      country: 'my',
+      title: 'Whisky, Champagne & Vinyl',
+      subtitle: '5 stops · Luna, Whisky House, Frank\'s to Kiku',
+      stops: ['kl-luna-champagne', 'kl-whisky-house', 'kl-the-whisky-bar', 'kl-franks-bar', 'kl-kiku']
     },
     'sh-ffc-icons': {
       country: 'sh',
@@ -5515,6 +7533,11 @@ window.SG_BARS_DATA = {
     'Marina Bay': [1.2870, 103.8598],
     'Orchard': [1.3072, 103.8294],
     'River Valley': [1.2937, 103.8390],
+    'Chinatown & Petaling St': [3.1425, 101.6980],
+    'KLCC & TRX': [3.1530, 101.7160],
+    'Bukit Bintang': [3.1470, 101.7095],
+    'Bangsar & Damansara': [3.1410, 101.6660],
+    'Chow Kit & KL Sentral': [3.1578, 101.7000],
     'Former French Concession': [31.2165, 121.4510],
     'Xintiandi & Fuxing Park': [31.2190, 121.4650],
     "Jing'an": [31.2255, 121.4480],
