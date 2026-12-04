@@ -45,7 +45,7 @@ a { color: inherit; text-decoration: none; }
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 50;
   background: var(--bg);
   padding-top: var(--safe-top);
   transition: box-shadow 0.2s ease;
@@ -2310,4 +2310,198 @@ a { color: inherit; text-decoration: none; }
   gap: 8px;
 }
 
+.reserve-btn-wechat {
+  border: 1.5px solid #07c160;
+  background: #f0fdf4;
+  color: #15803d;
+}
 
+.reserve-btn-wechat:hover {
+  background: #dcfce7;
+}
+
+/* ==================== TOP-RIGHT COUNTRY FLAG DROPDOWN PICKER ==================== */
+.country-picker-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.country-flag-btn {
+  height: 44px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.country-flag-btn.desktop {
+  height: 40px;
+  padding: 0 10px 0 7px;
+  margin-left: 6px;
+}
+
+.country-flag-btn:hover {
+  border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+  color: var(--ink);
+}
+
+.country-flag-btn:active {
+  transform: scale(0.96);
+}
+
+.country-flag-btn[aria-expanded="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  color: var(--ink);
+}
+
+.country-flag-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.country-flag-btn.desktop .country-flag-circle {
+  width: 22px;
+  height: 22px;
+}
+
+.country-flag-circle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.country-caret {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.country-flag-btn[aria-expanded="true"] .country-caret {
+  transform: rotate(180deg);
+}
+
+.country-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 244px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: countryDropIn 0.15s ease-out;
+}
+
+@keyframes countryDropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.country-dd-kicker {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-tertiary);
+}
+
+.country-opt {
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  padding: 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.country-opt:hover {
+  background: var(--surface-subtle);
+}
+
+.country-opt.active {
+  background: #fff1f3;
+}
+
+.country-opt-flag {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.country-opt-flag svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.country-opt-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.country-opt-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.country-opt-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.country-opt-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--rausch);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* ==================== OPENFREEMAP / MAPLIBRE & OSM FALLBACK ==================== */
+.map-screen .maplibregl-ctrl-attrib,
+.map-screen .maplibregl-ctrl-logo {
+  display: none !important;
+}
+
+.map-screen.sh-osm-night .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%);
+}

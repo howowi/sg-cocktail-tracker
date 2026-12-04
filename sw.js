@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sg50-bars-v9';
+const CACHE_NAME = 'sg50-bars-v10';
 
 const CORE_ASSETS = [
   './',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Cache-first for immutable assets/icons; network-first with cache fallback for HTML/JS/CSS & OneMap tiles
+  // Cache-first for immutable assets/icons; network-first with cache fallback for HTML/JS/CSS & map tiles
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/assets/')) {
       event.respondWith(
@@ -55,7 +55,15 @@ self.addEventListener('fetch', event => {
   } else {
     event.respondWith(
       fetch(req).then(res => {
-        if (res.ok && (url.hostname.includes('onemap.gov.sg') || url.hostname.includes('unpkg') || url.hostname.includes('fonts'))) {
+        if (
+          res.ok && (
+            url.hostname.includes('onemap.gov.sg') ||
+            url.hostname.includes('tiles.openfreemap.org') ||
+            url.hostname.includes('tile.openstreetmap.org') ||
+            url.hostname.includes('unpkg') ||
+            url.hostname.includes('fonts')
+          )
+        ) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then(c => c.put(req, clone));
         }

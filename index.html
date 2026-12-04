@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SG 50 — Singapore Cocktail &amp; Bar Guide</title>
-  <meta name="description" content="Explore and track 79 top Singapore cocktail, champagne, wine, whisky, and sake bars from the50.com and Central Area 4.6★+ Google Maps favorites with Alcohol Search and interactive OneMap." />
+  <title>SG 50 — Singapore &amp; Shanghai Cocktail Bar Guide</title>
+  <meta name="description" content="Explore and track top Singapore (79 bars) and Shanghai (41 bars) cocktail, champagne, wine, whisky, and sake bars from the50.com and 4.6★+ favorites with Alcohol Search, Reservations, OneMap &amp; OpenFreeMap." />
 
   <!-- iPhone / iOS PWA Support -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -20,8 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet + OneMap Singapore (SLA) free national map tiles (zero API key!) -->
+  <!-- Leaflet + OneMap Singapore (SLA) & OpenFreeMap/MapLibre for Shanghai (100% free, zero API key!) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -35,7 +36,7 @@
           <rect width="28" height="28" rx="8" fill="#FF385C"/>
           <path d="M8.5 8.5H19.5C19.5 12.1 17.1 14.8 14 15.2V20H17.2V21.5H10.8V20H14V15.2C10.9 14.8 8.5 12.1 8.5 8.5Z" fill="#fff"/>
         </svg>
-        <span>sg50</span>
+        <span id="brandText">sg50</span>
       </div>
 
       <div class="desktop-search-group">
@@ -62,9 +63,13 @@
         <button data-tab="wishlists" class="nav-ghost">Wishlists</button>
         <button data-tab="crawl" class="nav-ghost">Crawl <span id="deskCrawlCount" class="nav-pill-count">4</span></button>
         <button data-tab="passport" class="nav-ghost">Passport <span id="deskVisitedCount" class="nav-pill-count">0</span></button>
-        <button id="btnDesktopSettings" class="filter-circle-btn" title="Google Maps, Install iPhone PWA & Backup" style="width:38px;height:38px;margin-left:6px;">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z" clip-rule="evenodd"/></svg>
-        </button>
+        <div class="country-picker-wrap">
+          <button id="btnDesktopCountry" class="country-flag-btn desktop" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country (Singapore)" title="Switch country / city">
+            <span id="desktopCountryFlag" class="country-flag-circle"></span>
+            <svg class="country-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+          </button>
+          <div id="desktopCountryMenu" class="country-dropdown hidden" role="listbox" aria-label="Choose country"></div>
+        </div>
       </nav>
     </div>
 
@@ -81,10 +86,13 @@
         <svg class="alc-glass-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M6 3h12l-1.3 6.5a5 5 0 01-4.7 5.5 5 5 0 01-4.7-5.5L6 3z"/></svg>
         <span id="mobileAlcoholLabel">Alcohol</span>
       </button>
-      <button id="btnMobileFilters" class="filter-circle-btn" aria-label="Filters">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#222" stroke-width="1.8"><path d="M3 6h14M6 10h8M8 14h4" stroke-linecap="round"/></svg>
-        <span id="mobileFilterBadge" class="filter-dot hidden">1</span>
-      </button>
+      <div class="country-picker-wrap">
+        <button id="btnMobileCountry" class="country-flag-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country (Singapore)">
+          <span id="mobileCountryFlag" class="country-flag-circle"></span>
+          <svg class="country-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+        </button>
+        <div id="mobileCountryMenu" class="country-dropdown hidden" role="listbox" aria-label="Choose country"></div>
+      </div>
     </div>
 
     <!-- Airbnb Icon-Above-Label Category Rail -->
@@ -104,16 +112,10 @@
   </main>
 
   <!-- ==================== FULL-SCREEN MAP VIEW ==================== -->
-  <section id="mapScreen" class="map-screen hidden" aria-label="Singapore Cocktail Bars Map">
+  <section id="mapScreen" class="map-screen hidden" aria-label="Cocktail Bars Map">
     <div id="leafletMap"></div>
 
-    <div class="map-district-pills no-scrollbar">
-      <button data-focus="all" class="district-pill">Central SG</button>
-      <button data-focus="tp" class="district-pill">Tanjong Pagar</button>
-      <button data-focus="amoy" class="district-pill">Amoy &amp; Boat Quay</button>
-      <button data-focus="bay" class="district-pill">Bugis &amp; Marina Bay</button>
-      <button data-focus="orchard" class="district-pill">Orchard</button>
-    </div>
+    <div id="mapDistrictPills" class="map-district-pills no-scrollbar"></div>
 
     <div class="map-layer-pills no-scrollbar" role="group" aria-label="Map overlays">
       <div id="mapAlcoholPill" class="layer-pill layer-alcohol active hidden">
@@ -188,24 +190,7 @@
 
       <div>
         <div style="font-size:13px;font-weight:700;color:var(--ink-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Curated Routes</div>
-        <div class="preset-grid">
-          <button data-preset="tp-icons" class="preset-card">
-            <div style="font-size:14.5px;font-weight:700;">Tanjong Pagar &amp; Duxton</div>
-            <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">6 stops · Jigger &amp; Pony to Sago House</div>
-          </button>
-          <button data-preset="amoy-river" class="preset-card">
-            <div style="font-size:14.5px;font-weight:700;">Amoy St to Boat Quay</div>
-            <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">5 stops · Native, Fura &amp; Offtrack</div>
-          </button>
-          <button data-preset="grand-hotels" class="preset-card">
-            <div style="font-size:14.5px;font-weight:700;">Grand Hotels &amp; Bugis</div>
-            <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">5 stops · ATLAS, Nutmeg &amp; Clove, MO Bar</div>
-          </button>
-          <button data-preset="champagne-whisky" class="preset-card">
-            <div style="font-size:14.5px;font-weight:700;">Champagne &amp; Whisky Trail</div>
-            <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">5 stops · Convivial, Emerald Room to ATLAS</div>
-          </button>
-        </div>
+        <div id="presetGrid" class="preset-grid"></div>
       </div>
 
       <div id="crawlList"></div>
@@ -223,14 +208,14 @@
     <div class="section-header-row">
       <div>
         <h1 class="section-title">Your Passport</h1>
-        <p class="section-sub">Track visited bars, ratings, and tasting notes across Singapore.</p>
+        <p id="passportSub" class="section-sub">Track visited bars, ratings, and tasting notes across Singapore.</p>
       </div>
       <button id="btnPassportMenu" class="btn-outline" style="padding:8px 14px;font-size:13px;">Settings</button>
     </div>
 
     <div class="passport-hero">
       <div style="flex:1;min-width:220px;">
-        <div style="font-size:13px;font-weight:600;color:var(--ink-secondary);">Singapore Bar Passport Progress</div>
+        <div id="passportProgressLabel" style="font-size:13px;font-weight:600;color:var(--ink-secondary);">Singapore Bar Passport Progress</div>
         <div id="passportHeadline" style="font-size:24px;font-weight:700;margin-top:2px;letter-spacing:-0.02em;">0 of 79 bars visited</div>
         <div class="progress-wide"><div id="passportBarFill" class="progress-wide-fill" style="width:0%"></div></div>
       </div>
@@ -384,7 +369,7 @@
         <!-- Maps & Google Maps Export -->
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div style="font-size:14px;font-weight:700;">Maps &amp; Navigation</div>
-          <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.5;">Interactive map is powered by <strong>OneMap Singapore (SLA)</strong> — 100% free with Default &amp; Night styles and live GPS. Walking directions and place links open natively in Google Maps.</div>
+          <div id="settingsMapDesc" style="font-size:12.5px;color:var(--ink-secondary);line-height:1.5;">Interactive map is powered by <strong>OneMap Singapore (SLA)</strong> — 100% free with Default &amp; Night styles and live GPS. Walking directions and place links open natively in Google Maps.</div>
           <button id="setExportKml" class="btn-outline" style="width:100%;">Export All 79 Bars to Google My Maps (.kml)</button>
         </div>
 
@@ -440,6 +425,8 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" crossorigin=""></script>
   <script src="./bars-data.js"></script>
   <script src="./app.js"></script>
 </body>

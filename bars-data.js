@@ -1,9 +1,86 @@
-// Curated Singapore Bars Directory (2026)
-// 34 bars from the50.com (World's 50 Best, Asia's 50 Best 1-100, 50 Discovery)
-// + 45 verified Central Area bars rated > 4.5★ (4.6★–5.0★) on Google Maps
-// Every bar includes structured alcohol specialty & pour metadata for Alcohol Search.
+// Curated Singapore & Shanghai Bars Directory (2026)
+// Singapore: 34 active bars from the50.com + 45 Central Area 4.6★–5.0★ Google Maps bars (79 bars)
+// Shanghai: 10 active bars from the50.com + 31 Central Shanghai 4.6★+ & 2026 acclaimed bars (41 bars)
+// Every bar includes verified real venue photos, reservations/contact details, and Alcohol Search pours.
 
 window.SG_BARS_DATA = {
+  countries: {
+    sg: {
+      id: 'sg',
+      name: 'Singapore',
+      dropdownTitle: 'Singapore',
+      dropdownSub: 'Central Area',
+      shortLabel: 'SG',
+      brandText: 'sg50',
+      city: 'Singapore',
+      regionLabel: 'Central SG',
+      searchPlaceholder: 'Anywhere in SG',
+      crawlSearchPlaceholder: 'Search Singapore bars to add...',
+      addressPlaceholder: 'Street address in Singapore',
+      currency: 'S$',
+      defaultAvgDrink: 'S$26',
+      phonePlaceholder: 'Phone (optional, +65 ...)',
+      defaultPhoto: 'jigger-and-pony',
+      defaultCrawl: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
+      presetIds: ['tp-icons', 'amoy-river', 'grand-hotels', 'champagne-whisky'],
+      map: {
+        engine: 'onemap',
+        providerLabel: 'OneMap Singapore (SLA)',
+        providerDesc: 'Interactive map is powered by OneMap Singapore (SLA) — 100% free with Default & Night styles and live GPS. Walking directions and place links open natively in Google Maps.',
+        center: [1.2885, 103.8465],
+        zoom: 14,
+        minZoom: 11,
+        maxZoom: 19,
+        bounds: [[1.144, 103.535], [1.494, 104.502]],
+        focusViews: [
+          { key: 'all', label: 'Central SG', view: [1.2885, 103.8465, 14] },
+          { key: 'tp', label: 'Tanjong Pagar', view: [1.2782, 103.8432, 16] },
+          { key: 'amoy', label: 'Amoy & Boat Quay', view: [1.2838, 103.8472, 16] },
+          { key: 'bay', label: 'Bugis & Marina Bay', view: [1.2920, 103.8568, 15] },
+          { key: 'orchard', label: 'Orchard', view: [1.3075, 103.8300, 15] }
+        ]
+      },
+      areas: ['Tanjong Pagar', 'Amoy Street', 'Duxton Hill', 'Bugis & Purvis St', 'Boat Quay', 'Marina Bay', 'Orchard', 'River Valley']
+    },
+    sh: {
+      id: 'sh',
+      name: 'Shanghai',
+      dropdownTitle: 'Shanghai, China',
+      dropdownSub: 'Puxi & Pudong',
+      shortLabel: 'Shanghai',
+      brandText: 'sh50',
+      city: 'Shanghai',
+      regionLabel: 'Central SH',
+      searchPlaceholder: 'Anywhere in Shanghai',
+      crawlSearchPlaceholder: 'Search Shanghai bars to add...',
+      addressPlaceholder: 'Street address in Shanghai',
+      currency: '¥',
+      defaultAvgDrink: '¥110',
+      phonePlaceholder: 'Phone (optional, +86 21 ...)',
+      defaultPhoto: 'sh-speak-low',
+      defaultCrawl: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'],
+      presetIds: ['sh-ffc-icons', 'sh-jingan-craft', 'sh-bund-skyline', 'sh-whisky-wine'],
+      map: {
+        engine: 'openfreemap',
+        providerLabel: 'OpenFreeMap (OpenStreetMap)',
+        providerDesc: 'Interactive Shanghai map is powered by OpenFreeMap (OpenStreetMap vector tiles) — 100% free with zero API key, bilingual street labels, Light & Night styles, and live GPS.',
+        center: [31.2240, 121.4620],
+        zoom: 13,
+        minZoom: 10,
+        maxZoom: 18,
+        bounds: [[30.95, 121.10], [31.48, 121.85]],
+        focusViews: [
+          { key: 'all', label: 'Central SH', view: [31.2240, 121.4620, 13] },
+          { key: 'ffc', label: 'French Concession', view: [31.2155, 121.4510, 15] },
+          { key: 'jingan', label: "Jing'an", view: [31.2255, 121.4480, 15] },
+          { key: 'xintiandi', label: 'Xintiandi & Fuxing', view: [31.2190, 121.4650, 15] },
+          { key: 'bund', label: 'Bund & Lujiazui', view: [31.2385, 121.4890, 15] }
+        ]
+      },
+      areas: ['Former French Concession', 'Xintiandi & Fuxing Park', "Jing'an", 'The Bund', 'Lujiazui & West Bund']
+    }
+  },
+
   alcoholCatalog: [
     {
       id: 'champagne',
@@ -17,7 +94,7 @@ window.SG_BARS_DATA = {
       label: 'Whisky',
       fullLabel: 'Whisky, Scotch & Bourbon',
       emoji: '🥃',
-      aliases: ['whisky', 'whiskey', 'scotch', 'single malt', 'japanese whisky', 'bourbon', 'rye', 'islay', 'speyside', 'highball', 'hibiki', 'yamazaki', 'macallan', 'independent bottling', 'cask strength', 'irish whiskey', 'old fashioned', 'manhattan']
+      aliases: ['whisky', 'whiskey', 'scotch', 'single malt', 'japanese whisky', 'chinese whisky', 'laizhou', 'bourbon', 'rye', 'islay', 'speyside', 'highball', 'hibiki', 'yamazaki', 'macallan', 'independent bottling', 'cask strength', 'irish whiskey', 'old fashioned', 'manhattan']
     },
     {
       id: 'wine',
@@ -50,9 +127,9 @@ window.SG_BARS_DATA = {
     {
       id: 'sake',
       label: 'Sake & Shochu',
-      fullLabel: 'Sake, Shochu & Umeshu',
+      fullLabel: 'Sake, Shochu & Asian Spirits',
       emoji: '🍶',
-      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'shochu', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'chu-hi']
+      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'shochu', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'chu-hi', 'baijiu', 'huangjiu', 'moutai', 'shaoxing']
     },
     {
       id: 'amaro',
@@ -80,7 +157,7 @@ window.SG_BARS_DATA = {
       label: 'Craft Beer',
       fullLabel: 'Craft Beer & Draft',
       emoji: '🍺',
-      aliases: ['beer', 'craft beer', 'ipa', 'lager', 'stout', 'guinness', 'pilsner', 'draft', 'draught', 'tap', 'ale', 'cider', 'asahi', 'sapporo']
+      aliases: ['beer', 'craft beer', 'ipa', 'lager', 'stout', 'guinness', 'pilsner', 'draft', 'draught', 'tap', 'ale', 'cider', 'asahi', 'sapporo', 'wheat beer']
     },
     {
       id: 'mocktails',
@@ -103,7 +180,7 @@ window.SG_BARS_DATA = {
     'Prosecco',
     'Craft Beer',
     'Sherry',
-    'Shochu'
+    'Baijiu'
   ],
 
   officialBars: [
@@ -3595,25 +3672,1833 @@ window.SG_BARS_DATA = {
           beer: 'Cold craft cans & bottled beers'
         }
       }
+    },
+
+    // ==================== THE50.COM SHANGHAI COLLECTION (10 ACTIVE BARS) ====================
+    {
+      id: 'sh-pony-up',
+      country: 'sh',
+      name: 'Pony Up',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 19,
+      ribbon: 'Best in SH · #19',
+      area: 'Former French Concession',
+      landmark: 'Jinxian Road',
+      address: '230 Jinxian Road, Huangpu, Shanghai (进贤路230号)',
+      lat: 31.22295,
+      lng: 121.45478,
+      style: 'High-Energy Modern Craft Cocktail Bar',
+      cats: ['top50', 'world', 'speakeasy'],
+      photo: 'sh-pony-up',
+      googleRating: 4.8,
+      reviewCount: 46,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Sun–Thu 1pm–1am · Fri–Sat 1pm–2am',
+      shortHours: 'Daily · 1pm – 2am',
+      signature: 'Clarified savory-sweet signatures, slushy twists & high-precision classics',
+      summary: 'Crowned Best Bar in Mainland China at #19 on Asia\'s 50 Best Bars 2026, Dre Yang\'s Jinxian Road flagship transitions effortlessly from daytime espresso-tonic lounge into Shanghai\'s electric late-night cocktail clubhouse.',
+      the50Url: 'https://www.the50.com/bars/asia/pony-up',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 184 6698 6722',
+        website: 'https://www.ponyupshanghai.com/',
+        note: 'Walk-ins only — arrive early on Friday & Saturday nights or call ahead to check counter wait time.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Hyper-precise dry martinis, clarified botanical gin signatures & savory twists',
+          whisky: 'Japanese & Scotch whisky highballs, fat-washed Old Fashioneds & nightcaps'
+        },
+        serves: {
+          tequila: 'Bright agave & citrus signatures',
+          rum: 'Tropical clarified rum serves',
+          amaro: 'Playful aperitivo spritzes & bitter classics',
+          champagne: 'Champagne & sparkling celebratory pours',
+          mocktails: 'Day-to-night zero-proof botanical cocktails & cold-brew creations'
+        }
+      }
+    },
+    {
+      id: 'sh-coa',
+      country: 'sh',
+      name: 'COA Shanghai',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: 95,
+      ribbon: 'Asia #95 · Agave Temple',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'Fuxing Middle Road',
+      address: '580 Fuxing Middle Road, Huangpu, Shanghai (复兴中路580号)',
+      lat: 31.21632,
+      lng: 121.46078,
+      style: 'Four-Floor Oaxacan Agave & Mezcal Bar',
+      cats: ['top50', 'world'],
+      photo: 'sh-coa',
+      googleRating: 4.8,
+      reviewCount: 38,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'La Paloma de Oaxaca, Coconut Milk Punch & 200+ artisanal agave bottles',
+      summary: 'Jay Khan\'s Shanghai sister to Hong Kong\'s legendary #1 Asia bar occupies a warm terracotta four-storey house across from Speak Low, dedicated to rare artisanal mezcal, tequila, raicilla, and sotol.',
+      the50Url: 'https://www.the50.com/bars/asia/coa-shanghai',
+      reservation: {
+        url: null,
+        platform: null,
+        website: 'https://coa.com.hk/',
+        instagram: '@coashanghai',
+        instagramUrl: 'https://www.instagram.com/coashanghai/',
+        note: 'Walk-ins only across all four floors — arrive before 8:30pm on weekends to skip the queue.'
+      },
+      alcohol: {
+        specialties: {
+          tequila: '200+ artisanal Oaxacan mezcal, highland tequila, raicilla, sotol & La Paloma de Oaxaca'
+        },
+        serves: {
+          rum: 'Clarified milk punch & Mexican rum pours',
+          whisky: 'Mexican corn whisky & classic stirred pours',
+          amaro: 'Agave Negronis & bitter aperitivo twists',
+          beer: 'Crisp Mexican lagers & micheladas',
+          mocktails: 'Zero-proof roasted agave & hibiscus refreshers'
+        }
+      }
+    },
+    {
+      id: 'sh-speak-low',
+      country: 'sh',
+      name: 'Speak Low',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Former #2 Asia',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'Behind OCHO Bar Tools',
+      address: '579 Fuxing Middle Road, Huangpu, Shanghai (复兴中路579号)',
+      lat: 31.21674,
+      lng: 121.46125,
+      style: 'Multi-Floor Hidden Speakeasy Icon',
+      cats: ['top50', 'speakeasy', 'world', 'ginza'],
+      photo: 'sh-speak-low',
+      googleRating: 4.6,
+      reviewCount: 412,
+      price: '$$$',
+      avgDrink: '¥118',
+      hours: 'Daily 6pm–1:30am',
+      shortHours: 'Daily · 6pm – 1:30am',
+      signature: 'Speak Low (matcha & rum), Smoked Japanese Whisky & hidden 4th-floor salon',
+      summary: 'Shingo Gokan\'s legendary speakeasy hidden behind a sliding bookshelf inside the OCHO bartending shop — four escalating floors progressing from upbeat New York cocktail bar to intimate Ginza-style whisky sanctuary.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Speak-Low',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 184 6698 6729',
+        website: 'https://sg-group.jp/',
+        note: 'Walk-ins only — put your name down on the 2nd floor upon arrival; call ahead for group inquiries.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'Signature Speak Low (matcha, rum & sherry) & aged Caribbean sipping rums',
+          whisky: 'Japanese single malts, smoked whisky flights & precision highballs on 3F/4F'
+        },
+        serves: {
+          gin: 'Ginza-technique frozen dry martinis',
+          sake: 'Japanese shochu & sake-laced craft cocktails',
+          cognac: 'Vintage Cognac, Armagnac & sherry pours',
+          champagne: 'Classic Champagne cocktails & vintage bottles',
+          mocktails: 'Bespoke zero-proof tea & citrus serves'
+        }
+      }
+    },
+    {
+      id: 'sh-sober-company',
+      country: 'sh',
+      name: 'Sober Company',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Former #5 Asia',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'INS Fuxing Park',
+      address: 'INS, 109 Yandang Road, Fuxing Park, Huangpu, Shanghai (雁荡路109号复兴公园INS)',
+      lat: 31.21979,
+      lng: 121.46570,
+      style: 'Multi-Concept Cafe, Izakaya & Secret Tipsy Room',
+      cats: ['top50', 'world', 'speakeasy'],
+      photo: 'sh-sober-company',
+      googleRating: 4.7,
+      reviewCount: 56,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'Four-room progression from Sober Cafe to Izakaya, Society & secret Tipsy bar',
+      summary: 'SG Group\'s celebrated multi-room playground inside Fuxing Park\'s INS complex — collect tokens across Sober Cafe, Sober Kitchen, and Sober Society to unlock the hidden velvet Tipsy speakeasy.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Sober-Company',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 5353 0065',
+        website: 'https://sg-group.jp/',
+        note: 'Call +86 21 5353 0065 or book via WeChat mini-program ("Sober Company"); walk-ins welcome at the bar.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Japanese shochu, premium junmai sake & Japanese-Chinese culinary pairings',
+          whisky: 'Precision Japanese whisky highballs & smoked stirred signatures'
+        },
+        serves: {
+          gin: 'Botanical espresso-cafe & herbal gin cocktails',
+          rum: 'Aged rum & spice-driven signatures',
+          tequila: 'Playful agave & umami cocktails',
+          champagne: 'Champagne & sparkling wine pours',
+          mocktails: 'Specialty coffee & zero-proof craft creations'
+        }
+      }
+    },
+    {
+      id: 'sh-union-trading',
+      country: 'sh',
+      name: 'The Union Trading Company',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Former #31 Asia',
+      area: 'Former French Concession',
+      landmark: 'Hengshan Road',
+      address: '306 Hengshan Road, Xuhui, Shanghai (衡山路306号)',
+      lat: 31.20455,
+      lng: 121.44023,
+      style: 'Neighborhood Craft Cocktail Institution',
+      cats: ['top50', 'world'],
+      photo: 'sh-union-trading',
+      googleRating: 4.7,
+      reviewCount: 168,
+      price: '$$$',
+      avgDrink: '¥105',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'Paper Plane riffs, American comfort plates & warm unpretentious hospitality',
+      summary: 'Yao Lu and Austin Hu\'s beloved Shanghai institution on Hengshan Road blends a vibrant neighbourhood dive energy with world-class cocktail craft, towering backbars, and craveable late-night bites.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/The-Union-Trading-Company',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@uniontradingcompany',
+        instagramUrl: 'https://www.instagram.com/uniontradingcompany/',
+        note: 'Walk-ins only — lively bar seats and wooden booths fill up fast after 9pm.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Deep American bourbon, rye & Scotch library powering bold stirred classics',
+          amaro: 'Extensive amari shelf for Paper Planes, Negronis & bitter-sweet house originals'
+        },
+        serves: {
+          gin: 'Crisp martinis & seasonal botanical sours',
+          rum: 'Playful tropical & spiced rum punches',
+          tequila: 'Zesty margaritas & smoky mezcal signatures',
+          beer: 'Cold craft beers & boiler-maker pairings',
+          mocktails: 'House zero-proof shrubs & sodas'
+        }
+      }
+    },
+    {
+      id: 'sh-paal',
+      country: 'sh',
+      name: 'Paal',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 5.0★ Nordic-Cantonese',
+      area: 'Former French Concession',
+      landmark: 'Nanchang Road',
+      address: '94 Nanchang Road, Huangpu, Shanghai (南昌路94号)',
+      lat: 31.21972,
+      lng: 121.46110,
+      style: 'Minimalist Culinary Cocktail Bar',
+      cats: ['top50', 'sustainable'],
+      photo: 'sh-paal',
+      googleRating: 5.0,
+      reviewCount: 22,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Daily 7:30pm–2am',
+      shortHours: 'Daily · 7:30pm – 2am',
+      signature: 'Nordic fermentation meets Cantonese magnolia, pandan & bael-fruit distillates',
+      summary: 'A serene, stripped-back jewel on tree-lined Nanchang Road where founders Crawford Su and Aya Guan fuse Nordic lab techniques with Southern Chinese botanicals for crystalline, boundary-pushing drinks.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Paal',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Intimate minimalist room — walk-ins welcome, or reserve via Dianping / WeChat ("PAAL Shanghai").'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Crystalline redistilled botanical gin & magnolia-pandan clarified cocktails',
+          sake: 'Fermented rice-wine, huangjiu & koji-driven Asian spirit creations'
+        },
+        serves: {
+          whisky: 'Clean minimalist whisky highballs & wood-aged infusions',
+          tequila: 'Clarified herbaceous agave drinks',
+          wine: 'Low-intervention & crisp white wines',
+          mocktails: 'Fermented botanical & tea zero-proof flights'
+        }
+      }
+    },
+    {
+      id: 'sh-suzu-bar',
+      country: 'sh',
+      name: 'Suzu Bar',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 5.0★ Ginza',
+      area: "Jing'an",
+      landmark: 'Huashan Road',
+      address: '301 Huashan Road, Jing\'an, Shanghai (华山路301号)',
+      lat: 31.21995,
+      lng: 121.44182,
+      style: 'Ginza-Style Japanese Cocktail & Whisky Salon',
+      cats: ['top50', 'ginza'],
+      photo: 'sh-suzu-bar',
+      googleRating: 5.0,
+      reviewCount: 19,
+      price: '$$$',
+      avgDrink: '¥128',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Hand-carved crystal ice, fresh seasonal Japanese fruit cocktails & rare malts',
+      summary: 'An immaculate, hushed slice of Tokyo\'s Ginza on Huashan Road — Suzuki-san and his white-jacketed team serve whisper-quiet hospitality, seasonal fruit creations, and museum-grade Japanese whiskies.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Suzu-Bar',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Quiet Ginza counter best for 1–3 guests — walk-ins welcome; book via Dianping or hotel concierge for small groups.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Rare Japanese single malts (Yamazaki, Hakushu, Karuizawa) & Scotch over hand-carved ice',
+          gin: 'Silky Ginza dry martinis, Gimlets & seasonal Japanese citrus/melon cocktails'
+        },
+        serves: {
+          cognac: 'Vintage Cognac, Calvados & fruit brandies',
+          sake: 'Premium shochu & craft umeshu pours',
+          champagne: 'Fresh Japanese fruit Bellinis & Champagne splits',
+          mocktails: 'Freshly muddled seasonal Japanese fruit non-alcoholic cocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-healer',
+      country: 'sh',
+      name: 'Healer',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 5.0★ Chinese Spirits',
+      area: 'Former French Concession',
+      landmark: 'Tianping Road',
+      address: '30 Tianping Road, Xuhui, Shanghai (天平路30号)',
+      lat: 31.20503,
+      lng: 121.43312,
+      style: 'Chinese Herbal Apothecary & Baijiu Bar',
+      cats: ['top50', 'heritage'],
+      photo: 'sh-healer',
+      googleRating: 5.0,
+      reviewCount: 24,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: '40+ regional Chinese baijiu & aged Shaoxing huangjiu herbal cocktails',
+      summary: 'A dark-wood sanctuary in Xuhui celebrating China\'s own distilling heritage — bartenders prescribe aromatic, smoky cocktails steeped with traditional botanicals, regional baijiu, and vintage huangjiu.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Healer',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 6299 6022',
+        note: 'Call +86 21 6299 6022 to reserve an apothecary counter seat; small walk-in parties welcome.'
+      },
+      alcohol: {
+        specialties: {
+          sake: '40+ artisanal Chinese baijiu, vintage Shaoxing huangjiu & rice-spirit apothecary cocktails',
+          gin: 'Traditional Chinese botanical & tea-infused gin signatures'
+        },
+        serves: {
+          whisky: 'Smoky tea-infused Scotch & Chinese single malt pours',
+          rum: 'Spiced herbal & aged rum infusions',
+          cognac: 'Fruit brandy & herbal digestif serves',
+          mocktails: 'Aromatic Chinese herbal & oolong zero-proof tonics'
+        }
+      }
+    },
+    {
+      id: 'sh-sky59',
+      country: 'sh',
+      name: 'Sky59 Rooftop Bar',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · 5.0★ Level 59',
+      area: 'Lujiazui & West Bund',
+      landmark: 'MGM Shanghai West Bund 59F',
+      address: '59/F, MGM Shanghai West Bund, 688 Yunjin Road, Xuhui, Shanghai (云锦路688号上海西岸美高梅酒店59楼)',
+      lat: 31.16950,
+      lng: 121.45387,
+      style: 'Sky-High Art-District Rooftop Lounge',
+      cats: ['top50', 'rooftop', 'hotel', 'listening'],
+      photo: 'sh-sky59',
+      googleRating: 5.0,
+      reviewCount: 29,
+      price: '$$$$',
+      avgDrink: '¥148',
+      hours: 'Tue–Thu 6pm–12am · Fri–Sun 4pm–1am · Mon Closed',
+      shortHours: 'Tue–Sun · until 1am',
+      signature: 'West Bund Museum art-inspired cocktails, vintage Champagne & sunset skyline views',
+      summary: 'Atop the 59th floor of MGM Shanghai West Bund beneath rainforest-green mosaic chandeliers, Sky59 pairs sweeping Huangpu River panoramas and Forbes-recognised service with gallery-inspired cocktails and DJ sets.',
+      the50Url: 'https://www.the50.com/discovery/Establishments/China/Shanghai/Sky59-Rooftop-Bar',
+      reservation: {
+        url: 'https://www.mgmhospitality.com/en/mgmshanghai/dining/36884',
+        platform: 'MGM Shanghai',
+        phone: '+86 21 6058 8888',
+        website: 'https://www.mgmhospitality.com/en/mgmshanghai/dining/36884',
+        note: 'Reserve terrace window tables via MGM Shanghai West Bund (+86 21 6058 8888).'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Prestige cuvée Champagne by glass & bottle for 59F West Bund sunset toasts',
+          gin: 'Art-gallery inspired botanical gin signatures (West Bund Museum)'
+        },
+        serves: {
+          whisky: 'Rare single malt Scotch & Japanese whisky pours',
+          wine: 'Sommelier-curated French & Italian fine wines',
+          tequila: 'Ultra-premium reposado & añejo pours',
+          cognac: 'XO Cognac & vintage digestifs',
+          mocktails: 'Art-themed zero-proof botanical spritzes'
+        }
+      }
+    },
+    {
+      id: 'sh-odd-couple',
+      country: 'sh',
+      name: 'The Odd Couple',
+      source: 'the50',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: 'The 50 · Former #38 Asia',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'Xintiandi North Block',
+      address: '25 Lane 181 Taicang Road, Xintiandi, Huangpu, Shanghai (太仓路181弄25号新天地)',
+      lat: 31.22265,
+      lng: 121.47022,
+      style: '80s Retro-Futurist Neon Cocktail Bar',
+      cats: ['top50', 'toprated'],
+      photo: 'sh-odd-couple',
+      googleRating: 4.6,
+      reviewCount: 45,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Mon–Sat 5pm–2am · Sun 4pm–2am',
+      shortHours: 'Daily · 5pm – 2am',
+      signature: 'East-meets-West Shingo Gokan × Steve Schneider retro arcade cocktails',
+      summary: 'A collaboration between Tokyo legend Shingo Gokan and Employees Only\'s Steve Schneider — neon 80s arcade nostalgia meets crisp, fast-paced hospitality and inventive East-meets-West cocktails in Xintiandi.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 132 4831 7985',
+        website: 'https://sg-group.jp/',
+        note: 'Walk-ins welcome; call +86 132 4831 7985 for booth reservations on weekends.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Punchy New York rye & Japanese whisky mash-ups',
+          vodka: 'Playful clarified & retro-pop vodka and espresso cocktails'
+        },
+        serves: {
+          gin: 'Crisp shaken sours & vibrant botanical fizzes',
+          tequila: 'Spicy agave & citrus crowd-pleasers',
+          rum: 'Nostalgic tiki-inspired rum concoctions',
+          sake: 'Shochu & Japanese-accented highballs',
+          mocktails: 'Retro soda-fountain zero-proof drinks'
+        }
+      }
+    },
+
+    // ==================== CENTRAL SHANGHAI 4.6★+ & 2026 ACCLAIMED BARS (31 BARS) ====================
+    {
+      id: 'sh-bar-leone',
+      country: 'sh',
+      name: 'Bar Leone Shanghai',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · Top 500 #58',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'Sinan Mansions',
+      address: '527 Fuxing Middle Road, Sinan Mansions, Huangpu, Shanghai (复兴中路527号思南公馆)',
+      lat: 31.21606,
+      lng: 121.46443,
+      style: 'Roman "Cocktail Popolari" Aperitivo Bar',
+      cats: ['toprated', 'world', 'heritage'],
+      photo: 'sh-bar-leone',
+      googleRating: 4.9,
+      reviewCount: 84,
+      price: '$$$',
+      avgDrink: '¥98',
+      hours: 'Daily 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: 'Filthy Martini, Olive Oil Sour, Negroni Popolare & mortadella focaccia',
+      summary: 'Lorenzo Antinori\'s blockbuster Shanghai outpost of Hong Kong\'s World\'s #1 Bar Leone inside a historic Sinan Mansions townhouse — celebrating unpretentious Roman "cocktail popolari", cold Negronis, and smoked olives.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@barleoneshanghai',
+        instagramUrl: 'https://www.instagram.com/barleoneshanghai/',
+        note: 'Walk-in focused downstairs; check WeChat ("Bar Leone Shanghai") for upstairs lounge bookings.'
+      },
+      alcohol: {
+        specialties: {
+          amaro: 'Iconic Roman aperitivo, Negroni Popolare, bitter spritzes & vintage Italian amari',
+          gin: 'Ice-cold Filthy Martini, Olive Oil Sour & Italian botanical gin classics'
+        },
+        serves: {
+          champagne: 'Franciacorta, Prosecco & Champagne aperitivo pours',
+          wine: 'Italian natural & regional cellar wines',
+          whisky: 'Classic Boulevardiers & stirred digestifs',
+          cognac: 'Artisanal Italian grappa & vermouth serves',
+          mocktails: 'Crodino-style bitter zero-proof Italian spritzes'
+        }
+      }
+    },
+    {
+      id: 'sh-bar-no-3',
+      country: 'sh',
+      name: 'Bar No. 3',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.9★ · OHA Group',
+      area: 'Former French Concession',
+      landmark: 'Opp. Wukang Mansion',
+      address: '277-1 Xingguo Road, Xuhui, Shanghai (兴国路277-1号)',
+      lat: 31.20657,
+      lng: 121.43310,
+      style: 'Precision Craft & Modern Classics Bar',
+      cats: ['toprated'],
+      photo: 'sh-bar-no-3',
+      googleRating: 4.9,
+      reviewCount: 42,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Sun–Thu 5pm–2am · Fri–Sat 5pm–3am',
+      shortHours: 'Daily · 5pm – 3am',
+      signature: 'Ultra-clean classics & seasonal micro-menus across from Wukang Mansion',
+      summary: 'Tucked across from Shanghai\'s iconic Wukang Mansion by OHA Group, Bar No. 3 pairs warm wood-and-concrete architecture with razor-sharp classics, seasonal tasting cocktails, and effortlessly welcoming service until 3am.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome at the warm wooden bar counter; arrive early on weekends for window seats.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Razor-sharp dry martinis, Gin Fizzes & clarified seasonal botanical pours',
+          whisky: 'Balanced Old Fashioneds, Scotch highballs & late-night stirred classics'
+        },
+        serves: {
+          amaro: 'Crisp Negronis & bitter-sweet aperitifs',
+          tequila: 'Clean citrus-forward agave signatures',
+          rum: 'Precision daiquiris & aged rum pours',
+          wine: 'Curated natural & crisp white wines',
+          mocktails: 'Seasonal zero-proof craft sodas'
+        }
+      }
+    },
+    {
+      id: 'sh-penicillin',
+      country: 'sh',
+      name: 'Penicillin Shanghai',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Zero-Waste Lab',
+      area: 'Former French Concession',
+      landmark: 'Nanchang Road',
+      address: '62 Nanchang Road, Huangpu, Shanghai (南昌路62号)',
+      lat: 31.21941,
+      lng: 121.45951,
+      style: 'Closed-Loop Sustainable Cocktail Lab',
+      cats: ['toprated', 'sustainable'],
+      photo: 'sh-penicillin',
+      googleRating: 4.8,
+      reviewCount: 31,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Mon–Sat 5pm–2am · Sun 5pm–1am',
+      shortHours: 'Daily · 5pm – 2am',
+      signature: 'One Penicillin, One Tree — closed-loop upcycled local botanicals & ferments',
+      summary: 'Sister to Hong Kong\'s Asia\'s 50 Best sustainable pioneer, Penicillin Shanghai (freshly relaunched under its HK founders in 2026) houses an open fermentation lab crafting wild, zero-waste cocktails from local Chinese produce.',
+      reservation: {
+        url: null,
+        platform: null,
+        instagram: '@penicillinshanghai',
+        instagramUrl: 'https://www.instagram.com/penicillinshanghai/',
+        note: 'Walk-ins welcome; book lab-bar counter seats via WeChat ("Penicillin Shanghai").'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'House Penicillin riffs, upcycled barley spirits & smoky Scotch blends',
+          gin: 'Foraged Chinese botanical redistillates & fermented citrus gin drinks'
+        },
+        serves: {
+          rum: 'Upcycled fruit & zero-waste fermented rum cocktails',
+          tequila: 'Eco-conscious agave & charred-peel signatures',
+          sake: 'House koji & rice-ferment creations',
+          mocktails: 'House-fermented kombucha & botanical zero-proof drinks'
+        }
+      }
+    },
+    {
+      id: 'sh-bvlgari-bar',
+      country: 'sh',
+      name: 'The Bvlgari Bar & La Terrazza',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · 47F–48F Skyline',
+      area: "Jing'an",
+      landmark: 'Bvlgari Hotel Shanghai 47–48F',
+      address: '47–48/F, Bvlgari Hotel Shanghai, Lane 108 North Shanxi Road, Jing\'an, Shanghai (山西北路108弄上海宝格丽酒店47-48楼)',
+      lat: 31.24542,
+      lng: 121.48096,
+      style: 'Luxury Italian Rooftop & Champagne Bar',
+      cats: ['toprated', 'hotel', 'rooftop'],
+      photo: 'sh-bvlgari-bar',
+      googleRating: 4.8,
+      reviewCount: 145,
+      price: '$$$$',
+      avgDrink: '¥168',
+      hours: 'Daily 10am–1am (La Terrazza 5pm–1am)',
+      shortHours: 'Daily · until 1am',
+      signature: 'Bvlgari Cocktail, Krug & Ruinart Champagne and 48F Pudong-Bund skyline views',
+      summary: 'Crowning the 47th and 48th floors of Bvlgari Hotel Shanghai above Suzhou Creek, this glamorous black-marble bar and open-air Italian rooftop terrace pairs Krug Champagne and Roman aperitivo with cinema-grade Pudong skyline views.',
+      reservation: {
+        url: 'https://www.bulgarihotels.com/en-US/shanghai/dining/the-bvlgari-bar',
+        platform: 'Bvlgari Hotels',
+        phone: '+86 21 3606 7788',
+        website: 'https://www.bulgarihotels.com/en-US/shanghai/dining/the-bvlgari-bar',
+        note: 'Reserve sunset terrace tables via Bvlgari Hotel Shanghai (+86 21 3606 7788).'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Prestige cuvées (Krug, Dom Pérignon, Ruinart, Franciacorta) by glass & magnum',
+          amaro: 'Signature Bvlgari Cocktail, Italian aperitivo spritzes & vintage Negronis'
+        },
+        serves: {
+          wine: 'Super Tuscans, Barolo & fine Italian cellar pours',
+          gin: 'Italian botanical gin & crisp rooftop martinis',
+          whisky: 'Aged single malts & rare Japanese drams',
+          cognac: 'Luxury XO Cognac & Italian grappa',
+          mocktails: 'Zero-proof Italian citrus & botanical spritzes'
+        }
+      }
+    },
+    {
+      id: 'sh-root-down',
+      country: 'sh',
+      name: 'Root Down',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Hi-Fi Vinyl Bar',
+      area: 'Former French Concession',
+      landmark: 'Nanchang Road',
+      address: '145 Nanchang Road, Huangpu, Shanghai (南昌路145号)',
+      lat: 31.21907,
+      lng: 121.45859,
+      style: 'Japanese Hi-Fi Vinyl Listening Bar',
+      cats: ['toprated', 'listening'],
+      photo: 'sh-root-down',
+      googleRating: 4.8,
+      reviewCount: 41,
+      price: '$$$',
+      avgDrink: '¥105',
+      hours: 'Mon–Thu 7pm–1:30am · Fri 7pm–2am · Sat–Sun 3pm–2am',
+      shortHours: 'Daily · until 2am',
+      signature: 'Altec Lansing hi-fi vinyl wall, coffee-infused cocktails & Japanese highballs',
+      summary: 'Shanghai\'s original Japanese-style audiophile listening bar (a former Asia\'s 50 Best alum) lined with 1,500+ jazz, soul, and funk vinyl LPs, pouring warm whisky highballs and silky coffee-cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Intimate listening room — walk-ins welcome; quiet conversation encouraged near the speakers.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Crisp Japanese whisky highballs, Scotch drams & slow-sipping Old Fashioneds',
+          gin: 'Clean aromatic gin classics & bespoke counter drinks'
+        },
+        serves: {
+          sake: 'Japanese shochu & craft umeshu pours',
+          vodka: 'Signature cold-brew coffee & espresso cocktails',
+          rum: 'Dark rum & spice-led nightcaps',
+          beer: 'Japanese draft & craft bottled beers'
+        }
+      }
+    },
+    {
+      id: 'sh-just-grapes',
+      country: 'sh',
+      name: 'Just Grapes',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · 500+ Wines',
+      area: 'Former French Concession',
+      landmark: 'Anfu Road',
+      address: '162 Anfu Road, Xuhui, Shanghai (安福路162号)',
+      lat: 31.21618,
+      lng: 121.44010,
+      style: 'Neighborhood Fine Wine & Champagne Bar',
+      cats: ['toprated'],
+      photo: 'sh-just-grapes',
+      googleRating: 4.7,
+      reviewCount: 64,
+      price: '$$',
+      avgDrink: '¥85',
+      hours: 'Daily 1pm–12am',
+      shortHours: 'Daily · 1pm – 12am',
+      signature: '500+ global bottles, grower Champagnes & Anfu Road sidewalk tastings since 2006',
+      summary: 'A beloved Shanghai wine institution on leafy Anfu Road since 2006, offering over 500 approachable-to-collectible bottles with zero markup retail-to-table pricing, generous Champagne pours, and warm sommelier guidance.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 5404 6505',
+        wechat: 'justgrapescn',
+        website: 'https://www.justgrapes.cn/',
+        note: 'Book tastings or terrace tables via WeChat (justgrapescn) or call +86 21 5404 6505.'
+      },
+      alcohol: {
+        specialties: {
+          wine: '500+ global red, white, Burgundy, Bordeaux & boutique New World bottles by glass/bottle',
+          champagne: 'Grower Champagne, Prosecco, Crémant & vintage sparkling tastings'
+        },
+        serves: {
+          cognac: 'Port, Madeira & fortified dessert wines',
+          amaro: 'Aperitivo vermouth & light spritzes'
+        }
+      }
+    },
+    {
+      id: 'sh-skyline-dome',
+      country: 'sh',
+      name: 'Skyline Dome',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · New Bund Rooftop',
+      area: 'The Bund',
+      landmark: 'No. 1 The Bund 6F',
+      address: '6/F, 1 Yan\'an East Road, The Bund, Huangpu, Shanghai (延安东路1号6楼)',
+      lat: 31.23492,
+      lng: 121.48678,
+      style: 'Heritage-Dome Bund Rooftop Lounge',
+      cats: ['toprated', 'rooftop', 'heritage'],
+      photo: 'sh-skyline-dome',
+      googleRating: 4.7,
+      reviewCount: 66,
+      price: '$$$$',
+      avgDrink: '¥140',
+      hours: 'Daily 5:30pm–2am',
+      shortHours: 'Daily · 5:30pm – 2am',
+      signature: 'Japanese-accented Bund cocktails, Champagne & glowing historic dome terrace',
+      summary: 'Perched atop the historic 1916 Asia Building right above 4.9★ The Dome, this glamorous 2026 Bund rooftop frames the illuminated heritage cupola against the full Pudong skyline with sharp cocktails, sake, and weekend DJs.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 189 1601 0632',
+        note: 'Call +86 189 1601 0632 or book via WeChat / Nomfluence for front-row Bund terrace tables.'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Chilled Champagne & sparkling wine bottles against the Bund cupola & skyline',
+          sake: 'Curated Japanese junmai daiginjo sake & yuzu-accented cocktails'
+        },
+        serves: {
+          whisky: 'Japanese whisky highballs & single malts',
+          gin: 'Crisp citrus & floral rooftop gin signatures',
+          wine: 'International white, rosé & red wine list',
+          mocktails: 'Refreshing yuzu & green-tea mocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-avenue-joffre',
+      country: 'sh',
+      name: 'Avenue Joffre',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Ginza Classic',
+      area: 'Former French Concession',
+      landmark: 'Yongjia Road Courtyard',
+      address: 'Bldg 5, 570 Yongjia Road, Xuhui, Shanghai (永嘉路570号5号楼)',
+      lat: 31.20816,
+      lng: 121.44519,
+      style: 'White-Jacket Ginza Cocktail Salon',
+      cats: ['toprated', 'ginza'],
+      photo: 'sh-avenue-joffre',
+      googleRating: 4.8,
+      reviewCount: 34,
+      price: '$$$',
+      avgDrink: '¥118',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Harada Munenori\'s masterclass classics, Bamboo & rare single malts since 2013',
+      summary: 'Run by veteran Japanese bartender Harada Munenori inside a quiet Yongjia Road courtyard, Avenue Joffre is one of Shanghai\'s longest-standing temples to textbook Ginza technique, plush leather booths, and deep whisky shelves.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome; reserve booths on weekend evenings via Dianping.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Extensive Scotch & Japanese single malt library served with hand-cut crystal ice',
+          gin: 'Textbook Ginza Martinis, White Ladies & seasonal fresh-fruit cocktails'
+        },
+        serves: {
+          cognac: 'Classic Sidecars, vintage Cognac & sherry Bamboo cocktails',
+          rum: 'Silky Daiquiris & aged rum nightcaps',
+          amaro: 'Negronis & stirred vermouth classics',
+          champagne: 'Classic Champagne cocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-laizhou-bar',
+      country: 'sh',
+      name: 'Laizhou Bar Shanghai',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Chinese Single Malt',
+      area: 'Former French Concession',
+      landmark: 'Fumin Road',
+      address: 'A108, 291 Fumin Road, Xuhui, Shanghai (富民路291号A108室)',
+      lat: 31.21967,
+      lng: 121.44841,
+      style: 'Distillery Flagship Whisky & Cocktail Bar',
+      cats: ['toprated'],
+      photo: 'sh-laizhou-bar',
+      googleRating: 4.8,
+      reviewCount: 28,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'Exclusive Laizhou Chinese single malt cask flights, huangjiu-cask whisky & highballs',
+      summary: 'The sleek Fumin Road flagship of Sichuan\'s pioneering Laizhou Distillery — taste distillery-only Chinese single malts finished in Mongolian oak and Shaoxing huangjiu casks alongside crisp whisky cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome; book tasting flights via WeChat ("Laizhou Bar").'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Exclusive Laizhou Chinese single malt cask flights (Mongolian oak, huangjiu & sherry casks)'
+        },
+        serves: {
+          gin: 'Laizhou house craft gin & Sichuan peppercorn G&Ts',
+          vodka: 'Clean grain-distilled vodka signatures',
+          sake: 'Huangjiu-cask inspired Asian spirit cocktails',
+          mocktails: 'Smoked tea & botanical zero-proof highballs'
+        }
+      }
+    },
+    {
+      id: 'sh-barules',
+      country: 'sh',
+      name: 'Barules Cocktail Club',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Bespoke Craft',
+      area: "Jing'an",
+      landmark: 'Tongren Road',
+      address: '304-2 Tongren Road, Jing\'an, Shanghai (铜仁路304-2号)',
+      lat: 31.22792,
+      lng: 121.44628,
+      style: 'Bespoke Prohibition-Style Speakeasy',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'sh-barules',
+      googleRating: 4.7,
+      reviewCount: 37,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: '100-ingredient flavour matrix & Sam Kuan\'s custom bartender-led creations',
+      summary: 'Freshly reborn in Jing\'an behind an art-splashed red brick doorway, Sam Kuan\'s acclaimed Barules pairs moody, velvet-warm speakeasy glamour with an interactive 100-ingredient bespoke cocktail program.',
+      reservation: {
+        url: 'https://barules.com/barules-cocktail-club',
+        platform: 'Barules Official',
+        website: 'https://barules.com/barules-cocktail-club',
+        note: 'Check table availability & house rules on barules.com; walk-ins welcome when seats allow.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Bespoke botanical & herbal gin cocktails tailored to your palate',
+          whisky: 'Rich barrel-aged classics, Scotch & bourbon custom builds'
+        },
+        serves: {
+          rum: 'Spiced & aged Caribbean rum cocktails',
+          tequila: 'Smoky mezcal & artisanal tequila builds',
+          amaro: 'Bittersweet digestif & vermouth creations',
+          mocktails: 'Custom zero-proof bespoke drinks'
+        }
+      }
+    },
+    {
+      id: 'sh-j-boroski',
+      country: 'sh',
+      name: 'J. Boroski',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · No-Menu Speakeasy',
+      area: "Jing'an",
+      landmark: 'Fumin Road 2F',
+      address: '2/F, 177 Fumin Road, Jing\'an, Shanghai (富民路177号2楼)',
+      lat: 31.22156,
+      lng: 121.44720,
+      style: 'No-Menu Mahogany Bespoke Speakeasy',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'sh-j-boroski',
+      googleRating: 4.7,
+      reviewCount: 52,
+      price: '$$$$',
+      avgDrink: '¥138',
+      hours: 'Mon, Fri–Sun 7pm–3am · Tue–Thu 8pm–3am',
+      shortHours: 'Daily · until 3am',
+      signature: 'No written menu — bespoke cocktails crafted to your mood behind an unmarked door',
+      summary: 'Slip behind an unmarked black door on Fumin Road into Joseph Boroski\'s dimly lit mahogany sanctuary with leather club chairs, scarab-beetle walls, and zero menus — just describe your favourite flavours until 3am.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Hidden entrance on Fumin Rd (press the discreet button); walk-ins welcome for couples & small groups.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Bespoke bourbon, rye & smoky Scotch cocktails built to taste',
+          gin: 'Custom aromatic & herbaceous gin martinis and sours'
+        },
+        serves: {
+          rum: 'Bespoke aged rum & spiced tropical pours',
+          tequila: 'Custom mezcal & agave creations',
+          cognac: 'Luxury Cognac & dark-spirit nightcaps',
+          champagne: 'Bespoke Champagne & sparkling builds'
+        }
+      }
+    },
+    {
+      id: 'sh-dead-poet',
+      country: 'sh',
+      name: 'Dead Poet',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Literary Bar',
+      area: 'Former French Concession',
+      landmark: 'Jinxian Road',
+      address: '158 Jinxian Road, Huangpu, Shanghai (进贤路158号)',
+      lat: 31.22335,
+      lng: 121.45615,
+      style: 'Literary Craft Cocktail & Vinyl Bar',
+      cats: ['toprated', 'listening'],
+      photo: 'sh-dead-poet',
+      googleRating: 4.7,
+      reviewCount: 44,
+      price: '$$$',
+      avgDrink: '¥105',
+      hours: 'Daily 6pm–2am',
+      shortHours: 'Daily · 6pm – 2am',
+      signature: 'Poetry-inspired house originals, moody timber counter & classic vinyl',
+      summary: 'Steps down Jinxian Road from Pony Up, OHA Group\'s atmospheric Dead Poet charms with warm timber counters, portrait-lined walls, great indie-jazz acoustics, and thoughtful, spirit-forward literary cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome — cosy timber bar ideal for an intimate nightcap on Jinxian Road.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Spirit-forward bourbon, rye & peated Scotch literary signatures',
+          amaro: 'Moody bitter-sweet Negroni variations & herbal digestifs'
+        },
+        serves: {
+          gin: 'Dry botanical classics & savory martinis',
+          rum: 'Aged rum stirred cocktails',
+          tequila: 'Smoky agave signatures',
+          wine: 'Selected natural & classic wines'
+        }
+      }
+    },
+    {
+      id: 'sh-gallows-humor',
+      country: 'sh',
+      name: 'Gallows Humor',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Dark Avant-Garde',
+      area: 'Former French Concession',
+      landmark: 'Shaanxi South Road',
+      address: '35 Shaanxi South Road, Huangpu, Shanghai (陕西南路35号)',
+      lat: 31.22185,
+      lng: 121.45348,
+      style: 'Edgy Avant-Garde Cocktail Bar',
+      cats: ['toprated'],
+      photo: 'sh-gallows-humor',
+      googleRating: 4.8,
+      reviewCount: 25,
+      price: '$$$',
+      avgDrink: '¥110',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Bold culinary-lab infusions & cheeky dark-humour menu from the Paal founders',
+      summary: 'The moody, razor-sharp sibling to Paal by Crawford Su and Aya Guan — glowing emerald-lit minimalism paired with playfully irreverent, fiercely flavourful modern cocktails.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome; book via Dianping or WeChat ("Gallows Humor") on Friday & Saturday nights.'
+      },
+      alcohol: {
+        specialties: {
+          tequila: 'Inventive smoky mezcal & chili-fruit culinary cocktails',
+          gin: 'Clarified herbaceous & bold botanical gin creations'
+        },
+        serves: {
+          whisky: 'Fat-washed & savoury stirred whisky drinks',
+          rum: 'Funky ester-rich rum signatures',
+          amaro: 'Bitter, spicy aperitivo riffs',
+          mocktails: 'Sharp zero-proof botanical creations'
+        }
+      }
+    },
+    {
+      id: 'sh-a-bar-has-no-name',
+      country: 'sh',
+      name: 'A Bar Has No Name',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · 1930s Shikumen',
+      area: 'Former French Concession',
+      landmark: 'Bugaoli, Shaanxi South Rd',
+      address: '1/F Bldg 12, 287 Shaanxi South Road, Huangpu, Shanghai (陕西南路287弄步高里12号楼1楼)',
+      lat: 31.20902,
+      lng: 121.45785,
+      style: 'Architectural Light-and-Shadow Cocktail Bar',
+      cats: ['toprated', 'speakeasy', 'heritage'],
+      photo: 'sh-a-bar-has-no-name',
+      googleRating: 4.8,
+      reviewCount: 27,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Poetry-themed Chinese-ingredient cocktails inside a 1930s red-brick lane house',
+      summary: 'Created by Hope & Sesame veteran Ming Liao at the entrance to historic 1930s Bugaoli, this dramatic light-and-shadow sanctuary pairs exposed century-old red brick with evocative local-ingredient cocktails and bespoke off-menu pours.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome; reserve intimate window seats via Dianping ("没有名字的酒吧").'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Poetic local-botanical & tea-perfumed gin signatures',
+          sake: 'Chinese rice wine, huangjiu & Asian spirit-accented originals'
+        },
+        serves: {
+          whisky: 'Bespoke stirred whisky & smoky highballs',
+          rum: 'Spiced & fruity off-menu rum drinks',
+          tequila: 'Clean citrus-agave creations',
+          mocktails: 'Delicate tea & floral zero-proof serves'
+        }
+      }
+    },
+    {
+      id: 'sh-asian-flush',
+      country: 'sh',
+      name: 'Asian Flush',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · Koji & Tea Lab',
+      area: 'Xintiandi & Fuxing Park',
+      landmark: 'Fuxing Middle Road',
+      address: '592 Fuxing Middle Road, Huangpu, Shanghai (复兴中路592号)',
+      lat: 31.21595,
+      lng: 121.46015,
+      style: 'Asian Flavour-Reconstruction Cocktail Bar',
+      cats: ['toprated', 'sustainable'],
+      photo: 'sh-asian-flush',
+      googleRating: 4.8,
+      reviewCount: 23,
+      price: '$$$',
+      avgDrink: '¥105',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Fermented tea, koji, Asian spirits & low-ABV culinary cocktails steps from COA',
+      summary: 'A stone\'s throw from COA and Speak Low, Asian Flush playfully celebrates Asian drinking culture with crystal-clear koji ferments, roasted Chinese teas, low-ABV highballs, and bright tropical flavours.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome — an easy, lively addition to a Fuxing Middle Road bar crawl.'
+      },
+      alcohol: {
+        specialties: {
+          sake: 'Koji-fermented cocktails, shochu, sake & baijiu-kissed originals',
+          mocktails: 'Inventive low-ABV & zero-proof roasted tea and fermented fruit serves'
+        },
+        serves: {
+          gin: 'Asian citrus, yuzu & tea-infused gin cocktails',
+          whisky: 'Crisp tea-highballs & Asian malt pours',
+          rum: 'Tropical Southeast Asian inspired rum drinks'
+        }
+      }
+    },
+    {
+      id: 'sh-bar-blanc',
+      country: 'sh',
+      name: 'Bar Blanc',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.8★ · 12-Seat Counter',
+      area: "Jing'an",
+      landmark: 'Julu Road',
+      address: '542 Julu Road, Jing\'an, Shanghai (巨鹿路542号)',
+      lat: 31.22246,
+      lng: 121.44780,
+      style: 'Minimalist 12-Seat Craft Counter',
+      cats: ['toprated', 'ginza'],
+      photo: 'sh-bar-blanc',
+      googleRating: 4.8,
+      reviewCount: 21,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Tue–Sun 7pm–2am · Mon Closed',
+      shortHours: 'Tue–Sun · 7pm – 2am',
+      signature: 'Ultra-intimate 12-seat counter pouring hyper-seasonal clarified & classic drinks',
+      summary: 'Featured by Cathay Pacific among Shanghai\'s finest modern bars, this hushed 12-seat white-toned sanctuary on Julu Road strips away every distraction to focus purely on crystalline ice, texture, and balance.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Only 12 counter seats — best for 1–2 guests; walk-ins welcome early evening or reserve via Dianping.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Silky clarified gin signatures & ultra-cold minimalist martinis',
+          whisky: 'Precision Japanese whisky highballs & rare single malts'
+        },
+        serves: {
+          cognac: 'Delicate brandy & sherry-laced stirred drinks',
+          sake: 'Clean sake & shochu infusions',
+          champagne: 'Crisp sparkling & Champagne cocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-flask',
+      country: 'sh',
+      name: 'Flask',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Hidden Trapdoor',
+      area: 'Former French Concession',
+      landmark: 'Xiangyang North Road',
+      address: '108 North Xiangyang Road, Xuhui, Shanghai (襄阳北路108号)',
+      lat: 31.21985,
+      lng: 121.45082,
+      style: 'Hidden-Door Speakeasy Cocktail Bar',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'sh-flask',
+      googleRating: 4.7,
+      reviewCount: 73,
+      price: '$$$',
+      avgDrink: '¥105',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Secret portal entrance, dramatic vaulted copper ceiling & theatrical craft pours',
+      summary: 'One of the originals that sparked Shanghai\'s speakeasy boom — step through the concealed entrance behind a sandwich shop on Xiangyang North Road into an atmospheric amber-lit chamber of serious cocktails and cigars.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Enter through the hidden portal inside the storefront at 108 North Xiangyang Rd; walk-ins welcome.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Smoky bourbon, peated Scotch & theatrical barrel-aged Old Fashioneds',
+          rum: 'Dark rum & spiced speakeasy signatures'
+        },
+        serves: {
+          gin: 'Aromatic herbal martinis & smoked sours',
+          tequila: 'Bold mezcal & spiced agave cocktails',
+          cognac: 'Classic cognac & cigar-pairing digestifs'
+        }
+      }
+    },
+    {
+      id: 'sh-barber-shop',
+      country: 'sh',
+      name: 'Barber Shop',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Vintage Speakeasy',
+      area: 'Former French Concession',
+      landmark: 'Yongjia Road',
+      address: '615 Yongjia Road, Xuhui, Shanghai (永嘉路615号)',
+      lat: 31.20634,
+      lng: 121.44305,
+      style: 'Vintage Barbershop Speakeasy & Whisky Bar',
+      cats: ['toprated', 'speakeasy'],
+      photo: 'sh-barber-shop',
+      googleRating: 4.7,
+      reviewCount: 68,
+      price: '$$$',
+      avgDrink: '¥108',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Secret barber-cabinet door, 1930s swing jazz, single malts & garden courtyard',
+      summary: 'Push the right tonic bottle inside a working vintage barbershop on Yongjia Road to unlock a sprawling 1930s townhouse speakeasy with leather lounges, smoky whisky cocktails, and a leafy courtyard.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome — look for the red-and-white barber pole at 615 Yongjia Road.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Single malt Scotch, Japanese whiskies & smoky grandfather stirred cocktails',
+          rum: '1930s tiki-tinged spiced & aged rum creations'
+        },
+        serves: {
+          gin: 'Prohibition-era gin sours & bees-knees twists',
+          tequila: 'Citrus & smoky agave serves',
+          beer: 'Imported craft ales & bottled beers'
+        }
+      }
+    },
+    {
+      id: 'sh-botanist',
+      country: 'sh',
+      name: 'Botanist',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Botanical Lab',
+      area: "Jing'an",
+      landmark: 'Xiangyang North Road',
+      address: '17-2 North Xiangyang Road, Jing\'an, Shanghai (襄阳北路17-2号)',
+      lat: 31.22202,
+      lng: 121.44997,
+      style: 'Futuristic Botanical Cocktail Bar',
+      cats: ['toprated'],
+      photo: 'sh-botanist',
+      googleRating: 4.6,
+      reviewCount: 41,
+      price: '$$$',
+      avgDrink: '¥98',
+      hours: 'Tue–Sun 7pm–2am · Mon Closed',
+      shortHours: 'Tue–Sun · 7pm – 2am',
+      signature: 'Lightbulb floral serves, herb-garden infusions & sleek Alberto Caiola design',
+      summary: 'From the Flask Group and designer Alberto Caiola, Botanist pairs sleek metallic-mesh modernism and a leafy outdoor deck with inventive, aromatic herb-and-flower cocktails presented with playful theatricality.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 6433 0538',
+        note: 'Call +86 21 6433 0538 to book patio or indoor booths; walk-ins welcome.'
+      },
+      alcohol: {
+        specialties: {
+          gin: 'Fresh-herb, rosewater & floral botanical gin cocktails served in glass bulbs'
+        },
+        serves: {
+          vodka: 'Crisp cucumber, dill & garden-herb infusions',
+          tequila: 'Botanical & spiced agave signatures',
+          whisky: 'Herbal-smoked whisky sours',
+          mocktails: 'Fresh garden-herb & floral zero-proof drinks'
+        }
+      }
+    },
+    {
+      id: 'sh-oji',
+      country: 'sh',
+      name: 'Oji Cocktail & Whisky',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Japanese Whisky',
+      area: "Jing'an",
+      landmark: 'Taixing Road 3F',
+      address: '3/F Bldg A, 99 Taixing Road, Jing\'an, Shanghai (泰兴路99号A栋3楼)',
+      lat: 31.23039,
+      lng: 121.45513,
+      style: 'No-Menu Japanese Whisky & Cocktail Bar',
+      cats: ['toprated', 'ginza'],
+      photo: 'sh-oji',
+      googleRating: 4.7,
+      reviewCount: 33,
+      price: '$$$',
+      avgDrink: '¥128',
+      hours: 'Daily 7pm–2am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: 'Naoji Oji\'s bespoke fresh-fruit cocktails & rare Japanese single malt collection',
+      summary: 'Hidden on the third floor of a quiet Jing\'an compound, bartender Naoji Oji runs an intimate wooden sanctuary without a printed menu — specializing in museum-grade Japanese whiskies and luminous fresh-fruit classics.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 131 6277 3450',
+        note: 'Call +86 131 6277 3450 to reserve counter seats; ideal for quiet groups of 1–4.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Deep Japanese single malt & independent Scotch whisky archive over hand-carved ice',
+          gin: 'Bespoke Ginza fresh-fruit cocktails (shiso, yuzu, melon) & icy martinis'
+        },
+        serves: {
+          cognac: 'Rare vintage Cognac & Calvados drams',
+          rum: 'Aged sipping rums & precision Daiquiris',
+          sake: 'Artisanal shochu & plum wine pours'
+        }
+      }
+    },
+    {
+      id: 'sh-constellation',
+      country: 'sh',
+      name: 'Bar Constellation (Xinle Lu)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · Whisky Museum',
+      area: 'Former French Concession',
+      landmark: 'Xinle Road',
+      address: '86 Xinle Road, Xuhui, Shanghai (新乐路86号)',
+      lat: 31.22041,
+      lng: 121.45327,
+      style: 'Legendary 38m² Single Malt Whisky Bar',
+      cats: ['toprated', 'ginza', 'heritage'],
+      photo: 'sh-constellation',
+      googleRating: 4.7,
+      reviewCount: 54,
+      price: '$$$',
+      avgDrink: '¥115',
+      hours: 'Mon–Sat 7pm–2am · Sun 7pm–1am',
+      shortHours: 'Daily · 7pm – 2am',
+      signature: '500+ single malt whiskies packed into Shanghai\'s pioneering 38m² "whisky museum"',
+      summary: 'One of the original godfathers of China\'s cocktail and whisky renaissance — this intimate 38-square-metre hideaway on Xinle Road feels like a vintage railway carriage lined floor-to-ceiling with rare single malts.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 5404 0970',
+        note: 'Very intimate 38m² room — call +86 21 5404 0970 ahead or arrive early.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: '500+ Islay, Speyside, Highland & Japanese single malts plus classic whisky cocktails'
+        },
+        serves: {
+          gin: 'Classic Japanese-style dry martinis & Gimlets',
+          cognac: 'Fine Cognac, Armagnac & Sherry pours',
+          rum: 'Aged sipping rums'
+        }
+      }
+    },
+    {
+      id: 'sh-lucky-mart',
+      country: 'sh',
+      name: 'Lucky Mart',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Konbini Highballs',
+      area: "Jing'an",
+      landmark: 'Fumin Road',
+      address: '158 Fumin Road, Jing\'an, Shanghai (富民路158号)',
+      lat: 31.22077,
+      lng: 121.44658,
+      style: 'Japanese Konbini Highball & Late-Night Bar',
+      cats: ['toprated'],
+      photo: 'sh-lucky-mart',
+      googleRating: 4.6,
+      reviewCount: 49,
+      price: '$$',
+      avgDrink: '¥58',
+      hours: 'Daily 3pm–4am',
+      shortHours: 'Daily · 3pm – 4am',
+      signature: 'Ice-cold house-soda Japanese whisky highballs, sake & konbini sandos until 4am',
+      summary: 'Dressed up like a neon Tokyo convenience store on lively Fumin Road, Lucky Mart pours razor-crisp Japanese whisky highballs and cold sake alongside katsu sandos and oden as crowds spill onto the sidewalk until 4am.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 131 6209 1342',
+        note: 'Casual walk-in only — grab a highball at the counter or join the Fumin Road sidewalk crowd.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Ultra-fizzy house-carbonated Japanese whisky highballs from ¥58',
+          sake: 'Chilled Japanese sake, umeshu & chu-hi cans'
+        },
+        serves: {
+          beer: 'Ice-cold Asahi, Sapporo & Japanese craft cans',
+          gin: 'Crisp yuzu gin-tonics & highballs',
+          mocktails: 'Japanese craft sodas & zero-proof citrus fizzes'
+        }
+      }
+    },
+    {
+      id: 'sh-webrew',
+      country: 'sh',
+      name: 'Webrew',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.7★ · 56 Craft Taps',
+      area: "Jing'an",
+      landmark: 'Star Plaza 4F (Jing\'an Temple)',
+      address: '4/F Star Plaza, 1718 Beijing West Road, Jing\'an, Shanghai (北京西路1718号星荟广场4楼)',
+      lat: 31.22552,
+      lng: 121.44132,
+      style: 'Skyline-View Craft Beer Taproom',
+      cats: ['toprated'],
+      photo: 'sh-webrew',
+      googleRating: 4.7,
+      reviewCount: 58,
+      price: '$$',
+      avgDrink: '¥68',
+      hours: 'Daily 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: '56 rotating Chinese & global craft beer taps (Longjing Tea Wheat, Guava IPA)',
+      summary: 'Perched on the fourth floor of Star Plaza overlooking golden-roofed Jing\'an Temple, Webrew commands Shanghai\'s biggest craft beer tap wall with 56 rotating pours from China\'s best indie breweries plus truffle scallion pancakes.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome — grab a window table looking out over Jing\'an Temple.'
+      },
+      alcohol: {
+        specialties: {
+          beer: '56 rotating craft beer taps: Longjing Tea Wheat Beer, Guava IPA, stouts, sours & local Chinese microbrews'
+        },
+        serves: {
+          whisky: 'Casual highballs & neat pours',
+          wine: 'Easy-drinking house wines by the glass',
+          mocktails: 'House craft sodas & non-alcoholic beers'
+        }
+      }
+    },
+    {
+      id: 'sh-long-bar',
+      country: 'sh',
+      name: 'The Long Bar (Waldorf Astoria)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · 1911 Bund Icon',
+      area: 'The Bund',
+      landmark: 'Waldorf Astoria on the Bund',
+      address: 'Waldorf Astoria Shanghai on the Bund, 2 Zhongshan East 1st Road, Huangpu, Shanghai (中山东一路2号上海外滩华尔道夫酒店)',
+      lat: 31.23579,
+      lng: 121.48655,
+      style: 'Historic 1911 Grand Hotel Heritage Bar',
+      cats: ['toprated', 'hotel', 'heritage'],
+      photo: 'sh-long-bar',
+      googleRating: 4.6,
+      reviewCount: 100,
+      price: '$$$$',
+      avgDrink: '¥145',
+      hours: 'Daily 4pm–1am',
+      shortHours: 'Daily · 4pm – 1am',
+      signature: '34-metre mahogany bar, Shanghai Buck, fresh oysters, Champagne & live jazz',
+      summary: 'Painstakingly restored from the legendary 1911 Shanghai Club, the 34-metre mahogany Long Bar oozes old-world Bund glamour with live jazz, freshly shucked oysters, vintage Champagne, and classic single malts.',
+      reservation: {
+        url: 'https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/dining/',
+        platform: 'Waldorf Astoria',
+        phone: '+86 21 6322 9988',
+        website: 'https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/dining/',
+        note: 'Reserve jazz-evening tables via Waldorf Astoria Shanghai (+86 21 6322 9988).'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Vintage & prestige Champagne paired with the Long Bar oyster bar',
+          whisky: 'Extensive rare Scotch single malts, Japanese whiskies & historic Shanghai Buck'
+        },
+        serves: {
+          gin: 'Classic Bund martinis & heritage gin slings',
+          wine: 'Grand hotel fine wine cellar pours',
+          cognac: 'Old-world XO Cognac & vintage Armagnac',
+          mocktails: 'Classic zero-proof hotel refreshers'
+        }
+      }
+    },
+    {
+      id: 'sh-sir-ellys',
+      country: 'sh',
+      name: "Sir Elly's Terrace (The Peninsula)",
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Peninsula 14F',
+      area: 'The Bund',
+      landmark: 'The Peninsula Shanghai 14F',
+      address: '14/F, The Peninsula Shanghai, 32 Zhongshan East 1st Road, Huangpu, Shanghai (中山东一路32号上海半岛酒店14楼)',
+      lat: 31.24326,
+      lng: 121.48476,
+      style: 'Grand Hotel Bund Rooftop & Champagne Terrace',
+      cats: ['toprated', 'hotel', 'rooftop', 'heritage'],
+      photo: 'sh-sir-ellys',
+      googleRating: 4.6,
+      reviewCount: 112,
+      price: '$$$$',
+      avgDrink: '¥158',
+      hours: 'Sun–Thu 5pm–12am · Fri–Sat 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: '270° Bund & Pudong sunset panorama, Peninsula Champagne & bespoke cocktails',
+      summary: 'Crowning The Peninsula Shanghai on the northern bend of the Bund, Sir Elly\'s glamorous Art Deco terrace commands uninterrupted 270-degree views across the Huangpu River and glowing Pudong towers.',
+      reservation: {
+        url: 'https://www.peninsula.com/en/shanghai/hotel-fine-dining/sir-ellys-terrace',
+        platform: 'The Peninsula',
+        phone: '+86 21 2327 6756',
+        email: 'sirellyspsh@peninsula.com',
+        website: 'https://www.peninsula.com/en/shanghai/hotel-fine-dining/sir-ellys-terrace',
+        note: 'Reserve sunset terrace seating via The Peninsula Shanghai (+86 21 2327 6756).'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Peninsula Champagne, Dom Pérignon, Krug & sunset sparkling pours',
+          gin: 'Classic Peninsula botanical martinis & seasonal terrace cocktails'
+        },
+        serves: {
+          wine: 'Michelin-starred restaurant fine Burgundy & Bordeaux list',
+          whisky: 'Luxury single malts & Japanese whiskies',
+          cognac: 'Rare Cognac & Art Deco digestifs',
+          mocktails: 'Signature Peninsula zero-proof botanical cocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-roof-edition',
+      country: 'sh',
+      name: 'ROOF & Punch Room (EDITION)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · EDITION 28–29F',
+      area: 'The Bund',
+      landmark: 'The Shanghai EDITION 28–29F',
+      address: '28–29/F, The Shanghai EDITION, 199 Nanjing Road East, Huangpu, Shanghai (南京东路199号上海艾迪逊酒店28-29楼)',
+      lat: 31.23892,
+      lng: 121.48315,
+      style: 'Ivy-Trellis Rooftop & Oak-Panelled Punch Lounge',
+      cats: ['toprated', 'hotel', 'rooftop', 'listening'],
+      photo: 'sh-roof-edition',
+      googleRating: 4.6,
+      reviewCount: 154,
+      price: '$$$$',
+      avgDrink: '¥148',
+      hours: 'Daily 2:30pm–12am (Punch Room 7pm–1am)',
+      shortHours: 'Daily · until 1am',
+      signature: '29F ivy-wrapped Bund rooftop cocktails & 28F artisanal silver-bowl rum punches',
+      summary: 'Two iconic destinations in one landmark hotel: sip crisp sundowners amid lush ivy trellises facing the Oriental Pearl at 29F ROOF, then slip down to the intimate 28F Punch Room for vintage soul vinyl and shared silver punch bowls.',
+      reservation: {
+        url: 'https://www.editionhotels.com/shanghai/restaurants-and-bars/',
+        platform: 'EDITION Hotels',
+        phone: '+86 21 5368 9999',
+        website: 'https://www.editionhotels.com/shanghai/restaurants-and-bars/',
+        note: 'Reserve ROOF daybeds or Punch Room tables via The Shanghai EDITION (+86 21 5368 9999).'
+      },
+      alcohol: {
+        specialties: {
+          rum: '28F Punch Room silver-bowl artisanal rum, tea & spice punches',
+          champagne: '29F ROOF sunset Champagne & sparkling wine bottles'
+        },
+        serves: {
+          gin: 'Breezy rooftop botanical spritzes & martinis',
+          whisky: 'Fine Scotch, bourbon & Punch Room nightcaps',
+          wine: 'Chilled rosé, crisp whites & fine reds',
+          mocktails: 'Garden-fresh zero-proof punches & spritzers'
+        }
+      }
+    },
+    {
+      id: 'sh-flair',
+      country: 'sh',
+      name: 'Flair Rooftop Bar (Ritz-Carlton)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · 58F Highest Bar',
+      area: 'Lujiazui & West Bund',
+      landmark: 'Ritz-Carlton Pudong 58F',
+      address: '58/F, The Ritz-Carlton Shanghai, Pudong, 8 Century Avenue, Lujiazui, Shanghai (世纪大道8号上海浦东丽思卡尔顿酒店58楼)',
+      lat: 31.23856,
+      lng: 121.49681,
+      style: 'Iconic 58th-Floor Skyscraper Rooftop Bar',
+      cats: ['toprated', 'hotel', 'rooftop'],
+      photo: 'sh-flair',
+      googleRating: 4.6,
+      reviewCount: 233,
+      price: '$$$$',
+      avgDrink: '¥158',
+      hours: 'Mon–Fri 5:30pm–1am · Sat–Sun 12pm–1am',
+      shortHours: 'Daily · until 1am',
+      signature: 'Eye-level Oriental Pearl Tower views, Champagne & Pan-Asian rooftop cocktails',
+      summary: 'China\'s most famous open-air skyscraper terrace — perched 58 storeys up in Lujiazui literally eye-to-eye with the glowing Oriental Pearl Tower, pouring signature cocktails, Champagne, and Japanese tapas.',
+      reservation: {
+        url: 'https://www.flairrooftopbarshanghai.com/',
+        platform: 'Flair Official',
+        phone: '+86 21 2020 1717',
+        website: 'https://www.flairrooftopbarshanghai.com/',
+        note: 'Outdoor terrace tables require minimum spend or advance booking via +86 21 2020 1717; indoor lounge welcomes walk-ins.'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Celebratory Champagne & sparkling bottles with eye-level Oriental Pearl views',
+          vodka: 'Signature sky-high Flair martinis & Pan-Asian fruit infusions'
+        },
+        serves: {
+          gin: 'Botanical sunset G&Ts & citrus sours',
+          whisky: 'Premium single malts & Japanese whiskies',
+          sake: 'Chilled junmai sake paired with sushi & skewers',
+          wine: 'International luxury wine list',
+          mocktails: 'Signature skyline zero-proof mocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-1515-west',
+      country: 'sh',
+      name: '1515 West Bar (Jing An Shangri-La)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Old Shanghai Glam',
+      area: "Jing'an",
+      landmark: 'Jing An Shangri-La L4',
+      address: 'L4, Jing An Shangri-La, 1218 Middle Yan\'an Road, Jing\'an, Shanghai (延安中路1218号静安香格里拉4楼)',
+      lat: 31.22494,
+      lng: 121.44614,
+      style: 'Classic New York Chophouse & Whisky Bar',
+      cats: ['toprated', 'hotel'],
+      photo: 'sh-1515-west',
+      googleRating: 4.6,
+      reviewCount: 86,
+      price: '$$$$',
+      avgDrink: '¥135',
+      hours: 'Sun–Wed 5pm–12am · Thu–Sat 5pm–1am',
+      shortHours: 'Daily · 5pm – 1am',
+      signature: 'Old-Shanghai-meets-NY steakhouse martinis, bourbon flights & smoked classics',
+      summary: 'A buzzing, darkly glamorous New York-meets-1930s-Shanghai cocktail lounge inside Jing An Shangri-La — renowned for big, crisp martinis, deep American bourbon and Scotch shelves, and late-night steakhouse energy.',
+      reservation: {
+        url: 'https://www.shangri-la.com/restaurants-bars/shanghai/jinganshangrila/the-1515-west-chophouse-and-bar/book-a-table/',
+        platform: 'Shangri-La',
+        phone: '+86 21 2203 8888',
+        website: 'https://www.shangri-la.com/restaurants-bars/shanghai/jinganshangrila/the-1515-west-chophouse-and-bar/',
+        note: 'Book online via Shangri-La or walk in for bar counter seating.'
+      },
+      alcohol: {
+        specialties: {
+          whisky: 'Deep American bourbon, rye & single malt Scotch flights plus smoked Old Fashioneds',
+          gin: 'Ice-cold steakhouse martinis & classic Vesper pours'
+        },
+        serves: {
+          wine: 'Big Napa Cabs, Bordeaux & steakhouse cellar bottles',
+          champagne: 'Classic Champagne & sparkling aperitifs',
+          cognac: 'Digestif Cognac & vintage Port pours',
+          mocktails: 'Zero-proof botanical & citrus classics'
+        }
+      }
+    },
+    {
+      id: 'sh-ritz-bar',
+      country: 'sh',
+      name: 'The Ritz Bar & Lounge (Portman)',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Art Deco Jazz',
+      area: "Jing'an",
+      landmark: 'Portman Ritz-Carlton',
+      address: 'The Portman Ritz-Carlton, 1376 Nanjing West Road, Jing\'an, Shanghai (南京西路1376号上海波特曼丽思卡尔顿酒店)',
+      lat: 31.22907,
+      lng: 121.44706,
+      style: '1920s Art Deco Hotel Cocktail & Jazz Lounge',
+      cats: ['toprated', 'hotel', 'heritage'],
+      photo: 'sh-ritz-bar',
+      googleRating: 4.6,
+      reviewCount: 74,
+      price: '$$$$',
+      avgDrink: '¥138',
+      hours: 'Sun–Wed 9am–12am · Thu–Sat 9am–1am',
+      shortHours: 'Daily · until 1am',
+      signature: '1920s Shanghai Art Deco craft cocktails, Champagne trolley & live evening jazz',
+      summary: 'Newly refreshed in warm 1920s Art Deco elegance along West Nanjing Road, The Ritz Bar & Lounge channels golden-era Shanghai glamour with velvety jazz, classic martinis, and an impeccable Champagne and single malt program.',
+      reservation: {
+        url: 'https://www.marriott.com/en-us/dining/restaurant-bar/sharz-the-portman-ritz-carlton-shanghai/6397432-the-ritz-bar-lounge.mi',
+        platform: 'Marriott Bonvoy',
+        phone: '+86 21 6279 8888',
+        website: 'https://www.marriott.com/en-us/dining/restaurant-bar/sharz-the-portman-ritz-carlton-shanghai/6397432-the-ritz-bar-lounge.mi',
+        note: 'Reserve via Marriott Bonvoy or call +86 21 6279 8888.'
+      },
+      alcohol: {
+        specialties: {
+          champagne: 'Classic Art Deco Champagne cocktails & prestige cuvées by the glass',
+          gin: 'Silky 1920s dry martinis & botanical hotel signatures'
+        },
+        serves: {
+          whisky: 'Aged Scotch, Japanese whisky & classic Manhattans',
+          wine: 'Sommelier-selected Old & New World wines',
+          cognac: 'XO Cognac & vintage Armagnac pours',
+          mocktails: 'Refined tea & botanical zero-proof cocktails'
+        }
+      }
+    },
+    {
+      id: 'sh-fellas-terrace',
+      country: 'sh',
+      name: 'The Fellas Terrace',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Bund Views',
+      area: 'The Bund',
+      landmark: '7 Yan\'an East Rd 7F',
+      address: '7/F, 7 Yan\'an East Road, The Bund, Huangpu, Shanghai (延安东路7号7楼)',
+      lat: 31.23455,
+      lng: 121.48592,
+      style: 'Italian Rooftop Cocktail & Aperitivo Terrace',
+      cats: ['toprated', 'rooftop'],
+      photo: 'sh-fellas-terrace',
+      googleRating: 4.6,
+      reviewCount: 301,
+      price: '$$$',
+      avgDrink: '¥118',
+      hours: 'Sun–Thu 5:30pm–1am · Fri–Sat 5:30pm–2am',
+      shortHours: 'Daily · 5:30pm – 2am',
+      signature: 'Wraparound Bund & Lujiazui terrace, Italian Spritzes, Prosecco & Negronis',
+      summary: 'A perennial Bund favourite on the 7th floor of Qianchen Building offering front-row views of the Lujiazui skyline without the stiff hotel attitude — come at golden hour for crisp Italian spritzes, Prosecco, and wood-fired bites.',
+      reservation: {
+        url: null,
+        platform: null,
+        phone: '+86 21 6316 9119',
+        note: 'Call +86 21 6316 9119 ahead to request an outdoor Bund-view terrace table.'
+      },
+      alcohol: {
+        specialties: {
+          amaro: 'Golden-hour Aperol & Campari Spritzes, barrel-aged Negronis & Italian bitters',
+          champagne: 'Chilled Prosecco, Franciacorta & Champagne for Bund sunset toasts'
+        },
+        serves: {
+          wine: 'Italian coastal whites, Chianti & Super Tuscan reds',
+          gin: 'Mediterranean citrus G&Ts & terrace cocktails',
+          whisky: 'Classic sours & stirred Italian twists',
+          mocktails: 'Breezy zero-proof Italian citrus spritzers'
+        }
+      }
+    },
+    {
+      id: 'sh-the-captain',
+      country: 'sh',
+      name: 'The Captain',
+      source: 'google_top',
+      worldRank: null,
+      asiaRank: null,
+      ribbon: '4.6★ · Hidden Bund Rooftop',
+      area: 'The Bund',
+      landmark: '37 Fuzhou Road 6F',
+      address: '6/F, 37 Fuzhou Road, The Bund, Huangpu, Shanghai (福州路37号6楼)',
+      lat: 31.23730,
+      lng: 121.48497,
+      style: 'Nautical Speakeasy-Style Bund Rooftop Bar',
+      cats: ['toprated', 'rooftop'],
+      photo: 'sh-the-captain',
+      googleRating: 4.6,
+      reviewCount: 92,
+      price: '$$',
+      avgDrink: '¥88',
+      hours: 'Daily 12pm–2am',
+      shortHours: 'Daily · 12pm – 2am',
+      signature: 'Breezy L-shaped Bund skyline terrace, wallet-friendly cocktails & rum drinks',
+      summary: 'Tucked atop the historic Captain Hostel steps off the Bund, this nautical-themed hidden rooftop delivers million-dollar Huangpu River and Pudong skyline views at refreshingly approachable neighbourhood prices.',
+      reservation: {
+        url: null,
+        platform: null,
+        note: 'Walk-ins welcome — arrive before 7pm on clear evenings to snag an L-terrace railing seat.'
+      },
+      alcohol: {
+        specialties: {
+          rum: 'Nautical spiced rum signatures, Dark \'n\' Stormys & tropical terrace punches',
+          gin: 'Breezy rooftop G&Ts & citrus-forward house cocktails'
+        },
+        serves: {
+          champagne: 'Approachable sparkling wine & Prosecco bottles',
+          wine: 'Easy-drinking international wines by the glass',
+          beer: 'Cold draft lagers & craft beers',
+          whisky: 'Classic highballs & Old Fashioneds'
+        }
+      }
     }
   ],
 
   presets: {
     'tp-icons': {
-      title: 'Tanjong Pagar & Duxton Icons',
+      country: 'sg',
+      title: 'Tanjong Pagar & Duxton',
+      subtitle: '6 stops · Jigger & Pony to Sago House',
       stops: ['jigger-and-pony', 'bop', 'the-elephant-room', 'side-door', 'cat-bite-club', 'sago-house']
     },
     'amoy-river': {
+      country: 'sg',
       title: 'Amoy St to Boat Quay',
+      subtitle: '5 stops · Native, Fura & Offtrack',
       stops: ['native', 'stay-gold-flamingo', 'fura', 'offtrack', '28-hongkong-street']
     },
     'grand-hotels': {
+      country: 'sg',
       title: 'Grand Hotels & Bugis',
+      subtitle: '5 stops · ATLAS, Nutmeg & Clove, MO Bar',
       stops: ['atlas', 'nutmeg-and-clove', 'last-word', 'mo-bar', 'republic']
     },
     'champagne-whisky': {
+      country: 'sg',
       title: 'Champagne & Whisky Trail',
+      subtitle: '5 stops · Convivial, Emerald Room to ATLAS',
       stops: ['convivial', 'the-emerald-room', 'shako-ba', 'the-auld-alliance', 'atlas']
+    },
+    'sh-ffc-icons': {
+      country: 'sh',
+      title: 'French Concession 50 Best',
+      subtitle: '5 stops · Speak Low, COA, Bar Leone to Pony Up',
+      stops: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-penicillin', 'sh-pony-up']
+    },
+    'sh-jingan-craft': {
+      country: 'sh',
+      title: "Jing'an Speakeasy & Malt",
+      subtitle: '5 stops · Laizhou, J. Boroski, Barules to Oji',
+      stops: ['sh-laizhou-bar', 'sh-j-boroski', 'sh-bar-blanc', 'sh-barules', 'sh-oji']
+    },
+    'sh-bund-skyline': {
+      country: 'sh',
+      title: 'The Bund Rooftop Trail',
+      subtitle: '5 stops · Long Bar, Skyline Dome, Captain to Sir Elly\'s',
+      stops: ['sh-long-bar', 'sh-skyline-dome', 'sh-the-captain', 'sh-roof-edition', 'sh-sir-ellys']
+    },
+    'sh-whisky-wine': {
+      country: 'sh',
+      title: 'Whisky, Wine & Vinyl Trail',
+      subtitle: '5 stops · Just Grapes, Constellation, Root Down to Suzu',
+      stops: ['sh-just-grapes', 'sh-constellation', 'sh-root-down', 'sh-laizhou-bar', 'sh-suzu-bar']
     }
   },
 
@@ -3625,6 +5510,11 @@ window.SG_BARS_DATA = {
     'Boat Quay': [1.2877, 103.8471],
     'Marina Bay': [1.2870, 103.8598],
     'Orchard': [1.3072, 103.8294],
-    'River Valley': [1.2937, 103.8390]
+    'River Valley': [1.2937, 103.8390],
+    'Former French Concession': [31.2165, 121.4510],
+    'Xintiandi & Fuxing Park': [31.2190, 121.4650],
+    "Jing'an": [31.2255, 121.4480],
+    'The Bund': [31.2375, 121.4855],
+    'Lujiazui & West Bund': [31.2385, 121.4968]
   }
 };

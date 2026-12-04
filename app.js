@@ -1,7 +1,47 @@
 (() => {
-  const { officialBars, presets, areaCoords, alcoholCatalog = [], popularAlcoholSearches = [] } = window.SG_BARS_DATA;
+  const {
+    countries = {},
+    officialBars,
+    presets,
+    areaCoords,
+    alcoholCatalog = [],
+    popularAlcoholSearches = []
+  } = window.SG_BARS_DATA;
+
+  // Ensure every official bar carries an explicit country code ('sg' default)
+  officialBars.forEach(b => { if (!b.country) b.country = 'sg'; });
+
   const STORAGE_KEY = 'sg50_airbnb_pwa_v1';
   const MAP_THEME_STORAGE = 'sg50_map_theme';
+  const COUNTRY_STORAGE = 'sg50_country_v1';
+  const COUNTRY_ORDER = ['sg', 'sh'].filter(code => countries[code]);
+
+  // Crisp inline circular SVG flags (consistent across iOS, Android, macOS, Windows, Linux)
+  const COUNTRY_FLAGS = {
+    sg: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="16" fill="#EF3340"/>
+      <rect y="16" width="32" height="16" fill="#FFFFFF"/>
+      <circle cx="10.2" cy="8.2" r="4.6" fill="#FFFFFF"/>
+      <circle cx="11.8" cy="8.2" r="3.9" fill="#EF3340"/>
+      <g fill="#FFFFFF">
+        <circle cx="13.5" cy="5.2" r="0.95"/>
+        <circle cx="16.1" cy="7.1" r="0.95"/>
+        <circle cx="15.1" cy="10.2" r="0.95"/>
+        <circle cx="11.9" cy="10.2" r="0.95"/>
+        <circle cx="10.9" cy="7.1" r="0.95"/>
+      </g>
+    </svg>`,
+    sh: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" fill="#DE2910"/>
+      <polygon fill="#FFDE00" points="9.2,5.6 10.45,9.3 14.35,9.3 11.2,11.6 12.4,15.3 9.2,13 6,15.3 7.2,11.6 4.05,9.3 7.95,9.3"/>
+      <g fill="#FFDE00">
+        <circle cx="17.2" cy="5.8" r="1.25"/>
+        <circle cx="19.6" cy="8.6" r="1.25"/>
+        <circle cx="19.6" cy="12.6" r="1.25"/>
+        <circle cx="17.2" cy="15.4" r="1.25"/>
+      </g>
+    </svg>`
+  };
 
   // Register Service Worker for offline iPhone PWA installability
   if ('serviceWorker' in navigator) {
@@ -33,7 +73,7 @@
     gin: ['gin', 'gins', 'gin & martinis'],
     tequila: ['tequila', 'agave', 'tequila & mezcal', 'tequila, mezcal & agave'],
     rum: ['rum', 'rums', 'rhum', 'aged rum & tiki'],
-    sake: ['sake', 'nihonshu', 'sake & shochu', 'sake, shochu & umeshu', 'rice spirit', 'rice spirits'],
+    sake: ['sake', 'nihonshu', 'sake & shochu', 'sake, shochu & umeshu', 'sake, shochu & asian spirits', 'rice spirit', 'rice spirits'],
     amaro: ['amaro', 'amari', 'spritz', 'aperitivo', 'amaro & spritz', 'amaro, vermouth & spritz', 'vermouth'],
     cognac: ['cognac', 'brandy', 'cognac & sherry', 'cognac, brandy & sherry'],
     vodka: ['vodka', 'vodka & espresso martinis'],
@@ -46,8 +86,11 @@
     'plum wine': ['umeshu', 'plum wine'],
     'umeshu': ['umeshu', 'plum wine'],
     'scotch': ['scotch', 'islay', 'speyside', 'single malt'],
-    'single malt': ['single malt', 'scotch', 'samaroli'],
+    'single malt': ['single malt', 'scotch', 'samaroli', 'laizhou'],
     'japanese whisky': ['japanese whisky', 'japanese whiskies', 'yamazaki', 'hakushu', 'hibiki', 'toki', 'kakubin', 'japanese malt'],
+    'chinese whisky': ['chinese single malt', 'laizhou', 'chinese whisky'],
+    'baijiu': ['baijiu', 'huangjiu', 'shaoxing'],
+    'huangjiu': ['huangjiu', 'shaoxing', 'baijiu'],
     'grower champagne': ['grower', 'blanc de blancs'],
     'natural wine': ['natural wine', 'natural wines', 'low-intervention', 'skin-contact', 'pét-nat', 'pet-nat', 'biodynamic'],
     'pet-nat': ['pét-nat', 'pet-nat'],
@@ -58,14 +101,19 @@
     'espresso martini': ['espresso martini', 'kopi-o'],
     'negroni': ['negroni', 'campari', 'aperitivo'],
     'margarita': ['margarita', 'agave', 'tequila'],
-    'craft beer': ['craft beer', 'ipa', 'draft', 'lager', 'guinness', 'ale', 'stout'],
+    'craft beer': ['craft beer', 'ipa', 'draft', 'lager', 'guinness', 'ale', 'stout', 'wheat beer'],
     'sherry': ['sherry', 'amontillado', 'oloroso', 'fino']
   };
 
   const state = {
+    country: 'sg', // default to Singapore
+    countryMenuOpen: null, // 'desktop' | 'mobile' | null
     records: {},
     customBars: [],
-    crawl: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
+    crawls: {
+      sg: [...((countries.sg && countries.sg.defaultCrawl) || ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'])],
+      sh: [...((countries.sh && countries.sh.defaultCrawl) || ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'])]
+    },
     tab: 'explore', // explore | wishlists | crawl | passport
     mapOpen: false,
     mapTheme: 'default', // default | night
@@ -77,6 +125,8 @@
     leaflet: {
       map: null,
       tileLayer: null,
+      mapCountry: null,
+      usingOsmFallback: false,
       markers: [],
       routeLine: null,
       userMarker: null,
@@ -86,14 +136,38 @@
     }
   };
 
+  function getCountryConfig(code) {
+    return countries[code || state.country] || countries.sg;
+  }
+
+  function getCrawl() {
+    if (!Array.isArray(state.crawls[state.country])) {
+      state.crawls[state.country] = [...(getCountryConfig().defaultCrawl || [])];
+    }
+    return state.crawls[state.country];
+  }
+
+  function setCrawl(next) {
+    state.crawls[state.country] = Array.isArray(next) ? next : [];
+  }
+
   function loadState() {
     try {
+      const savedCountry = localStorage.getItem(COUNTRY_STORAGE);
+      if (savedCountry && countries[savedCountry]) state.country = savedCountry;
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
         if (p.records) state.records = p.records;
-        if (Array.isArray(p.customBars)) state.customBars = p.customBars;
-        if (Array.isArray(p.crawl)) state.crawl = p.crawl;
+        if (Array.isArray(p.customBars)) {
+          state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
+        }
+        if (p.crawls && typeof p.crawls === 'object') {
+          if (Array.isArray(p.crawls.sg)) state.crawls.sg = p.crawls.sg;
+          if (Array.isArray(p.crawls.sh)) state.crawls.sh = p.crawls.sh;
+        } else if (Array.isArray(p.crawl)) {
+          state.crawls.sg = p.crawl;
+        }
       }
       const savedTheme = localStorage.getItem(MAP_THEME_STORAGE);
       if (savedTheme === 'night' || savedTheme === 'default') state.mapTheme = savedTheme;
@@ -105,18 +179,26 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         records: state.records,
         customBars: state.customBars,
-        crawl: state.crawl
+        crawl: state.crawls.sg,
+        crawls: state.crawls
       }));
+      localStorage.setItem(COUNTRY_STORAGE, state.country);
     } catch (e) {}
   }
 
-  function getAllBars() { return [...officialBars, ...state.customBars]; }
+  function getAllGlobalBars() { return [...officialBars, ...state.customBars]; }
+  function getAllBars(countryCode) {
+    const code = countryCode || state.country;
+    return getAllGlobalBars().filter(b => (b.country || 'sg') === code);
+  }
+  function getBarById(id) { return getAllGlobalBars().find(b => b.id === id) || null; }
   function getRecord(id) { return state.records[id] || { visited: false, wishlist: false, rating: 0, notes: '', drink: '', visitDate: '' }; }
   function updateRecord(id, patch) { state.records[id] = { ...getRecord(id), ...patch }; saveState(); renderAll(); }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   const LEGACY_AI_PHOTOS = new Set(['art_deco', 'botanical', 'ginza', 'grand_hotel', 'heritage', 'hifi', 'korean', 'modern_classic', 'modern_shophouse', 'rooftop', 'speakeasy', 'spice']);
   function photoSrc(bar) {
-    const p = bar.photo && !LEGACY_AI_PHOTOS.has(bar.photo) ? bar.photo : 'jigger-and-pony';
+    const fallback = getCountryConfig(bar.country || 'sg').defaultPhoto || 'jigger-and-pony';
+    const p = bar.photo && !LEGACY_AI_PHOTOS.has(bar.photo) ? bar.photo : fallback;
     return `./assets/photos/${p}.jpg`;
   }
 
@@ -275,7 +357,7 @@
   function gmapsPlaceUrl(b) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}`)}`; }
   function gmapsDirUrl(b) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${b.name}, ${b.address}`)}&travelmode=walking`; }
   function gmapsCrawlUrl(bars) {
-    if (!bars.length) return 'https://www.google.com/maps/search/?api=1&query=cocktail+bars+Singapore';
+    if (!bars.length) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`cocktail bars ${getCountryConfig().city}`)}`;
     if (bars.length === 1) return gmapsPlaceUrl(bars[0]);
     const o = encodeURIComponent(`${bars[0].name}, ${bars[0].address}`);
     const d = encodeURIComponent(`${bars[bars.length - 1].name}, ${bars[bars.length - 1].address}`);
@@ -386,6 +468,93 @@
     `;
   }
 
+  // ==================== COUNTRY SWITCHER (TOP-RIGHT FLAG DROPDOWN) ====================
+  function renderCountryPickers() {
+    const cfg = getCountryConfig();
+    const flagSvg = COUNTRY_FLAGS[state.country] || COUNTRY_FLAGS.sg;
+    const deskFlag = document.getElementById('desktopCountryFlag');
+    const mobFlag = document.getElementById('mobileCountryFlag');
+    const deskBtn = document.getElementById('btnDesktopCountry');
+    const mobBtn = document.getElementById('btnMobileCountry');
+    const deskMenu = document.getElementById('desktopCountryMenu');
+    const mobMenu = document.getElementById('mobileCountryMenu');
+
+    if (deskFlag) deskFlag.innerHTML = flagSvg;
+    if (mobFlag) mobFlag.innerHTML = flagSvg;
+    if (deskBtn) {
+      deskBtn.setAttribute('aria-label', `Switch country (${cfg.dropdownTitle})`);
+      deskBtn.setAttribute('aria-expanded', String(state.countryMenuOpen === 'desktop'));
+    }
+    if (mobBtn) {
+      mobBtn.setAttribute('aria-label', `Switch country (${cfg.dropdownTitle})`);
+      mobBtn.setAttribute('aria-expanded', String(state.countryMenuOpen === 'mobile'));
+    }
+
+    const menuHtml = `
+      <div class="country-dd-kicker">Destination</div>
+      ${COUNTRY_ORDER.map(code => {
+        const c = countries[code];
+        const count = getAllBars(code).length;
+        const active = code === state.country;
+        return `
+          <button type="button" class="country-opt ${active ? 'active' : ''}" role="option" aria-selected="${active}" data-country-pick="${code}">
+            <span class="country-opt-flag">${COUNTRY_FLAGS[code] || ''}</span>
+            <span class="country-opt-body">
+              <div class="country-opt-name">${esc(c.dropdownTitle)}</div>
+              <div class="country-opt-sub">${esc(c.dropdownSub)} · ${count} bars</div>
+            </span>
+            ${active ? '<span class="country-opt-check" aria-hidden="true">✓</span>' : ''}
+          </button>
+        `;
+      }).join('')}
+    `;
+
+    if (deskMenu) {
+      deskMenu.innerHTML = menuHtml;
+      deskMenu.classList.toggle('hidden', state.countryMenuOpen !== 'desktop');
+    }
+    if (mobMenu) {
+      mobMenu.innerHTML = menuHtml;
+      mobMenu.classList.toggle('hidden', state.countryMenuOpen !== 'mobile');
+    }
+  }
+
+  function closeCountryMenu() {
+    if (!state.countryMenuOpen) return;
+    state.countryMenuOpen = null;
+    renderCountryPickers();
+  }
+
+  function toggleCountryMenu(which) {
+    state.countryMenuOpen = state.countryMenuOpen === which ? null : which;
+    renderCountryPickers();
+  }
+
+  function selectCountry(code) {
+    if (!countries[code]) return;
+    state.countryMenuOpen = null;
+    if (code === state.country) {
+      renderCountryPickers();
+      return;
+    }
+    state.country = code;
+    state.filters = { search: '', cat: 'all', area: 'all', status: 'all', sort: 'rank', alcohol: '' };
+    state.alcoholDraft = '';
+    state.selectedMapId = null;
+    state.mapLayers = { showCrawl: false, onlyWishlist: false, onlyVisited: false };
+    if (state.detailId) closeDetail();
+    const crawlSearchEl = document.getElementById('crawlSearch');
+    if (crawlSearchEl) crawlSearchEl.value = '';
+    saveState();
+
+    if (state.leaflet.map) {
+      configureMapForCountry(true);
+    }
+    renderAll();
+    const cfg = getCountryConfig();
+    showToast(`Switched to ${cfg.dropdownTitle} (${getAllBars().length} bars)`);
+  }
+
   // ==================== RENDERING ====================
   function renderCategoryRail() {
     document.getElementById('catRail').innerHTML = CATEGORIES.map(c => `
@@ -397,22 +566,31 @@
   }
 
   function renderHeaderState() {
+    const cfg = getCountryConfig();
     const filtered = getFilteredBars();
-    const visitedCount = getAllBars().filter(b => getRecord(b.id).visited).length;
-    document.getElementById('deskCrawlCount').textContent = state.crawl.length;
+    const allCountryBars = getAllBars();
+    const crawl = getCrawl().filter(id => allCountryBars.some(b => b.id === id));
+    const visitedCount = allCountryBars.filter(b => getRecord(b.id).visited).length;
+
+    document.title = `${cfg.brandText.toUpperCase()} — ${cfg.city} Cocktail & Bar Guide`;
+    const brandEl = document.getElementById('brandText');
+    if (brandEl) brandEl.textContent = cfg.brandText;
+
+    document.getElementById('deskCrawlCount').textContent = crawl.length;
     document.getElementById('deskVisitedCount').textContent = visitedCount;
-    document.getElementById('mobCrawlBadge').textContent = state.crawl.length;
-    document.getElementById('mobCrawlBadge').classList.toggle('hidden', state.crawl.length === 0);
+    document.getElementById('mobCrawlBadge').textContent = crawl.length;
+    document.getElementById('mobCrawlBadge').classList.toggle('hidden', crawl.length === 0);
 
     // Search pill text
-    const areaTxt = state.filters.area === 'all' ? 'Central SG' : state.filters.area;
+    const areaTxt = state.filters.area === 'all' ? cfg.regionLabel : state.filters.area;
     const catObj = CATEGORIES.find(c => c.id === state.filters.cat) || CATEGORIES[0];
-    document.getElementById('dsArea').textContent = state.filters.area === 'all' ? 'Anywhere in SG' : state.filters.area;
+    document.getElementById('dsArea').textContent = state.filters.area === 'all' ? cfg.searchPlaceholder : state.filters.area;
     document.getElementById('dsCat').textContent = catObj.label;
     document.getElementById('dsQuery').textContent = state.filters.search ? state.filters.search : `${filtered.length} bar${filtered.length === 1 ? '' : 's'}`;
 
+    const activeF = (state.filters.area !== 'all' ? 1 : 0) + (state.filters.status !== 'all' ? 1 : 0) + (state.filters.sort !== 'rank' ? 1 : 0) + (state.filters.search ? 1 : 0);
     document.getElementById('mspTitle').textContent = state.filters.search ? state.filters.search : 'Where to drink?';
-    document.getElementById('mspSub').textContent = `${areaTxt} · ${filtered.length} bar${filtered.length === 1 ? '' : 's'}`;
+    document.getElementById('mspSub').textContent = `${areaTxt} · ${filtered.length} bar${filtered.length === 1 ? '' : 's'}${activeF ? ' · Filtered' : ''}`;
 
     // Alcohol Search Top-Bar Triggers (Desktop + Mobile)
     const parsedAlc = resolveAlcoholQuery(state.filters.alcohol);
@@ -433,10 +611,6 @@
       document.getElementById('mobileAlcoholLabel').textContent = 'Alcohol';
     }
 
-    const activeF = (state.filters.area !== 'all' ? 1 : 0) + (state.filters.status !== 'all' ? 1 : 0) + (state.filters.sort !== 'rank' ? 1 : 0) + (state.filters.search ? 1 : 0);
-    const mBadge = document.getElementById('mobileFilterBadge');
-    mBadge.textContent = activeF;
-    mBadge.classList.toggle('hidden', activeF === 0);
     document.getElementById('desktopFilterText').textContent = activeF ? `Filters (${activeF})` : 'Filters';
 
     // Tab visibility
@@ -459,6 +633,8 @@
     document.getElementById('toggleMapIcon').innerHTML = state.mapOpen
       ? '<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>'
       : '<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/>';
+    renderCountryPickers();
+    renderMapDistrictPills();
     renderMapLayerPills();
     syncHeaderHeight();
   }
@@ -574,40 +750,66 @@
   }
 
   function renderWishlists() {
+    const cfg = getCountryConfig();
     const saved = getAllBars().filter(b => getRecord(b.id).wishlist);
     document.getElementById('wishlistSub').textContent = saved.length
-      ? `${saved.length} saved bar${saved.length === 1 ? '' : 's'} for your Singapore itinerary`
+      ? `${saved.length} saved bar${saved.length === 1 ? '' : 's'} for your ${cfg.city} itinerary`
       : 'Tap the heart on any bar to save it for your next night out.';
     const el = document.getElementById('wishlistGrid');
     el.innerHTML = saved.length
       ? saved.map(b => listingCardHtml(b)).join('')
-      : `<div style="grid-column:1/-1;padding:60px 16px;text-align:center;color:var(--ink-secondary);font-size:15px;">Your wishlist is empty.</div>`;
+      : `<div style="grid-column:1/-1;padding:60px 16px;text-align:center;color:var(--ink-secondary);font-size:15px;">Your ${esc(cfg.city)} wishlist is empty.</div>`;
   }
 
   function renderPassport() {
+    const cfg = getCountryConfig();
     const all = getAllBars();
     const visited = all.filter(b => getRecord(b.id).visited);
     const pct = all.length ? Math.round((visited.length / all.length) * 100) : 0;
+    const subEl = document.getElementById('passportSub');
+    if (subEl) subEl.textContent = `Track visited bars, ratings, and tasting notes across ${cfg.city}.`;
+    const lblEl = document.getElementById('passportProgressLabel');
+    if (lblEl) lblEl.textContent = `${cfg.city} Bar Passport Progress`;
     document.getElementById('passportHeadline').textContent = `${visited.length} of ${all.length} bars visited (${pct}%)`;
     document.getElementById('passportBarFill').style.width = `${pct}%`;
 
     const el = document.getElementById('passportGrid');
     el.innerHTML = visited.length
       ? visited.map(b => listingCardHtml(b)).join('')
-      : `<div style="grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--ink-secondary);font-size:15px;">Open any bar and tap <strong>Check in</strong> to stamp your Singapore bar passport.</div>`;
+      : `<div style="grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--ink-secondary);font-size:15px;">Open any bar and tap <strong>Check in</strong> to stamp your ${esc(cfg.city)} bar passport.</div>`;
   }
 
   function renderCrawl() {
+    const cfg = getCountryConfig();
     const all = getAllBars();
-    const stops = state.crawl.map(id => all.find(b => b.id === id)).filter(Boolean);
+    const crawlIds = getCrawl();
+    const stops = crawlIds.map(id => all.find(b => b.id === id)).filter(Boolean);
     document.getElementById('btnOpenCrawlGmaps').href = gmapsCrawlUrl(stops);
+
+    const crawlSearchEl = document.getElementById('crawlSearch');
+    if (crawlSearchEl) crawlSearchEl.placeholder = cfg.crawlSearchPlaceholder || `Search ${cfg.city} bars to add...`;
+
+    const presetGrid = document.getElementById('presetGrid');
+    if (presetGrid) {
+      const pIds = cfg.presetIds || [];
+      presetGrid.innerHTML = pIds.map(pid => {
+        const pr = presets[pid];
+        if (!pr) return '';
+        return `
+          <button data-preset="${esc(pid)}" class="preset-card">
+            <div style="font-size:14.5px;font-weight:700;">${esc(pr.title)}</div>
+            <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">${esc(pr.subtitle || `${pr.stops.length} stops`)}</div>
+          </button>
+        `;
+      }).join('');
+    }
 
     let km = 0;
     for (let i = 1; i < stops.length; i++) km += distKm(stops[i - 1], stops[i]);
     const mins = stops.length > 1 ? Math.round(((km * 1.25) / 4.8) * 60) : 0;
     document.getElementById('crawlSub').textContent = stops.length
       ? `${stops.length} stop${stops.length === 1 ? '' : 's'} · ${(km * 1.25).toFixed(1)} km · ~${mins} min total walking`
-      : 'Add stops below or pick a curated Singapore bar crawl.';
+      : `Add stops below or pick a curated ${cfg.city} bar crawl.`;
 
     const listEl = document.getElementById('crawlList');
     if (!stops.length) {
@@ -632,8 +834,8 @@
       `).join('');
     }
 
-    const q = (document.getElementById('crawlSearch').value || '').trim().toLowerCase();
-    const avail = all.filter(b => !state.crawl.includes(b.id) && (!q || `${b.name} ${b.area} ${b.style} ${barAlcoholText(b)}`.toLowerCase().includes(q))).slice(0, 12);
+    const q = (crawlSearchEl ? crawlSearchEl.value : '').trim().toLowerCase();
+    const avail = all.filter(b => !crawlIds.includes(b.id) && (!q || `${b.name} ${b.area} ${b.style} ${barAlcoholText(b)}`.toLowerCase().includes(q))).slice(0, 12);
     document.getElementById('crawlAddList').innerHTML = avail.map(b => `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;">
@@ -758,7 +960,7 @@
 
   // ==================== AIRBNB FULL-SCREEN LISTING DETAIL SHEET ====================
   function openDetail(id) {
-    const bar = getAllBars().find(b => b.id === id);
+    const bar = getBarById(id);
     if (!bar) return;
     state.detailId = id;
     renderDetailSheet();
@@ -790,6 +992,7 @@
     const websiteUrl = safeExternalUrl(res.website);
     const igUrl = safeExternalUrl(res.instagramUrl);
     const phone = (res.phone || '').trim();
+    const wechat = (res.wechat || '').trim();
     const telHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : '';
     const waDigits = (res.whatsapp || '').replace(/\D/g, '');
     const waMsg = encodeURIComponent(`Hi ${bar.name}, I'd like to enquire about a table reservation.`);
@@ -804,14 +1007,16 @@
       statusLabel = `Books via ${res.platform || 'Online'}`;
       statusClass = 'online';
     } else if (noteLower.includes('walk-in')) {
-      statusLabel = noteLower.includes('instagram') ? 'Walk-in / IG DM' : 'Walk-in / Call';
+      statusLabel = noteLower.includes('instagram') ? 'Walk-in / IG DM' : (noteLower.includes('wechat') || noteLower.includes('dianping') ? 'Walk-in / WeChat' : 'Walk-in / Call');
+    } else if (wechat) {
+      statusLabel = 'WeChat / Phone';
     } else if (waDigits) {
       statusLabel = 'WhatsApp / Phone';
     }
 
     const defaultNote = bookUrl
       ? `Online reservations are available via ${res.platform || 'their booking page'}. You can also contact the bar directly below.`
-      : (phone || waDigits || email || igUrl)
+      : (phone || wechat || waDigits || email || igUrl)
         ? 'No online reservation page is available for this bar. Contact them directly below to reserve or check table availability.'
         : 'No online reservation link is listed for this bar. Check Google Maps below for the latest phone number and booking details.';
 
@@ -843,6 +1048,18 @@
           </a>
           <button type="button" id="resCopyPhoneBtn" class="reserve-copy-btn" data-copy-phone="${esc(phone)}" title="Copy phone number">Copy</button>
         </div>
+      `);
+    }
+
+    if (wechat) {
+      actions.push(`
+        <button type="button" id="resCopyWechatBtn" class="reserve-action-btn reserve-btn-wechat" data-copy-wechat="${esc(wechat)}">
+          <span class="reserve-action-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span class="reserve-action-label">WeChat: ${esc(wechat)}</span>
+          </span>
+          <span style="font-size:12.5px;">Copy ID</span>
+        </button>
       `);
     }
 
@@ -930,6 +1147,16 @@
       };
     }
 
+    const copyWechatBtn = document.getElementById('resCopyWechatBtn');
+    if (copyWechatBtn) {
+      copyWechatBtn.onclick = () => {
+        const wid = copyWechatBtn.dataset.copyWechat;
+        navigator.clipboard?.writeText(wid)
+          .then(() => showToast(`Copied WeChat ID: ${wid}`))
+          .catch(() => showToast(`WeChat: ${wid}`));
+      };
+    }
+
     document.getElementById('reserveSheetBackdrop').classList.remove('hidden');
   }
 
@@ -972,26 +1199,27 @@
   }
 
   function renderDetailSheet() {
-    const bar = getAllBars().find(b => b.id === state.detailId);
+    const bar = getBarById(state.detailId);
     if (!bar) return;
+    const barCfg = getCountryConfig(bar.country || 'sg');
     const r = getRecord(bar.id);
-    const inCrawl = state.crawl.includes(bar.id);
+    const inCrawl = getCrawl().includes(bar.id);
     const isThe50 = bar.source === 'the50' || !!bar.the50Url;
     const res = bar.reservation || {};
     const reserveUrl = safeExternalUrl(res.url);
-    const hasContactInfo = !!(res.phone || res.whatsapp || res.email || res.instagramUrl || res.website);
+    const hasContactInfo = !!(res.phone || res.wechat || res.whatsapp || res.email || res.instagramUrl || res.website);
 
     let laurelLeft, laurelLeftSub, laurelMid, laurelMidSub;
     if (isThe50) {
       laurelLeft = bar.asiaRank ? `#${bar.asiaRank}` : '50';
       laurelLeftSub = bar.asiaRank ? "Asia's Best" : 'Discovery';
       laurelMid = bar.worldRank ? `#${bar.worldRank}` : (bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.6 ★');
-      laurelMidSub = bar.worldRank ? "World's Best" : 'Google Rating';
+      laurelMidSub = bar.worldRank ? "World's Best" : 'Rating';
     } else {
       laurelLeft = bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.7 ★';
-      laurelLeftSub = 'Google Maps';
+      laurelLeftSub = 'Rating';
       laurelMid = bar.reviewCount ? bar.reviewCount.toLocaleString() : 'Top Rated';
-      laurelMidSub = bar.reviewCount ? 'Reviews' : 'Central SG';
+      laurelMidSub = bar.reviewCount ? 'Reviews' : barCfg.regionLabel;
     }
     const laurelRight = r.rating ? `${r.rating}.0 ★` : (r.visited ? '✓' : '—');
     const laurelRightSub = r.rating ? 'Your Rating' : (r.visited ? 'Visited' : 'Not rated');
@@ -1041,7 +1269,7 @@
       <div class="detail-content">
         <div>
           <h1 class="detail-h1">${esc(bar.name)}</h1>
-          <p class="detail-subtitle">${esc(bar.style)} in ${esc(bar.area)}, Singapore · ${esc(bar.landmark)}</p>
+          <p class="detail-subtitle">${esc(bar.style)} in ${esc(bar.area)}, ${esc(barCfg.city)} · ${esc(bar.landmark)}</p>
         </div>
 
         <!-- Airbnb Guest Favourite Laurel Box -->
@@ -1090,8 +1318,8 @@
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4-3.9-3.8 5.4-.8L12 2z" stroke-linejoin="round"/></svg>
             <div>
-              <div class="feature-title">Central Area 4.6★+ Google Maps Pick</div>
-              <div class="feature-desc">Rated ${bar.googleRating ? bar.googleRating.toFixed(1) : '4.6'}★ on Google Maps${bar.reviewCount ? ` (${bar.reviewCount.toLocaleString()} reviews)` : ''}</div>
+              <div class="feature-title">${esc(barCfg.regionLabel)} 4.6★+ Top Rated Pick</div>
+              <div class="feature-desc">Rated ${bar.googleRating ? bar.googleRating.toFixed(1) : '4.6'}★${bar.reviewCount ? ` (${bar.reviewCount.toLocaleString()} reviews)` : ''}</div>
             </div>
           </div>`}
         </div>
@@ -1199,17 +1427,50 @@
     });
   }
 
-  // ==================== REAL MAP (ONEMAP SINGAPORE SLA — FREE, ZERO API KEY) ====================
+  // ==================== FREE DUAL-CITY MAP (ONEMAP SG + OPENFREEMAP SHANGHAI) ====================
   const ONEMAP_TILES = {
     default: 'https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png',
     night: 'https://www.onemap.gov.sg/maps/tiles/Night/{z}/{x}/{y}.png'
   };
   const ONEMAP_ATTR = '<img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" alt="OneMap" style="height:13px;width:13px;vertical-align:text-bottom;margin-right:3px;" /><a href="https://www.onemap.gov.sg/" target="_blank" rel="noopener noreferrer">OneMap</a> &copy; contributors | <a href="https://www.sla.gov.sg/" target="_blank" rel="noopener noreferrer">SLA</a>';
-  const SG_BOUNDS = [[1.144, 103.535], [1.494, 104.502]];
+
+  const OPENFREEMAP_STYLES = {
+    default: 'https://tiles.openfreemap.org/styles/liberty',
+    night: 'https://tiles.openfreemap.org/styles/dark'
+  };
+  const OPENFREEMAP_ATTR = '<a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>';
+  const OSM_FALLBACK_TILE = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const OSM_FALLBACK_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
+
+  let _webglChecked = null;
+  function supportsWebGL() {
+    if (_webglChecked !== null) return _webglChecked;
+    try {
+      const c = document.createElement('canvas');
+      _webglChecked = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) {
+      _webglChecked = false;
+    }
+    return _webglChecked;
+  }
+
+  function resizeActiveMap() {
+    const map = state.leaflet.map;
+    if (!map) return;
+    map.invalidateSize();
+    const glMap = state.leaflet.tileLayer && (state.leaflet.tileLayer._glMap || (typeof state.leaflet.tileLayer.getMaplibreMap === 'function' && state.leaflet.tileLayer.getMaplibreMap()));
+    if (glMap && typeof glMap.resize === 'function') {
+      try { glMap.resize(); } catch (e) {}
+    }
+  }
 
   function updateMapThemeUI() {
     const isNight = state.mapTheme === 'night';
-    document.getElementById('mapScreen').classList.toggle('map-night', isNight);
+    const mapScreen = document.getElementById('mapScreen');
+    if (mapScreen) {
+      mapScreen.classList.toggle('map-night', isNight);
+      mapScreen.classList.toggle('sh-osm-night', isNight && !!state.leaflet.usingOsmFallback);
+    }
     const icon = document.getElementById('mapThemeIcon');
     const btn = document.getElementById('btnMapTheme');
     if (icon) {
@@ -1220,42 +1481,123 @@
     if (btn) btn.title = isNight ? 'Switch to Default light map' : 'Switch to Night dark map';
   }
 
+  function removeCurrentBaseLayer() {
+    if (!state.leaflet.tileLayer) return;
+    try {
+      state.leaflet.tileLayer.remove();
+    } catch (e) {
+      try { state.leaflet.map && state.leaflet.map.removeLayer(state.leaflet.tileLayer); } catch (e2) {}
+    }
+    state.leaflet.tileLayer = null;
+    state.leaflet.usingOsmFallback = false;
+  }
+
   function applyMapTheme(theme, silent) {
     state.mapTheme = theme === 'night' ? 'night' : 'default';
     try { localStorage.setItem(MAP_THEME_STORAGE, state.mapTheme); } catch (e) {}
-    updateMapThemeUI();
+    const cfg = getCountryConfig();
+    const mapCfg = cfg.map;
+
     if (state.leaflet.map && window.L) {
-      if (state.leaflet.tileLayer) state.leaflet.tileLayer.remove();
-      state.leaflet.tileLayer = L.tileLayer(ONEMAP_TILES[state.mapTheme], {
-        detectRetina: true,
-        minZoom: 11,
-        maxZoom: 19,
-        attribution: ONEMAP_ATTR
-      }).addTo(state.leaflet.map);
+      removeCurrentBaseLayer();
+
+      if (mapCfg.engine === 'openfreemap') {
+        let addedVector = false;
+        if (typeof L.maplibreGL === 'function' && supportsWebGL()) {
+          try {
+            const glLayer = L.maplibreGL({
+              style: OPENFREEMAP_STYLES[state.mapTheme],
+              interactive: false,
+              attribution: OPENFREEMAP_ATTR
+            });
+            glLayer.getAttribution = () => OPENFREEMAP_ATTR;
+            glLayer.addTo(state.leaflet.map);
+            state.leaflet.tileLayer = glLayer;
+            state.leaflet.usingOsmFallback = false;
+            addedVector = true;
+          } catch (e) {
+            addedVector = false;
+          }
+        }
+        if (!addedVector) {
+          state.leaflet.tileLayer = L.tileLayer(OSM_FALLBACK_TILE, {
+            minZoom: mapCfg.minZoom,
+            maxZoom: mapCfg.maxZoom,
+            attribution: OSM_FALLBACK_ATTR
+          }).addTo(state.leaflet.map);
+          state.leaflet.usingOsmFallback = true;
+        }
+      } else {
+        state.leaflet.tileLayer = L.tileLayer(ONEMAP_TILES[state.mapTheme], {
+          detectRetina: true,
+          minZoom: mapCfg.minZoom,
+          maxZoom: mapCfg.maxZoom,
+          attribution: ONEMAP_ATTR
+        }).addTo(state.leaflet.map);
+        state.leaflet.usingOsmFallback = false;
+      }
     }
-    if (!silent) showToast(state.mapTheme === 'night' ? 'OneMap Night mode' : 'OneMap Default mode');
+
+    updateMapThemeUI();
+    if (!silent) {
+      const label = mapCfg.engine === 'openfreemap' ? 'OpenFreeMap' : 'OneMap';
+      showToast(state.mapTheme === 'night' ? `${label} Night mode` : `${label} Default mode`);
+    }
+  }
+
+  function configureMapForCountry(resetView) {
+    const map = state.leaflet.map;
+    if (!map) return;
+    const cfg = getCountryConfig();
+    const mapCfg = cfg.map;
+
+    map.setMaxBounds(null);
+    map.setMinZoom(mapCfg.minZoom);
+    map.setMaxZoom(mapCfg.maxZoom);
+    if (resetView) {
+      map.setView(mapCfg.center, mapCfg.zoom, { animate: false });
+    }
+    map.setMaxBounds(mapCfg.bounds);
+    state.leaflet.mapCountry = state.country;
+    applyMapTheme(state.mapTheme, true);
+    renderMapDistrictPills();
+    setTimeout(resizeActiveMap, 60);
   }
 
   function ensureLeafletMap() {
-    if (state.leaflet.map || !window.L) return;
-    const map = L.map('leafletMap', {
-      zoomControl: false,
-      attributionControl: false,
-      minZoom: 11,
-      maxZoom: 19,
-      maxBounds: SG_BOUNDS,
-      maxBoundsViscosity: 0.7
-    }).setView([1.2885, 103.8465], 14);
-    L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
-    L.control.zoom({ position: 'topright' }).addTo(map);
-    map.on('click', () => { state.selectedMapId = null; renderMapPreview(); syncMapMarkers(); });
-    state.leaflet.map = map;
-    applyMapTheme(state.mapTheme, true);
+    if (!window.L) return;
+    const cfg = getCountryConfig();
+    const mapCfg = cfg.map;
+    if (!state.leaflet.map) {
+      const map = L.map('leafletMap', {
+        zoomControl: false,
+        attributionControl: false,
+        minZoom: mapCfg.minZoom,
+        maxZoom: mapCfg.maxZoom,
+        maxBounds: mapCfg.bounds,
+        maxBoundsViscosity: 0.7
+      }).setView(mapCfg.center, mapCfg.zoom);
+      L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
+      L.control.zoom({ position: 'topright' }).addTo(map);
+      map.on('click', () => { state.selectedMapId = null; renderMapPreview(); syncMapMarkers(); });
+      state.leaflet.map = map;
+      state.leaflet.mapCountry = state.country;
+      applyMapTheme(state.mapTheme, true);
+    } else if (state.leaflet.mapCountry !== state.country) {
+      configureMapForCountry(true);
+    }
+  }
+
+  function renderMapDistrictPills() {
+    const el = document.getElementById('mapDistrictPills');
+    if (!el) return;
+    const views = (getCountryConfig().map && getCountryConfig().map.focusViews) || [];
+    el.innerHTML = views.map(v => `<button data-focus="${esc(v.key)}" class="district-pill">${esc(v.label)}</button>`).join('');
   }
 
   function renderMapLayerPills() {
     const all = getAllBars();
-    const crawlCount = state.crawl.filter(id => all.some(b => b.id === id)).length;
+    const crawlCount = getCrawl().filter(id => all.some(b => b.id === id)).length;
     const wishCount = all.filter(b => getRecord(b.id).wishlist).length;
     const visCount = all.filter(b => getRecord(b.id).visited).length;
 
@@ -1309,7 +1651,8 @@
     if (state.leaflet.routeLine) { state.leaflet.routeLine.remove(); state.leaflet.routeLine = null; }
 
     const all = getAllBars();
-    const crawlBars = state.crawl.map(id => all.find(b => b.id === id)).filter(Boolean);
+    const crawlIds = getCrawl();
+    const crawlBars = crawlIds.map(id => all.find(b => b.id === id)).filter(Boolean);
     const parsedAlc = resolveAlcoholQuery(state.filters.alcohol);
 
     // Draw bar crawl route polyline only when Crawl route toggle is ON
@@ -1337,7 +1680,7 @@
 
     visibleBars.forEach(bar => {
       const r = getRecord(bar.id);
-      const cIdx = state.crawl.indexOf(bar.id);
+      const cIdx = crawlIds.indexOf(bar.id);
       const isCrawlStop = state.mapLayers.showCrawl && cIdx >= 0;
       const showVisited = state.mapLayers.onlyVisited && !!r.visited;
       const showWishlist = state.mapLayers.onlyWishlist && !!r.wishlist;
@@ -1376,7 +1719,7 @@
     if (!bar || !state.mapOpen) { el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
     const r = getRecord(bar.id);
-    const cIdx = state.crawl.indexOf(bar.id);
+    const cIdx = getCrawl().indexOf(bar.id);
     const parsedAlc = resolveAlcoholQuery(state.filters.alcohol);
     const alcMatch = parsedAlc ? matchBarAlcohol(bar, parsedAlc) : null;
 
@@ -1414,8 +1757,9 @@
   }
 
   // Live GPS "Locate Me" Blue Dot
-  function isInSingapore(lat, lng) {
-    return lat >= 1.144 && lat <= 1.494 && lng >= 103.535 && lng <= 104.502;
+  function isInActiveCity(lat, lng) {
+    const b = getCountryConfig().map.bounds;
+    return lat >= b[0][0] && lat <= b[1][0] && lng >= b[0][1] && lng <= b[1][1];
   }
 
   function renderUserLocation(lat, lng, accuracy, shouldFly) {
@@ -1450,7 +1794,8 @@
     }
 
     if (shouldFly) {
-      if (isInSingapore(lat, lng)) {
+      const cfg = getCountryConfig();
+      if (isInActiveCity(lat, lng)) {
         map.flyTo([lat, lng], 16, { duration: 0.7 });
         let nearest = null, bestKm = Infinity;
         getAllBars().forEach(b => {
@@ -1459,7 +1804,7 @@
         });
         showToast(nearest ? `Nearest: ${nearest.name} (${formatWalk(bestKm)})` : 'Showing your location');
       } else {
-        showToast("You're outside Singapore — showing Central SG");
+        showToast(`You're outside ${cfg.city} — showing ${cfg.regionLabel}`);
         focusMapDistrict('all');
       }
     }
@@ -1502,27 +1847,25 @@
   }
 
   function focusMapDistrict(key) {
-    const views = {
-      all: [1.2885, 103.8465, 14],
-      tp: [1.2782, 103.8432, 16],
-      amoy: [1.2838, 103.8472, 16],
-      bay: [1.2920, 103.8568, 15],
-      orchard: [1.3075, 103.8300, 15]
-    };
-    const [lat, lng, z] = views[key] || views.all;
-    if (state.leaflet.map) state.leaflet.map.flyTo([lat, lng], z, { duration: 0.65 });
+    const views = (getCountryConfig().map && getCountryConfig().map.focusViews) || [];
+    const target = views.find(v => v.key === key) || views[0];
+    if (!target || !state.leaflet.map) return;
+    const [lat, lng, z] = target.view;
+    state.leaflet.map.flyTo([lat, lng], z, { duration: 0.65 });
   }
 
   // ==================== FILTER & CRAWL HELPERS ====================
   function toggleCrawl(id) {
-    const i = state.crawl.indexOf(id);
-    if (i >= 0) { state.crawl.splice(i, 1); showToast('Removed from bar crawl'); }
-    else { if (state.crawl.length >= 10) { showToast('Google Maps supports up to 10 stops'); return; } state.crawl.push(id); showToast('Added to bar crawl'); }
+    const list = getCrawl();
+    const i = list.indexOf(id);
+    if (i >= 0) { list.splice(i, 1); showToast('Removed from bar crawl'); }
+    else { if (list.length >= 10) { showToast('Google Maps supports up to 10 stops'); return; } list.push(id); showToast('Added to bar crawl'); }
+    setCrawl(list);
     saveState(); renderAll();
   }
 
   function optimizeCrawl() {
-    const bars = state.crawl.map(id => getAllBars().find(b => b.id === id)).filter(Boolean);
+    const bars = getCrawl().map(id => getAllBars().find(b => b.id === id)).filter(Boolean);
     if (bars.length <= 2) return;
     const route = [bars[0]], rem = bars.slice(1);
     while (rem.length) {
@@ -1530,7 +1873,7 @@
       rem.forEach((b, i) => { const d = distKm(last, b); if (d < bd) { bd = d; bi = i; } });
       route.push(rem.splice(bi, 1)[0]);
     }
-    state.crawl = route.map(b => b.id); saveState(); renderAll(); showToast('Optimized walking order');
+    setCrawl(route.map(b => b.id)); saveState(); renderAll(); showToast('Optimized walking order');
   }
 
   function resetFilters() {
@@ -1554,33 +1897,36 @@
   function dl(name, content, mime) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   function xmlEsc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function exportKML() {
+    const cfg = getCountryConfig();
     const bars = getAllBars();
     const groups = {
       '2026 World & Asia 50 Best Ranked': bars.filter(b => b.worldRank || b.asiaRank),
-      'The 50 Discovery Singapore': bars.filter(b => (b.source === 'the50' || b.the50Url) && !b.worldRank && !b.asiaRank),
-      'Central Area 4.6★+ Top Rated': bars.filter(b => b.source === 'google_top'),
+      [`The 50 Discovery ${cfg.city}`]: bars.filter(b => (b.source === 'the50' || b.the50Url) && !b.worldRank && !b.asiaRank),
+      [`${cfg.regionLabel} 4.6★+ Top Rated`]: bars.filter(b => b.source === 'google_top'),
       'Visited Bars': bars.filter(b => getRecord(b.id).visited),
       'Wishlists': bars.filter(b => getRecord(b.id).wishlist && !getRecord(b.id).visited)
     };
     const folders = Object.entries(groups).map(([name, items]) => `<Folder><name>${xmlEsc(name)}</name>${items.map(b => {
       const r = getRecord(b.id);
       const specKeys = Object.keys((b.alcohol && b.alcohol.specialties) || {}).join(', ');
-      const desc = [b.ribbon || (b.googleRating ? `${b.googleRating.toFixed(1)}★ Google Maps` : 'Singapore Bar'), `${b.area} · ${b.style}`, b.address, b.hours, specKeys ? `Specializes in: ${specKeys}` : '', r.visited ? `Visited (${r.visitDate || 'Yes'})` : '', r.rating ? `My Rating: ${'★'.repeat(r.rating)}` : '', r.drink ? `Tried: ${r.drink}` : '', r.notes].filter(Boolean).join('\n');
+      const desc = [b.ribbon || (b.googleRating ? `${b.googleRating.toFixed(1)}★ Rating` : `${cfg.city} Bar`), `${b.area} · ${b.style}`, b.address, b.hours, specKeys ? `Specializes in: ${specKeys}` : '', r.visited ? `Visited (${r.visitDate || 'Yes'})` : '', r.rating ? `My Rating: ${'★'.repeat(r.rating)}` : '', r.drink ? `Tried: ${r.drink}` : '', r.notes].filter(Boolean).join('\n');
       return `<Placemark><name>${xmlEsc(b.name)}</name><description>${xmlEsc(desc)}</description><Point><coordinates>${b.lng},${b.lat},0</coordinates></Point></Placemark>`;
     }).join('')}</Folder>`).join('');
-    dl('singapore-bars-guide.kml', `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SG 50 — Singapore Cocktail &amp; Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
-    showToast('Downloaded KML for Google My Maps');
+    const slug = cfg.city.toLowerCase();
+    dl(`${slug}-bars-guide.kml`, `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xmlEsc(cfg.brandText.toUpperCase())} — ${xmlEsc(cfg.city)} Cocktail &amp; Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
+    showToast(`Downloaded ${cfg.city} KML for Google My Maps`);
   }
 
   function exportCSV() {
-    const cols = ['Name', 'Source', 'Google Rating', 'World 2026', 'Asia 2026', 'District', 'Address', 'Style', 'Avg Drink', 'Alcohol Specialties', 'Visited', 'Wishlist', 'Rating', 'Drink', 'Notes', 'Google Maps'];
+    const cfg = getCountryConfig();
+    const cols = ['City', 'Name', 'Source', 'Rating', 'World 2026', 'Asia 2026', 'District', 'Address', 'Style', 'Avg Drink', 'Alcohol Specialties', 'Visited', 'Wishlist', 'My Rating', 'Drink', 'Notes', 'Google Maps'];
     const rows = getAllBars().map(b => {
       const r = getRecord(b.id);
       const specs = Object.keys((b.alcohol && b.alcohol.specialties) || {}).join('; ');
-      return [b.name, b.source === 'google_top' ? 'Google 4.6★+' : 'the50.com', b.googleRating || '', b.worldRank || '', b.asiaRank || '', b.area, b.address, b.style, b.avgDrink || b.price, specs, r.visited ? 'Yes' : 'No', r.wishlist ? 'Yes' : 'No', r.rating || '', r.drink || '', r.notes || '', gmapsPlaceUrl(b)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      return [cfg.city, b.name, b.source === 'google_top' ? 'Top Rated 4.6★+' : 'the50.com', b.googleRating || '', b.worldRank || '', b.asiaRank || '', b.area, b.address, b.style, b.avgDrink || b.price, specs, r.visited ? 'Yes' : 'No', r.wishlist ? 'Yes' : 'No', r.rating || '', r.drink || '', r.notes || '', gmapsPlaceUrl(b)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     });
-    dl('singapore-bars-guide.csv', [cols.join(','), ...rows].join('\n'), 'text/csv');
-    showToast('Downloaded CSV');
+    dl(`${cfg.city.toLowerCase()}-bars-guide.csv`, [cols.join(','), ...rows].join('\n'), 'text/csv');
+    showToast(`Downloaded ${cfg.city} CSV`);
   }
 
   function renderAll() {
@@ -1593,7 +1939,7 @@
     if (state.detailId) renderDetailSheet();
     if (state.mapOpen) {
       setTimeout(() => {
-        if (state.leaflet.map) state.leaflet.map.invalidateSize();
+        resizeActiveMap();
         syncMapMarkers();
         renderMapPreview();
       }, 40);
@@ -1607,20 +1953,45 @@
 
   window.addEventListener('resize', () => {
     syncHeaderHeight();
-    if (state.mapOpen && state.leaflet.map) state.leaflet.map.invalidateSize();
+    if (state.mapOpen) resizeActiveMap();
   });
 
   window.addEventListener('orientationchange', () => {
     setTimeout(() => {
       syncHeaderHeight();
-      if (state.mapOpen && state.leaflet.map) state.leaflet.map.invalidateSize();
+      if (state.mapOpen) resizeActiveMap();
     }, 150);
   });
 
-  document.getElementById('brandHome').onclick = () => { state.tab = 'explore'; state.mapOpen = false; resetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  // Top-right Country Flag Dropdown Pickers (Desktop & Mobile)
+  const btnDeskCountry = document.getElementById('btnDesktopCountry');
+  const btnMobCountry = document.getElementById('btnMobileCountry');
+  if (btnDeskCountry) {
+    btnDeskCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu('desktop'); };
+  }
+  if (btnMobCountry) {
+    btnMobCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu('mobile'); };
+  }
+  ['desktopCountryMenu', 'mobileCountryMenu'].forEach(id => {
+    const menuEl = document.getElementById(id);
+    if (!menuEl) return;
+    menuEl.addEventListener('click', e => {
+      e.stopPropagation();
+      const opt = e.target.closest('[data-country-pick]');
+      if (opt) selectCountry(opt.dataset.countryPick);
+    });
+  });
+  document.addEventListener('click', e => {
+    if (state.countryMenuOpen && !e.target.closest('.country-picker-wrap')) {
+      closeCountryMenu();
+    }
+  });
+
+  document.getElementById('brandHome').onclick = () => { state.tab = 'explore'; state.mapOpen = false; closeCountryMenu(); resetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   document.querySelectorAll('.tabbar-btn, .nav-ghost[data-tab]').forEach(btn => {
     btn.onclick = () => {
+      closeCountryMenu();
       state.tab = btn.dataset.tab;
       if (state.tab !== 'explore') state.mapOpen = false;
       renderAll();
@@ -1637,6 +2008,7 @@
 
   // Alcohol Search triggers & sheet wiring
   document.getElementById('btnDesktopAlcohol').onclick = e => {
+    closeCountryMenu();
     if (e.target.closest('#desktopAlcoholClear')) {
       e.stopPropagation();
       clearAlcoholSearch();
@@ -1644,7 +2016,7 @@
     }
     openAlcoholSheet();
   };
-  document.getElementById('btnMobileAlcohol').onclick = openAlcoholSheet;
+  document.getElementById('btnMobileAlcohol').onclick = () => { closeCountryMenu(); openAlcoholSheet(); };
   document.getElementById('closeAlcoholSheet').onclick = closeAlcoholSheet;
   document.getElementById('alcoholSheetBackdrop').onclick = e => { if (e.target.id === 'alcoholSheetBackdrop') closeAlcoholSheet(); };
   document.getElementById('btnAlcoholHeaderClear').onclick = clearAlcoholSearch;
@@ -1679,26 +2051,30 @@
   document.getElementById('btnMapAlcoholClear').onclick = clearAlcoholSearch;
 
   document.getElementById('btnToggleMap').onclick = () => {
+    closeCountryMenu();
     state.mapOpen = !state.mapOpen;
     renderHeaderState();
     if (state.mapOpen) {
       setTimeout(() => {
         syncHeaderHeight();
         ensureLeafletMap();
-        if (state.leaflet.map) state.leaflet.map.invalidateSize();
+        resizeActiveMap();
         syncMapMarkers();
         renderMapPreview();
       }, 50);
     }
   };
 
-  document.querySelectorAll('.district-pill').forEach(b => b.onclick = () => focusMapDistrict(b.dataset.focus));
+  document.getElementById('mapDistrictPills').addEventListener('click', e => {
+    const b = e.target.closest('[data-focus]');
+    if (b) focusMapDistrict(b.dataset.focus);
+  });
   document.getElementById('btnMapTheme').onclick = () => applyMapTheme(state.mapTheme === 'night' ? 'default' : 'night');
   document.getElementById('btnLocateMe').onclick = locateUser;
 
   document.getElementById('btnMapCrawl').onclick = () => {
     const all = getAllBars();
-    const crawlBars = state.crawl.map(id => all.find(b => b.id === id)).filter(Boolean);
+    const crawlBars = getCrawl().map(id => all.find(b => b.id === id)).filter(Boolean);
     if (!state.mapLayers.showCrawl && !crawlBars.length) {
       showToast('Add stops in the Crawl tab to show your route');
       return;
@@ -1777,7 +2153,9 @@
   document.getElementById('reserveSheetBackdrop').addEventListener('click', e => { if (e.target.id === 'reserveSheetBackdrop') closeReserveContactSheet(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!document.getElementById('reserveSheetBackdrop').classList.contains('hidden')) {
+    if (state.countryMenuOpen) {
+      closeCountryMenu();
+    } else if (!document.getElementById('reserveSheetBackdrop').classList.contains('hidden')) {
       closeReserveContactSheet();
     } else if (state.detailId) {
       closeDetail();
@@ -1785,10 +2163,9 @@
   });
 
   // Filter Sheet
-  const openFilterSheet = () => { renderFilterSheet(); document.getElementById('filterSheetBackdrop').classList.remove('hidden'); };
+  const openFilterSheet = () => { closeCountryMenu(); renderFilterSheet(); document.getElementById('filterSheetBackdrop').classList.remove('hidden'); };
   document.getElementById('mobileSearchPill').onclick = openFilterSheet;
   document.getElementById('desktopSearchPill').onclick = openFilterSheet;
-  document.getElementById('btnMobileFilters').onclick = openFilterSheet;
   document.getElementById('btnDesktopFilters').onclick = openFilterSheet;
   document.getElementById('closeFilterSheet').onclick = () => document.getElementById('filterSheetBackdrop').classList.add('hidden');
   document.getElementById('filterSheetBackdrop').onclick = e => { if (e.target.id === 'filterSheetBackdrop') document.getElementById('filterSheetBackdrop').classList.add('hidden'); };
@@ -1802,76 +2179,112 @@
 
   // Crawl Events
   document.getElementById('btnOptimizeCrawl').onclick = optimizeCrawl;
-  document.getElementById('btnClearCrawl').onclick = () => { state.crawl = []; saveState(); renderAll(); };
+  document.getElementById('btnClearCrawl').onclick = () => { setCrawl([]); saveState(); renderAll(); };
   document.getElementById('crawlSearch').oninput = renderCrawl;
-  document.querySelectorAll('.preset-card').forEach(b => b.onclick = () => {
+  document.getElementById('presetGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]');
+    if (!b) return;
     const preset = presets[b.dataset.preset];
     if (!preset) return;
-    state.crawl = [...preset.stops];
+    setCrawl([...preset.stops]);
     saveState(); renderAll(); showToast(`Loaded ${preset.title}`);
   });
   document.getElementById('btnShareCrawl').onclick = () => {
-    const stops = state.crawl.map(id => getAllBars().find(b => b.id === id)).filter(Boolean);
+    const cfg = getCountryConfig();
+    const stops = getCrawl().map(id => getAllBars().find(b => b.id === id)).filter(Boolean);
     if (!stops.length) return;
-    const text = `Singapore Bar Crawl\n` + stops.map((b, i) => `${i + 1}. ${b.name} (${b.area})`).join('\n') + `\n\nGoogle Maps Walking Route:\n${gmapsCrawlUrl(stops)}`;
-    if (navigator.share) navigator.share({ title: 'Singapore Bar Crawl', text }).catch(() => {});
+    const text = `${cfg.city} Bar Crawl\n` + stops.map((b, i) => `${i + 1}. ${b.name} (${b.area})`).join('\n') + `\n\nGoogle Maps Walking Route:\n${gmapsCrawlUrl(stops)}`;
+    if (navigator.share) navigator.share({ title: `${cfg.city} Bar Crawl`, text }).catch(() => {});
     else navigator.clipboard?.writeText(text).then(() => showToast('Copied itinerary + Google Maps link'));
   };
   document.getElementById('crawlList').addEventListener('click', e => {
     const del = e.target.closest('[data-del]'); if (del) { toggleCrawl(del.dataset.del); return; }
     const mv = e.target.closest('[data-mv]');
-    if (mv) { const [i, d] = mv.dataset.mv.split(':').map(Number); if (i + d >= 0 && i + d < state.crawl.length) { [state.crawl[i], state.crawl[i + d]] = [state.crawl[i + d], state.crawl[i]]; saveState(); renderAll(); } return; }
+    if (mv) {
+      const list = getCrawl();
+      const [i, d] = mv.dataset.mv.split(':').map(Number);
+      if (i + d >= 0 && i + d < list.length) {
+        [list[i], list[i + d]] = [list[i + d], list[i]];
+        setCrawl(list); saveState(); renderAll();
+      }
+      return;
+    }
     const op = e.target.closest('[data-open]'); if (op) openDetail(op.dataset.open);
   });
   document.getElementById('crawlAddList').addEventListener('click', e => { const add = e.target.closest('[data-add]'); if (add) toggleCrawl(add.dataset.add); });
 
   // Settings & iPhone Install Sheet
   const openSettings = () => {
+    closeCountryMenu();
+    const cfg = getCountryConfig();
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
     document.getElementById('pwaStatusText').textContent = isStandalone ? 'Installed on Home Screen ✓ (Offline ready)' : 'Works offline with native full-screen UI';
-    document.getElementById('setExportKml').textContent = `Export All ${getAllBars().length} Bars to Google My Maps (.kml)`;
+    const descEl = document.getElementById('settingsMapDesc');
+    if (descEl) descEl.textContent = cfg.map.providerDesc;
+    document.getElementById('setExportKml').textContent = `Export All ${getAllBars().length} ${cfg.city} Bars to Google My Maps (.kml)`;
+    document.getElementById('setAddCustomBar').textContent = `+ Add a Custom ${cfg.city} Bar`;
     document.getElementById('settingsBackdrop').classList.remove('hidden');
   };
-  document.getElementById('btnDesktopSettings').onclick = openSettings;
   document.getElementById('btnPassportMenu').onclick = openSettings;
   document.getElementById('closeSettingsSheet').onclick = () => document.getElementById('settingsBackdrop').classList.add('hidden');
   document.getElementById('settingsBackdrop').onclick = e => { if (e.target.id === 'settingsBackdrop') document.getElementById('settingsBackdrop').classList.add('hidden'); };
 
   document.getElementById('setExportKml').onclick = exportKML;
   document.getElementById('setDownloadCsv').onclick = exportCSV;
-  document.getElementById('setDownloadJson').onclick = () => { dl('sg50-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawl }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
+  document.getElementById('setDownloadJson').onclick = () => { dl('sg50-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawls.sg, crawls: state.crawls }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
   document.getElementById('setRestoreJson').onclick = () => {
     try {
       const p = JSON.parse(document.getElementById('restoreJsonArea').value);
       if (p.records) state.records = p.records;
-      if (Array.isArray(p.customBars)) state.customBars = p.customBars;
-      if (Array.isArray(p.crawl)) state.crawl = p.crawl;
+      if (Array.isArray(p.customBars)) state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
+      if (p.crawls && typeof p.crawls === 'object') {
+        if (Array.isArray(p.crawls.sg)) state.crawls.sg = p.crawls.sg;
+        if (Array.isArray(p.crawls.sh)) state.crawls.sh = p.crawls.sh;
+      } else if (Array.isArray(p.crawl)) {
+        state.crawls.sg = p.crawl;
+      }
       saveState(); document.getElementById('settingsBackdrop').classList.add('hidden'); renderAll(); showToast('Passport restored');
     } catch { showToast('Invalid JSON format'); }
   };
 
-  // Add Custom Bar
-  document.getElementById('setAddCustomBar').onclick = () => { document.getElementById('settingsBackdrop').classList.add('hidden'); document.getElementById('customBackdrop').classList.remove('hidden'); };
+  // Add Custom Bar (dynamically populated for active city)
+  function prepareCustomBarForm() {
+    const cfg = getCountryConfig();
+    const sel = document.getElementById('cbArea');
+    if (sel) sel.innerHTML = (cfg.areas || []).map(a => `<option>${esc(a)}</option>`).join('');
+    const addr = document.getElementById('cbAddress');
+    if (addr) addr.placeholder = cfg.addressPlaceholder || `Street address in ${cfg.city}`;
+    const phone = document.getElementById('cbPhone');
+    if (phone) phone.placeholder = cfg.phonePlaceholder || 'Phone (optional)';
+  }
+  document.getElementById('setAddCustomBar').onclick = () => {
+    document.getElementById('settingsBackdrop').classList.add('hidden');
+    prepareCustomBarForm();
+    document.getElementById('customBackdrop').classList.remove('hidden');
+  };
   document.getElementById('closeCustomSheet').onclick = () => document.getElementById('customBackdrop').classList.add('hidden');
   document.getElementById('customBackdrop').onclick = e => { if (e.target.id === 'customBackdrop') document.getElementById('customBackdrop').classList.add('hidden'); };
   document.getElementById('customBarForm').onsubmit = e => {
     e.preventDefault();
+    const cfg = getCountryConfig();
     const area = document.getElementById('cbArea').value;
-    const base = areaCoords[area] || [1.286, 103.848];
+    const base = areaCoords[area] || cfg.map.center;
     const sig = document.getElementById('cbSignature').value.trim() || 'House signature cocktail';
     const customPhone = (document.getElementById('cbPhone')?.value || '').trim();
     const customResUrl = safeExternalUrl(document.getElementById('cbReserveUrl')?.value || '');
     const bar = {
-      id: 'custom-' + Date.now(), name: document.getElementById('cbName').value.trim(),
+      id: 'custom-' + Date.now(),
+      country: state.country,
+      name: document.getElementById('cbName').value.trim(),
       source: 'custom',
       worldRank: null, asiaRank: null, ribbon: 'Custom', area, landmark: area,
       address: document.getElementById('cbAddress').value.trim(),
       lat: base[0] + (Math.random() - 0.5) * 0.002, lng: base[1] + (Math.random() - 0.5) * 0.002,
       style: document.getElementById('cbStyle').value.trim() || 'Cocktail Bar', cats: ['speakeasy'],
-      photo: 'jigger-and-pony', googleRating: 4.8, price: '$$$', avgDrink: 'S$26',
+      photo: cfg.defaultPhoto, googleRating: 4.8, price: '$$$', avgDrink: cfg.defaultAvgDrink,
       hours: 'Check Google Maps', shortHours: 'Open evenings',
       signature: sig,
-      summary: 'Custom Singapore bar added to your personal passport.',
+      summary: `Custom ${cfg.city} bar added to your personal passport.`,
       reservation: {
         url: customResUrl || null,
         platform: customResUrl ? 'Booking Page' : null,
@@ -1884,7 +2297,6 @@
     renderAll(); openDetail(bar.id); showToast(`Added ${bar.name}`);
   };
 
-  // Expose lightweight test hooks only if needed in headless checks, without polluting global API
   loadState();
   updateMapThemeUI();
   renderAll();
