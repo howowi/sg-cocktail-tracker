@@ -138,7 +138,7 @@ window.SG_BARS_DATA = {
       label: 'Whisky',
       fullLabel: 'Whisky, Scotch & Bourbon',
       emoji: '🥃',
-      aliases: ['whisky', 'whiskey', 'scotch', 'single malt', 'japanese whisky', 'chinese whisky', 'laizhou', 'bourbon', 'rye', 'islay', 'speyside', 'highball', 'hibiki', 'yamazaki', 'macallan', 'independent bottling', 'cask strength', 'irish whiskey', 'old fashioned', 'manhattan']
+      aliases: ['whisky', 'whiskey', 'scotch', 'single malt', 'japanese whisky', 'chinese whisky', 'laizhou', 'bourbon', 'rye', 'islay', 'speyside', 'highball', 'hibiki', 'yamazaki', 'hakushu', 'suntory', 'nikka', 'yoichi', 'miyagikyo', 'taketsuru', 'chichibu', 'ichiros malt', "ichiro's malt", 'mizunara', 'kakubin', 'toki', 'macallan', 'independent bottling', 'cask strength', 'irish whiskey', 'old fashioned', 'manhattan']
     },
     {
       id: 'wine',
@@ -152,7 +152,7 @@ window.SG_BARS_DATA = {
       label: 'Gin',
       fullLabel: 'Gin & Martinis',
       emoji: '🍸',
-      aliases: ['gin', 'martini', 'martinis', 'g&t', 'gin and tonic', 'botanical gin', 'craft gin', 'dry gin', 'japanese gin', 'tanglin gin', 'vesper', 'gibson', 'last word', 'juniper']
+      aliases: ['gin', 'martini', 'martinis', 'g&t', 'gin and tonic', 'botanical gin', 'craft gin', 'dry gin', 'japanese gin', 'ki no bi', 'kinobi', 'roku', 'sakurao', 'tanglin gin', 'vesper', 'gibson', 'last word', 'juniper']
     },
     {
       id: 'tequila',
@@ -173,7 +173,7 @@ window.SG_BARS_DATA = {
       label: 'Sake & Shochu',
       fullLabel: 'Sake, Shochu & Asian Spirits',
       emoji: '🍶',
-      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'shochu', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'chu-hi', 'baijiu', 'huangjiu', 'moutai', 'shaoxing', 'tuak']
+      aliases: ['sake', 'nihonshu', 'junmai', 'daiginjo', 'ginjo', 'honjozo', 'shochu', 'honkaku', 'soju', 'umeshu', 'plum wine', 'makgeolli', 'awamori', 'rice spirit', 'yuzu sake', 'yuzushu', 'chu-hi', 'chuhai', 'chu hi', 'shochu highball', 'baijiu', 'huangjiu', 'moutai', 'shaoxing', 'tuak']
     },
     {
       id: 'amaro',

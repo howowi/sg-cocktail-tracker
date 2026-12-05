@@ -14,7 +14,14 @@
   const STORAGE_KEY = 'sg50_airbnb_pwa_v1';
   const MAP_THEME_STORAGE = 'sg50_map_theme';
   const COUNTRY_STORAGE = 'sg50_country_v1';
-  const COUNTRY_ORDER = ['sg', 'my', 'sh'].filter(code => countries[code]);
+  const COUNTRY_ORDER = ['sg', 'my', 'sh', 'tyo', 'osa'].filter(
+    code => Object.prototype.hasOwnProperty.call(countries, code) && countries[code]
+  );
+
+  const JAPAN_FLAG_SVG = `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" fill="#FFFFFF"/>
+      <circle cx="16" cy="16" r="8.5" fill="#BC002D"/>
+    </svg>`;
 
   // Crisp inline circular SVG flags (consistent across iOS, Android, macOS, Windows, Linux)
   const COUNTRY_FLAGS = {
@@ -54,7 +61,9 @@
         <circle cx="19.6" cy="12.6" r="1.25"/>
         <circle cx="17.2" cy="15.4" r="1.25"/>
       </g>
-    </svg>`
+    </svg>`,
+    tyo: JAPAN_FLAG_SVG,
+    osa: JAPAN_FLAG_SVG
   };
 
   // Register Service Worker for offline iPhone PWA installability
@@ -97,11 +106,41 @@
 
   // Synonym expansions for specific drink queries (e.g. "plum wine" -> matches "umeshu")
   const SUBSTYLE_SYNONYMS = {
-    'plum wine': ['umeshu', 'plum wine'],
-    'umeshu': ['umeshu', 'plum wine'],
+    'plum wine': ['umeshu', 'plum wine', 'plum liqueur', 'japanese plum'],
+    'umeshu': ['umeshu', 'plum wine', 'plum liqueur', 'japanese plum'],
     'scotch': ['scotch', 'islay', 'speyside', 'single malt'],
     'single malt': ['single malt', 'scotch', 'samaroli', 'laizhou'],
-    'japanese whisky': ['japanese whisky', 'japanese whiskies', 'yamazaki', 'hakushu', 'hibiki', 'toki', 'kakubin', 'japanese malt'],
+    'japanese whisky': ['japanese whisky', 'japanese whiskies', 'japanese single malt', 'japanese malt', 'yamazaki', 'hakushu', 'hibiki', 'suntory', 'nikka', 'yoichi', 'miyagikyo', 'taketsuru', 'chichibu', "ichiro's malt", 'ichiros malt', 'mizunara', 'toki', 'kakubin', 'komagatake'],
+    'nikka': ['nikka', 'yoichi', 'miyagikyo', 'taketsuru', 'coffey malt', 'coffey grain'],
+    'yoichi': ['yoichi', 'nikka single malt', 'nikka whisky'],
+    'miyagikyo': ['miyagikyo', 'nikka single malt', 'nikka whisky'],
+    'taketsuru': ['taketsuru', 'nikka'],
+    'chichibu': ['chichibu', "ichiro's malt", 'ichiros malt', 'venture whisky'],
+    'ichiros malt': ['ichiros malt', "ichiro's malt", 'chichibu', 'venture whisky'],
+    "ichiro's malt": ['ichiros malt', "ichiro's malt", 'chichibu', 'venture whisky'],
+    'yamazaki': ['yamazaki', 'suntory single malt', 'suntory whisky'],
+    'hakushu': ['hakushu', 'suntory single malt', 'suntory whisky'],
+    'hibiki': ['hibiki', 'suntory whisky', 'suntory blended'],
+    'suntory': ['suntory', 'yamazaki', 'hakushu', 'hibiki', 'kakubin', 'toki', 'chita'],
+    'kakubin': ['kakubin', 'suntory highball', 'kaku hi'],
+    'mizunara': ['mizunara', 'japanese oak'],
+    'highball': ['highball', 'highballs', 'kaku hi', 'whisky soda', 'whiskey soda', 'chu hi', 'chuhai'],
+    'ki no bi': ['ki no bi', 'kinobi', 'kyoto dry gin', 'kyoto distillery'],
+    'kinobi': ['ki no bi', 'kinobi', 'kyoto dry gin', 'kyoto distillery'],
+    'roku': ['roku', 'roku gin', 'suntory gin'],
+    'craft gin': ['craft gin', 'japanese gin', 'japanese craft gin', 'ki no bi', 'kinobi', 'roku', 'sakurao', 'botanical gin', 'small batch gin', 'artisanal gin', 'artisan gin', 'tanglin gin'],
+    'shochu': ['shochu', 'honkaku', 'imo shochu', 'mugi shochu', 'kome shochu', 'kokuto shochu', 'soba shochu', 'awamori', 'chu hi', 'chuhai'],
+    'awamori': ['awamori', 'kusu', 'okinawan rice spirit', 'okinawa spirit', 'ryukyu'],
+    'junmai': ['junmai', 'junmai daiginjo', 'junmai ginjo', 'kimoto', 'yamahai'],
+    'daiginjo': ['daiginjo', 'junmai daiginjo', 'ginjo'],
+    'nihonshu': ['nihonshu', 'sake', 'junmai', 'daiginjo', 'ginjo'],
+    'chu-hi': ['chu hi', 'chuhai', 'shochu highball', 'lemon sour'],
+    'chuhai': ['chu hi', 'chuhai', 'shochu highball', 'lemon sour'],
+    'matcha': ['matcha', 'green tea', 'uji tea', 'gyokuro'],
+    'yuzu': ['yuzu', 'yuzushu', 'japanese citrus'],
+    'yuzushu': ['yuzushu', 'yuzu sake', 'yuzu'],
+    'hojicha': ['hojicha', 'houjicha', 'roasted green tea', 'roasted tea'],
+    'houjicha': ['hojicha', 'houjicha', 'roasted green tea', 'roasted tea'],
     'chinese whisky': ['chinese single malt', 'laizhou', 'chinese whisky'],
     'baijiu': ['baijiu', 'huangjiu', 'shaoxing'],
     'huangjiu': ['huangjiu', 'shaoxing', 'baijiu'],
@@ -122,16 +161,30 @@
     'sherry': ['sherry', 'amontillado', 'oloroso', 'fino']
   };
 
+  const DEFAULT_CRAWL_FALLBACKS = {
+    sg: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
+    my: ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'],
+    sh: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company']
+  };
+
+  function buildDefaultCrawls() {
+    const crawls = {};
+    COUNTRY_ORDER.forEach(code => {
+      const defaults = (countries[code] && countries[code].defaultCrawl) || DEFAULT_CRAWL_FALLBACKS[code] || [];
+      crawls[code] = [...defaults];
+    });
+    if (!crawls.sg) {
+      crawls.sg = [...((countries.sg && countries.sg.defaultCrawl) || DEFAULT_CRAWL_FALLBACKS.sg)];
+    }
+    return crawls;
+  }
+
   const state = {
     country: 'sg', // default to Singapore
     countryMenuOpen: null, // 'desktop' | 'mobile' | null
     records: {},
     customBars: [],
-    crawls: {
-      sg: [...((countries.sg && countries.sg.defaultCrawl) || ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'])],
-      my: [...((countries.my && countries.my.defaultCrawl) || ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'])],
-      sh: [...((countries.sh && countries.sh.defaultCrawl) || ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'])]
-    },
+    crawls: buildDefaultCrawls(),
     tab: 'explore', // explore | wishlists | crawl | passport
     mapOpen: false,
     mapTheme: 'default', // default | night
@@ -159,7 +212,8 @@
   };
 
   function getCountryConfig(code) {
-    return countries[code || state.country] || countries.sg;
+    const key = code || state.country;
+    return (key && Object.prototype.hasOwnProperty.call(countries, key) && countries[key]) || countries.sg;
   }
 
   function getCrawl() {
@@ -173,23 +227,39 @@
     state.crawls[state.country] = Array.isArray(next) ? next : [];
   }
 
+  function mergeSavedCrawls(savedCrawls, legacySgCrawl) {
+    if (savedCrawls && typeof savedCrawls === 'object' && !Array.isArray(savedCrawls)) {
+      Object.entries(savedCrawls).forEach(([code, list]) => {
+        if (code === '__proto__' || code === 'constructor' || code === 'prototype') return;
+        if (Array.isArray(list)) {
+          state.crawls[code] = list.filter(id => typeof id === 'string');
+        }
+      });
+      if (!Array.isArray(savedCrawls.sg) && Array.isArray(legacySgCrawl)) {
+        state.crawls.sg = legacySgCrawl.filter(id => typeof id === 'string');
+      }
+    } else if (Array.isArray(legacySgCrawl)) {
+      state.crawls.sg = legacySgCrawl.filter(id => typeof id === 'string');
+    }
+  }
+
   function loadState() {
     try {
       const savedCountry = localStorage.getItem(COUNTRY_STORAGE);
-      if (savedCountry && countries[savedCountry]) state.country = savedCountry;
+      if (savedCountry && COUNTRY_ORDER.includes(savedCountry)) {
+        state.country = savedCountry;
+      }
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p.records) state.records = p.records;
-        if (Array.isArray(p.customBars)) {
-          state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
-        }
-        if (p.crawls && typeof p.crawls === 'object') {
-          COUNTRY_ORDER.forEach(c => {
-            if (Array.isArray(p.crawls[c])) state.crawls[c] = p.crawls[c];
-          });
-        } else if (Array.isArray(p.crawl)) {
-          state.crawls.sg = p.crawl;
+        if (p && typeof p === 'object' && !Array.isArray(p)) {
+          if (p.records && typeof p.records === 'object' && !Array.isArray(p.records)) {
+            state.records = p.records;
+          }
+          if (Array.isArray(p.customBars)) {
+            state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
+          }
+          mergeSavedCrawls(p.crawls, p.crawl);
         }
       }
       const savedTheme = localStorage.getItem(MAP_THEME_STORAGE);
@@ -202,7 +272,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         records: state.records,
         customBars: state.customBars,
-        crawl: state.crawls.sg,
+        crawl: state.crawls.sg || [],
         crawls: state.crawls
       }));
       localStorage.setItem(COUNTRY_STORAGE, state.country);
@@ -239,7 +309,61 @@
   }
 
   function normalizeText(str) {
-    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/['’‘`]/g, '')
+      .replace(/[-–—]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function escapeRegExp(str) {
+    return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function hasWholePhrase(normHaystack, normNeedle) {
+    if (!normHaystack || !normNeedle) return false;
+    return new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(normNeedle)}(?:$|[^a-z0-9])`).test(normHaystack);
+  }
+
+  const WHOLE_3_TOKEN_RE = /^(?:gin|rum|rye|ipa|ale|tap|tea|dry|red|old|low|abv|g&t)$/;
+
+  function hasPhrasePrefix(normHaystack, normNeedle) {
+    if (!normHaystack || !normNeedle) return false;
+    const escStr = escapeRegExp(normNeedle);
+    const lastTok = normNeedle.split(/\s+/).pop() || '';
+    if (lastTok.length <= 2) {
+      return new RegExp(`(?:^|[^a-z0-9])${escStr}(?:$|[^a-z0-9])`).test(normHaystack);
+    }
+    if (WHOLE_3_TOKEN_RE.test(lastTok)) {
+      return new RegExp(`(?:^|[^a-z0-9])${escStr}s?(?:$|[^a-z0-9])`).test(normHaystack);
+    }
+    return new RegExp(`(?:^|[^a-z0-9])${escStr}`).test(normHaystack);
+  }
+
+  const SUBSTYLE_SYNONYM_MAP = {};
+  Object.entries(SUBSTYLE_SYNONYMS).forEach(([k, vals]) => {
+    const nk = normalizeText(k);
+    if (!SUBSTYLE_SYNONYM_MAP[nk]) SUBSTYLE_SYNONYM_MAP[nk] = [];
+    vals.forEach(v => {
+      const nv = normalizeText(v);
+      if (nv && !SUBSTYLE_SYNONYM_MAP[nk].includes(nv)) SUBSTYLE_SYNONYM_MAP[nk].push(nv);
+    });
+  });
+
+  function getSubstyleSynonyms(normQuery) {
+    if (SUBSTYLE_SYNONYM_MAP[normQuery]) return SUBSTYLE_SYNONYM_MAP[normQuery];
+    if (normQuery.length > 4 && normQuery.endsWith('s')) {
+      const singular = normQuery.slice(0, -1);
+      if (SUBSTYLE_SYNONYM_MAP[singular]) return SUBSTYLE_SYNONYM_MAP[singular];
+    }
+    if (normQuery.length > 5 && normQuery.endsWith('ies')) {
+      const yForm = normQuery.slice(0, -3) + 'y';
+      if (SUBSTYLE_SYNONYM_MAP[yForm]) return SUBSTYLE_SYNONYM_MAP[yForm];
+    }
+    return null;
   }
 
   function resolveAlcoholQuery(rawQuery) {
@@ -250,7 +374,7 @@
 
     // 1. Check if it's a broad canonical category trigger (e.g. "champagne", "whisky", "sake")
     for (const [catId, triggers] of Object.entries(BROAD_ALCOHOL_TRIGGERS)) {
-      if (triggers.includes(norm) || catId === norm) {
+      if (catId === norm || triggers.some(t => normalizeText(t) === norm)) {
         const cat = getCatalogItem(catId);
         return {
           raw: clean,
@@ -264,15 +388,54 @@
     }
 
     // 2. Check if it maps to a category alias as a specific sub-style (e.g. "grower champagne", "umeshu", "mezcal")
+    const normCandidates = [norm];
+    if (norm.length > 5 && norm.endsWith('ies')) normCandidates.push(norm.slice(0, -3) + 'y');
+    else if (norm.length > 4 && norm.endsWith('s')) normCandidates.push(norm.slice(0, -1));
+
     let matchedCat = null;
-    for (const cat of alcoholCatalog) {
-      if (cat.aliases.some(a => normalizeText(a) === norm || norm.includes(normalizeText(a)))) {
-        matchedCat = cat;
-        break;
+    // Pass 2a: exact normalized alias match (original query before singularized form)
+    for (const cand of normCandidates) {
+      for (const cat of alcoholCatalog) {
+        if (cat.aliases.some(a => normalizeText(a) === cand)) {
+          matchedCat = cat;
+          break;
+        }
+      }
+      if (matchedCat) break;
+    }
+
+    // Pass 2b: longest whole-phrase alias match
+    if (!matchedCat) {
+      let bestLen = 0;
+      for (const cand of normCandidates) {
+        for (const cat of alcoholCatalog) {
+          for (const a of cat.aliases) {
+            const na = normalizeText(a);
+            if (na && na.length > bestLen && hasWholePhrase(cand, na)) {
+              bestLen = na.length;
+              matchedCat = cat;
+            }
+          }
+        }
+        if (matchedCat) break;
       }
     }
 
-    const titleCase = clean.replace(/\b\w/g, ch => ch.toUpperCase());
+    // Pass 2c: longest >=4-char substring alias match
+    if (!matchedCat) {
+      let bestLen = 0;
+      for (const cat of alcoholCatalog) {
+        for (const a of cat.aliases) {
+          const na = normalizeText(a);
+          if (na.length >= 4 && na.length > bestLen && norm.includes(na)) {
+            bestLen = na.length;
+            matchedCat = cat;
+          }
+        }
+      }
+    }
+
+    const titleCase = clean.replace(/(^|[\s\-/&])\w/g, ch => ch.toUpperCase());
     return {
       raw: clean,
       norm,
@@ -286,11 +449,11 @@
   function textMatchesSubstyle(haystack, normQuery) {
     const h = normalizeText(haystack);
     if (!h) return false;
-    if (h.includes(normQuery)) return true;
-    const syns = SUBSTYLE_SYNONYMS[normQuery];
-    if (syns && syns.some(s => h.includes(normalizeText(s)))) return true;
+    if (hasPhrasePrefix(h, normQuery)) return true;
+    const syns = getSubstyleSynonyms(normQuery);
+    if (syns && syns.some(s => hasPhrasePrefix(h, s))) return true;
     const tokens = normQuery.split(/\s+/).filter(t => t.length >= 2);
-    if (tokens.length > 1 && tokens.every(t => h.includes(t))) return true;
+    if (tokens.length > 1 && tokens.some(t => t.length >= 3) && tokens.every(t => hasPhrasePrefix(h, t))) return true;
     return false;
   }
 
@@ -318,34 +481,38 @@
 
     // Sub-style / specific craving match
     for (const [k, note] of Object.entries(specs)) {
-      if (textMatchesSubstyle(`${k} ${note}`, parsed.norm)) {
+      const text = `${k} ${note}`;
+      if (textMatchesSubstyle(text, parsed.norm)) {
         const cat = getCatalogItem(k);
-        return { tier: 'specialty', catId: k, note, exactMention: true, emoji: (cat && cat.emoji) || parsed.emoji };
+        return { tier: 'specialty', catId: k, note, exactMention: hasPhrasePrefix(normalizeText(text), parsed.norm), emoji: (cat && cat.emoji) || parsed.emoji };
       }
     }
     for (const [k, note] of Object.entries(serves)) {
-      if (textMatchesSubstyle(`${k} ${note}`, parsed.norm)) {
+      const text = `${k} ${note}`;
+      if (textMatchesSubstyle(text, parsed.norm)) {
         const cat = getCatalogItem(k);
-        return { tier: 'serves', catId: k, note, exactMention: true, emoji: (cat && cat.emoji) || parsed.emoji };
+        return { tier: 'serves', catId: k, note, exactMention: hasPhrasePrefix(normalizeText(text), parsed.norm), emoji: (cat && cat.emoji) || parsed.emoji };
       }
     }
     // Check signature / summary / style for niche drink names (e.g. "Kaya Toast", "Sazerac", "Vesper", "Bellini")
-    if (textMatchesSubstyle(`${bar.signature} ${bar.summary} ${bar.style}`, parsed.norm)) {
-      return { tier: 'serves', catId: parsed.catId, note: bar.signature || bar.style, exactMention: true, emoji: parsed.emoji };
+    const fallbackText = `${bar.signature} ${bar.summary} ${bar.style}`;
+    if (textMatchesSubstyle(fallbackText, parsed.norm)) {
+      return { tier: 'serves', catId: parsed.catId, note: bar.signature || bar.style, exactMention: hasPhrasePrefix(normalizeText(fallbackText), parsed.norm), emoji: parsed.emoji };
     }
     return null;
   }
 
   function alcoholRelevanceScore(bar, match, parsedAlc) {
     const identity = normalizeText(`${bar.name} ${bar.style} ${bar.ribbon || ''}`);
+    const matchIdentityTerm = term => (term.length <= 3 ? hasWholePhrase(identity, term) : hasPhrasePrefix(identity, term));
     const qWords = parsedAlc.norm.split(/\s+/).filter(w => w.length >= 3);
-    const idMatchesQuery = identity.includes(parsedAlc.norm) || (qWords.length > 0 && qWords.every(w => identity.includes(w)));
+    const idMatchesQuery = matchIdentityTerm(parsedAlc.norm) || (qWords.length > 0 && qWords.every(matchIdentityTerm));
     const idMatchesCat = parsedAlc.catId ? (
       (parsedAlc.catId === 'champagne' && /champagne|spritz|wine|bubbles/.test(identity)) ||
-      (parsedAlc.catId === 'whisky' && /whisky|whiskey|single cask|malt|spirits/.test(identity)) ||
+      (parsedAlc.catId === 'whisky' && /whisky|whiskey|single cask|malt|highball|spirits/.test(identity)) ||
       (parsedAlc.catId === 'wine' && /wine|champagne/.test(identity)) ||
-      (parsedAlc.catId === 'gin' && /gin|martini/.test(identity)) ||
-      (parsedAlc.catId === 'sake' && /sake|shochu|umeshu|rice spirit|japanese/.test(identity)) ||
+      (parsedAlc.catId === 'gin' && /\bgins?\b|\bmartini/.test(identity)) ||
+      (parsedAlc.catId === 'sake' && /sake|nihonshu|shochu|awamori|umeshu|rice spirit|japanese/.test(identity)) ||
       (parsedAlc.catId === 'tequila' && /agave|tequila|mezcal/.test(identity)) ||
       (parsedAlc.catId === 'rum' && /rum|punch/.test(identity)) ||
       (parsedAlc.catId === 'amaro' && /spritz|italian|amaro/.test(identity)) ||
@@ -425,7 +592,7 @@
     return String(str || '').replace(/[,|]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
-  // City-aware Navigation & Map URLs: Amap (高德地图) for China, Google Maps for Singapore
+  // City-aware Navigation & Map URLs: Amap (高德地图) for China, Google Maps for Singapore, KL, Tokyo & Osaka
   function placeMapUrl(b) {
     if (usesAmap(b)) {
       const g = wgs84ToGcj02(b.lat, b.lng);
@@ -520,7 +687,8 @@
 
   function getFilteredBars(opts = {}) {
     const ignoreAlcohol = !!opts.ignoreAlcohol;
-    const q = state.filters.search.trim().toLowerCase();
+    const q = normalizeText(state.filters.search);
+    const qSyns = q ? getSubstyleSynonyms(q) : null;
     const parsedAlc = !ignoreAlcohol ? resolveAlcoholQuery(state.filters.alcohol) : null;
 
     const list = getAllBars().filter(b => {
@@ -531,7 +699,10 @@
       if (state.filters.status === 'unvisited' && r.visited) return false;
       if (state.filters.status === 'wishlist' && !r.wishlist) return false;
       if (parsedAlc && !matchBarAlcohol(b, parsedAlc)) return false;
-      if (q && !`${b.name} ${b.area} ${b.landmark} ${b.address} ${b.style} ${b.signature} ${b.summary} ${barAlcoholText(b)} ${r.drink} ${r.notes}`.toLowerCase().includes(q)) return false;
+      if (q) {
+        const hay = normalizeText(`${b.name} ${b.area} ${b.landmark} ${b.address} ${b.style} ${b.signature} ${b.summary} ${barAlcoholText(b)} ${r.drink} ${r.notes}`);
+        if (!hay.includes(q) && !(qSyns && qSyns.some(s => hasPhrasePrefix(hay, s)))) return false;
+      }
       return true;
     });
 
@@ -639,7 +810,7 @@
   }
 
   function selectCountry(code) {
-    if (!countries[code]) return;
+    if (!COUNTRY_ORDER.includes(code)) return;
     state.countryMenuOpen = null;
     if (code === state.country) {
       renderCountryPickers();
@@ -953,15 +1124,21 @@
       `).join('');
     }
 
-    const q = (crawlSearchEl ? crawlSearchEl.value : '').trim().toLowerCase();
-    const avail = all.filter(b => !crawlIds.includes(b.id) && (!q || `${b.name} ${b.area} ${b.style} ${barAlcoholText(b)}`.toLowerCase().includes(q))).slice(0, 12);
+    const q = normalizeText(crawlSearchEl ? crawlSearchEl.value : '');
+    const qSyns = q ? getSubstyleSynonyms(q) : null;
+    const avail = all.filter(b => {
+      if (crawlIds.includes(b.id)) return false;
+      if (!q) return true;
+      const hay = normalizeText(`${b.name} ${b.area} ${b.style} ${b.signature} ${barAlcoholText(b)}`);
+      return hay.includes(q) || !!(qSyns && qSyns.some(s => hasPhrasePrefix(hay, s)));
+    }).slice(0, 12);
     document.getElementById('crawlAddList').innerHTML = avail.map(b => `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;">
           <img src="${photoSrc(b)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
           <div style="min-width:0;">
             <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(b.name)}</div>
-            <div style="font-size:12.5px;color:var(--ink-secondary);">${esc(b.area)} ${b.asiaRank ? `· Asia #${b.asiaRank}` : (b.googleRating ? `· ${b.googleRating.toFixed(1)}★` : '')}</div>
+            <div style="font-size:12.5px;color:var(--ink-secondary);">${esc(b.area)} ${b.asiaRank ? `· Asia #${b.asiaRank}` : (b.worldRank ? `· World #${b.worldRank}` : (b.googleRating ? `· ${b.googleRating.toFixed(1)}★` : ''))}</div>
           </div>
         </div>
         <button data-add="${b.id}" class="mini-cta">+ Add</button>
@@ -1399,10 +1576,22 @@
 
     let laurelLeft, laurelLeftSub, laurelMid, laurelMidSub;
     if (isThe50) {
-      laurelLeft = bar.asiaRank ? `#${bar.asiaRank}` : '50';
-      laurelLeftSub = bar.asiaRank ? "Asia's Best" : 'Discovery';
-      laurelMid = bar.worldRank ? `#${bar.worldRank}` : (bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.6 ★');
-      laurelMidSub = bar.worldRank ? "World's Best" : 'Rating';
+      if (bar.asiaRank) {
+        laurelLeft = `#${bar.asiaRank}`;
+        laurelLeftSub = "Asia's Best";
+        laurelMid = bar.worldRank ? `#${bar.worldRank}` : (bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.6 ★');
+        laurelMidSub = bar.worldRank ? "World's Best" : 'Rating';
+      } else if (bar.worldRank) {
+        laurelLeft = `#${bar.worldRank}`;
+        laurelLeftSub = "World's Best";
+        laurelMid = bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.6 ★';
+        laurelMidSub = 'Rating';
+      } else {
+        laurelLeft = '50';
+        laurelLeftSub = 'Discovery';
+        laurelMid = bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.6 ★';
+        laurelMidSub = 'Rating';
+      }
     } else {
       laurelLeft = bar.googleRating ? `${bar.googleRating.toFixed(1)} ★` : '4.7 ★';
       laurelLeftSub = 'Rating';
@@ -1436,7 +1625,7 @@
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
             <div>
-              <div class="feature-title">${(res.note || '').toLowerCase().includes('walk-ins only') ? 'Walk-in only' : 'Reservations &amp; contact'}</div>
+              <div class="feature-title">${/walk-?ins?\s+only/i.test(res.note || '') ? 'Walk-in only' : 'Reservations &amp; contact'}</div>
               <div class="feature-desc">
                 ${esc(res.note || 'No online booking link listed.')} <button type="button" id="detReserveContactLink" class="detail-inline-link">View contact details</button>
               </div>
@@ -1625,7 +1814,7 @@
     });
   }
 
-  // ==================== FREE DUAL-CITY MAP (ONEMAP SG + OPENFREEMAP SHANGHAI) ====================
+  // ==================== FREE MULTI-CITY MAP (ONEMAP SG + OPENFREEMAP) ====================
   const ONEMAP_TILES = {
     default: 'https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png',
     night: 'https://www.onemap.gov.sg/maps/tiles/Night/{z}/{x}/{y}.png'
@@ -1886,14 +2075,15 @@
       const alcMatch = parsedAlc ? matchBarAlcohol(bar, parsedAlc) : null;
       const isAlcSpec = !!(alcMatch && alcMatch.tier === 'specialty');
 
+      const rankNum = bar.asiaRank || bar.worldRank;
       const ratingNum = bar.googleRating ? bar.googleRating.toFixed(1) : null;
       const label = isCrawlStop
         ? `${cIdx + 1} · ${bar.name.split(' ')[0]}`
-        : (bar.asiaRank ? `#${bar.asiaRank}` : (ratingNum ? (isAlcSpec && !showVisited ? ratingNum : `${ratingNum}★`) : (bar.avgDrink || bar.price)));
+        : (rankNum ? `#${rankNum}` : (ratingNum ? (isAlcSpec && !showVisited ? ratingNum : `${ratingNum}★`) : (bar.avgDrink || bar.price)));
 
       const icons = `${showVisited ? '<span class="m-check">✓</span>' : ''}${showWishlist ? '<span class="m-heart">♥</span>' : ''}${isAlcSpec && !showVisited ? '<span class="m-star">★</span>' : ''}`;
       const cls = `airbnb-marker ${isSel ? 'active' : ''} ${showVisited ? 'visited' : ''} ${showWishlist ? 'wishlist' : ''} ${isCrawlStop && !isSel ? 'crawl' : ''} ${isAlcSpec ? 'alcohol-spec' : ''}`;
-      const zIdx = isSel ? 1000 : (isCrawlStop ? 700 : (isAlcSpec ? 650 : (showVisited ? 550 : (showWishlist ? 500 : (bar.asiaRank ? 300 : 100)))));
+      const zIdx = isSel ? 1000 : (isCrawlStop ? 700 : (isAlcSpec ? 650 : (showVisited ? 550 : (showWishlist ? 500 : (rankNum ? 300 : 100)))));
 
       const icon = L.divIcon({
         className: 'leaflet-div-icon',
@@ -2434,19 +2624,14 @@
 
   document.getElementById('setExportKml').onclick = exportKML;
   document.getElementById('setDownloadCsv').onclick = exportCSV;
-  document.getElementById('setDownloadJson').onclick = () => { dl('sg50-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawls.sg, crawls: state.crawls }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
+  document.getElementById('setDownloadJson').onclick = () => { dl('sg50-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawls.sg || [], crawls: state.crawls }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
   document.getElementById('setRestoreJson').onclick = () => {
     try {
       const p = JSON.parse(document.getElementById('restoreJsonArea').value);
-      if (p.records) state.records = p.records;
+      if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('Invalid');
+      if (p.records && typeof p.records === 'object' && !Array.isArray(p.records)) state.records = p.records;
       if (Array.isArray(p.customBars)) state.customBars = p.customBars.map(b => ({ ...b, country: b.country || 'sg' }));
-      if (p.crawls && typeof p.crawls === 'object') {
-        COUNTRY_ORDER.forEach(c => {
-          if (Array.isArray(p.crawls[c])) state.crawls[c] = p.crawls[c];
-        });
-      } else if (Array.isArray(p.crawl)) {
-        state.crawls.sg = p.crawl;
-      }
+      mergeSavedCrawls(p.crawls, p.crawl);
       saveState(); document.getElementById('settingsBackdrop').classList.add('hidden'); renderAll(); showToast('Passport restored');
     } catch { showToast('Invalid JSON format'); }
   };

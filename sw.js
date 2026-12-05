@@ -1,10 +1,12 @@
-const CACHE_NAME = 'sg50-bars-v12';
+const CACHE_NAME = 'sg50-bars-v13';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './bars-data.js',
+  './bars-tokyo.js',
+  './bars-osaka.js',
   './app.js',
   './manifest.webmanifest',
   './assets/icons/apple-touch-icon.png',
