@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sg50-bars-v14';
+const CACHE_NAME = 'sg50-bars-v15';
 
 const CORE_ASSETS = [
   './',
@@ -12,7 +12,8 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png'
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {

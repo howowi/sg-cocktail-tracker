@@ -747,7 +747,7 @@
           <button class="card-heart" data-heart="${bar.id}" aria-label="${r.wishlist ? 'Remove from wishlists' : 'Save to wishlists'}">
             <svg width="24" height="24" viewBox="0 0 32 32" style="display:block;overflow:visible;">
               <path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05a6.98 6.98 0 0 0-9.9 0A6.98 6.98 0 0 0 2 11c0 7 7 12.27 14 17z"
-                fill="${r.wishlist ? '#FF385C' : 'rgba(0,0,0,0.48)'}" stroke="#ffffff" stroke-width="2.2"/>
+                fill="${r.wishlist ? '#6D1B2B' : 'rgba(0,0,0,0.48)'}" stroke="#ffffff" stroke-width="2.2"/>
             </svg>
           </button>
           ${r.visited ? `<span class="card-visited-pill">✓ Visited</span>` : ''}
@@ -871,9 +871,9 @@
     const crawl = getCrawl().filter(id => allCountryBars.some(b => b.id === id));
     const visitedCount = allCountryBars.filter(b => getRecord(b.id).visited).length;
 
-    document.title = `${cfg.brandText.toUpperCase()} — ${cfg.city} Cocktail & Bar Guide`;
+    document.title = `BarSeat by B.Seat — ${cfg.city} Bar Guide`;
     const brandEl = document.getElementById('brandText');
-    if (brandEl) brandEl.textContent = cfg.brandText;
+    if (brandEl) brandEl.textContent = 'BarSeat';
 
     document.getElementById('deskCrawlCount').textContent = crawl.length;
     document.getElementById('deskVisitedCount').textContent = visitedCount;
@@ -1664,7 +1664,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <button id="detHeart" class="hero-circle" aria-label="Save">
-              <svg width="19" height="19" viewBox="0 0 32 32"><path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05a6.98 6.98 0 0 0-9.9 0A6.98 6.98 0 0 0 2 11c0 7 7 12.27 14 17z" fill="${r.wishlist ? '#FF385C' : 'none'}" stroke="${r.wishlist ? '#FF385C' : '#222'}" stroke-width="2.4"/></svg>
+              <svg width="19" height="19" viewBox="0 0 32 32"><path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05a6.98 6.98 0 0 0-9.9 0A6.98 6.98 0 0 0 2 11c0 7 7 12.27 14 17z" fill="${r.wishlist ? '#6D1B2B' : 'none'}" stroke="${r.wishlist ? '#6D1B2B' : '#231619'}" stroke-width="2.4"/></svg>
             </button>
           </div>
         </div>
@@ -2065,7 +2065,7 @@
     // Draw bar crawl route polyline only when Crawl route toggle is ON
     if (state.mapLayers.showCrawl && crawlBars.length >= 2) {
       state.leaflet.routeLine = L.polyline(crawlBars.map(b => [b.lat, b.lng]), {
-        color: '#FF385C', weight: 3.5, dashArray: '6 6', opacity: 0.88
+        color: '#6D1B2B', weight: 3.5, dashArray: '6 6', opacity: 0.90
       }).addTo(map);
     }
 
@@ -2321,7 +2321,7 @@
       return `<Placemark><name>${xmlEsc(b.name)}</name><description>${xmlEsc(desc)}</description><Point><coordinates>${b.lng},${b.lat},0</coordinates></Point></Placemark>`;
     }).join('')}</Folder>`).join('');
     const slug = cfg.city.toLowerCase().replace(/\s+/g, '-');
-    dl(`${slug}-bars-guide.kml`, `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xmlEsc(cfg.brandText.toUpperCase())} — ${xmlEsc(cfg.city)} Cocktail &amp; Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
+    dl(`${slug}-bars-guide.kml`, `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>BarSeat by B.Seat — ${xmlEsc(cfg.city)} Bar Guide (${bars.length} Bars)</name>${folders}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
     showToast(usesAmap() ? `Downloaded ${cfg.city} KML file` : `Downloaded ${cfg.city} KML for Google My Maps`);
   }
 
@@ -2644,7 +2644,7 @@
 
   document.getElementById('setExportKml').onclick = exportKML;
   document.getElementById('setDownloadCsv').onclick = exportCSV;
-  document.getElementById('setDownloadJson').onclick = () => { dl('sg50-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawls.sg || [], crawls: state.crawls }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
+  document.getElementById('setDownloadJson').onclick = () => { dl('barseat-passport-backup.json', JSON.stringify({ records: state.records, customBars: state.customBars, crawl: state.crawls.sg || [], crawls: state.crawls }, null, 2), 'application/json'); showToast('Downloaded JSON backup'); };
   document.getElementById('setRestoreJson').onclick = () => {
     try {
       const p = JSON.parse(document.getElementById('restoreJsonArea').value);
