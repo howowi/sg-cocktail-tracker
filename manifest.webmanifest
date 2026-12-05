@@ -1,7 +1,7 @@
 {
   "name": "BarSeat by B.Seat",
   "short_name": "BarSeat",
-  "description": "BarSeat by B.Seat — Explore 333 top Singapore, Kuala Lumpur, Shanghai, Tokyo, Osaka, and Hong Kong cocktail, champagne, wine, whisky, and sake bars with Alcohol Search, OneMap, OpenFreeMap, and bar crawls.",
+  "description": "BarSeat by B.Seat — Explore 383 top Singapore, Kuala Lumpur, Bangkok, Hong Kong, Shanghai, Tokyo, and Osaka cocktail, champagne, wine, whisky, and sake bars with Alcohol Search, OneMap, OpenFreeMap, and bar crawls.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

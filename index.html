@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>BarSeat by B.Seat — Singapore, KL, Shanghai, Tokyo, Osaka &amp; Hong Kong Bar Guide</title>
-  <meta name="description" content="BarSeat by B.Seat — Explore and track 333 top bars across Singapore (79), Kuala Lumpur (44), Shanghai (41), Tokyo (68), Osaka (50), and Hong Kong (51) from the50.com and 4.6★+ favorites with Alcohol Search, Reservations, OneMap &amp; OpenFreeMap." />
+  <title>BarSeat by B.Seat — Singapore, KL, Bangkok, Hong Kong, Shanghai, Tokyo &amp; Osaka Bar Guide</title>
+  <meta name="description" content="BarSeat by B.Seat — Explore and track 383 top bars across Singapore (79), Kuala Lumpur (44), Bangkok (50), Hong Kong (51), Shanghai (41), Tokyo (68), and Osaka (50) from the50.com and 4.6★+ favorites with Alcohol Search, Reservations, OneMap &amp; OpenFreeMap." />
 
   <!-- iPhone / iOS PWA Support -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet + OneMap Singapore (SLA) & OpenFreeMap/MapLibre for KL, Shanghai, Tokyo, Osaka & Hong Kong (100% free, zero API key!) -->
+  <!-- Leaflet + OneMap Singapore (SLA) & OpenFreeMap/MapLibre for KL, Bangkok, Hong Kong, Shanghai, Tokyo & Osaka (100% free, zero API key!) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
   <link rel="stylesheet" href="./styles.css" />
@@ -64,11 +64,11 @@
         <button data-tab="crawl" class="nav-ghost">Crawl <span id="deskCrawlCount" class="nav-pill-count">4</span></button>
         <button data-tab="passport" class="nav-ghost">Passport <span id="deskVisitedCount" class="nav-pill-count">0</span></button>
         <div class="country-picker-wrap">
-          <button id="btnDesktopCountry" class="country-flag-btn desktop" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country (Singapore)" title="Switch country / city">
+          <button id="btnDesktopCountry" class="country-flag-btn desktop" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose destination (Singapore)" title="Switch destination">
             <span id="desktopCountryFlag" class="country-flag-circle"></span>
+            <span id="desktopCountryLabel" class="country-btn-label">Singapore</span>
             <svg class="country-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
           </button>
-          <div id="desktopCountryMenu" class="country-dropdown hidden" role="listbox" aria-label="Choose country"></div>
         </div>
       </nav>
     </div>
@@ -87,11 +87,11 @@
         <span id="mobileAlcoholLabel">Alcohol</span>
       </button>
       <div class="country-picker-wrap">
-        <button id="btnMobileCountry" class="country-flag-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country (Singapore)">
+        <button id="btnMobileCountry" class="country-flag-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose destination (Singapore)">
           <span id="mobileCountryFlag" class="country-flag-circle"></span>
+          <span id="mobileCountryCode" class="country-btn-code">SG</span>
           <svg class="country-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
         </button>
-        <div id="mobileCountryMenu" class="country-dropdown hidden" role="listbox" aria-label="Choose country"></div>
       </div>
     </div>
 
@@ -422,6 +422,25 @@
     </div>
   </div>
 
+  <!-- ==================== DESTINATION PICKER MODAL SHEET ==================== -->
+  <div id="countrySheetBackdrop" class="sheet-backdrop hidden">
+    <div class="sheet-modal destination-sheet-modal" role="dialog" aria-modal="true" aria-label="Choose Destination">
+      <div class="sheet-head">
+        <button id="closeCountrySheet" type="button" style="border:none;background:none;font-size:18px;cursor:pointer;padding:4px;" aria-label="Close">✕</button>
+        <span>Choose Destination</span>
+        <span id="destTotalPill" class="dest-total-pill">7 cities</span>
+      </div>
+      <div class="sheet-body destination-sheet-body">
+        <div class="alcohol-search-box dest-search-box">
+          <svg class="alcohol-search-ico" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
+          <input id="countrySearchInput" class="alcohol-search-input" type="search" autocomplete="off" placeholder="Search city, country or area (e.g. Bangkok, Japan, Silom)..." />
+          <button id="btnCountrySearchClear" class="alcohol-input-clear hidden" type="button" aria-label="Clear search">✕</button>
+        </div>
+        <div id="countryPickerGrid" class="dest-picker-sections"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -431,6 +450,7 @@
   <script src="./bars-tokyo.js"></script>
   <script src="./bars-osaka.js"></script>
   <script src="./bars-hongkong.js"></script>
+  <script src="./bars-bangkok.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

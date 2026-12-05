@@ -14,9 +14,34 @@
   const STORAGE_KEY = 'sg50_airbnb_pwa_v1';
   const MAP_THEME_STORAGE = 'sg50_map_theme';
   const COUNTRY_STORAGE = 'sg50_country_v1';
-  const COUNTRY_ORDER = ['sg', 'my', 'sh', 'tyo', 'osa', 'hk'].filter(
+  const COUNTRY_ORDER = ['sg', 'my', 'bkk', 'hk', 'sh', 'tyo', 'osa'].filter(
     code => Object.prototype.hasOwnProperty.call(countries, code) && countries[code]
   );
+
+  const COUNTRY_REGIONS = [
+    { id: 'sea', label: 'Southeast Asia', codes: ['sg', 'my', 'bkk'] },
+    { id: 'ea', label: 'East Asia', codes: ['hk', 'sh', 'tyo', 'osa'] }
+  ];
+
+  const COUNTRY_SHORT_CODES = {
+    sg: 'SG',
+    my: 'KL',
+    bkk: 'BKK',
+    hk: 'HK',
+    sh: 'SH',
+    tyo: 'TYO',
+    osa: 'OSA'
+  };
+
+  const COUNTRY_META = {
+    sg: { countryName: 'Singapore', keywords: 'singapore sg central tanjong pagar amoy duxton orchard' },
+    my: { countryName: 'Malaysia', keywords: 'kuala lumpur kl malaysia petaling klcc bukit bintang bangsar' },
+    bkk: { countryName: 'Thailand', keywords: 'bangkok bkk thailand silom sathorn chinatown langsuan thonglor sukhumvit asok' },
+    hk: { countryName: 'Hong Kong', keywords: 'hong kong hk central soho wan chai tsim sha tsui kowloon' },
+    sh: { countryName: 'China', keywords: 'shanghai sh china french concession jingan bund xintiandi' },
+    tyo: { countryName: 'Japan', keywords: 'tokyo tyo japan ginza shinjuku shibuya roppongi ebisu' },
+    osa: { countryName: 'Japan', keywords: 'osaka osa japan kitashinchi umeda shinsaibashi namba dotonbori' }
+  };
 
   const JAPAN_FLAG_SVG = `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="32" height="32" fill="#FFFFFF"/>
@@ -51,6 +76,12 @@
       <circle cx="9.2" cy="10.5" r="3.85" fill="#FFCC00"/>
       <circle cx="10.5" cy="10.5" r="3.15" fill="#010066"/>
       <polygon fill="#FFCC00" points="13.7,7.8 14.0,9.3 14.9,8.0 14.5,9.5 15.9,8.8 14.8,10.0 16.4,9.9 14.9,10.5 16.4,11.1 14.8,11.0 15.9,12.2 14.5,11.5 14.9,13.0 14.0,11.7 13.7,13.2 13.4,11.7 12.5,13.0 12.9,11.5 11.5,12.2 12.6,11.0 11.0,11.1 12.4,10.5 11.0,9.9 12.6,10.0 11.5,8.8 12.9,9.5 12.5,8.0 13.4,9.3"/>
+    </svg>`,
+    bkk: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" fill="#F4F5F8"/>
+      <rect y="0" width="32" height="5.33" fill="#A51931"/>
+      <rect y="10.67" width="32" height="10.66" fill="#2D2A4A"/>
+      <rect y="26.67" width="32" height="5.33" fill="#A51931"/>
     </svg>`,
     sh: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="32" height="32" fill="#DE2910"/>
@@ -177,12 +208,28 @@
     'cantonese spirits': ['cantonese', 'yuk bing siu', 'mui kwai lo', 'shaoxing', 'baijiu'],
     'fernet hunter': ['fernet hunter', 'fernet', 'amaro'],
     'calvados': ['calvados', 'eau-de-vie', 'fruit brandy', 'pommeau'],
-    'eau-de-vie': ['eau-de-vie', 'calvados', 'fruit brandy', 'grappa']
+    'eau-de-vie': ['eau-de-vie', 'calvados', 'fruit brandy', 'grappa'],
+    'mekhong': ['mekhong', 'thai spirit', 'thai rum', 'sangsom'],
+    'sangsom': ['sangsom', 'thai rum', 'mekhong'],
+    'phraya': ['phraya', 'thai rum', 'thai gold rum'],
+    'chalong bay': ['chalong bay', 'thai cane rum', 'sugarcane rum', 'thai rum'],
+    'thai rum': ['thai rum', 'chalong bay', 'phraya', 'mekhong', 'sangsom', 'sugarcane rum'],
+    'thai gin': ['thai gin', 'saneha', 'iron balls', 'pokun', 'thai botanical'],
+    'saneha': ['saneha', 'thai gin'],
+    'iron balls': ['iron balls', 'thai gin'],
+    'prakaan': ['prakaan', 'thai single malt', 'thai whisky'],
+    'thai whisky': ['thai whisky', 'prakaan', 'thai single malt', 'mekhong'],
+    'ya dong': ['ya dong', 'yadong', 'thai herbal', 'herbal spirit', 'sato'],
+    'yadong': ['ya dong', 'yadong', 'thai herbal', 'herbal spirit'],
+    'pandan': ['pandan', 'thai tea', 'lemongrass'],
+    'lemongrass': ['lemongrass', 'kaffir lime', 'galangal', 'thai basil'],
+    'thai honey': ['wild thai honey', 'thai honey', 'beeswax']
   };
 
   const DEFAULT_CRAWL_FALLBACKS = {
     sg: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
     my: ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'],
+    bkk: ['bkk-opium', 'bkk-god', 'bkk-asia-today', 'bkk-tep-bar'],
     sh: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'],
     hk: ['hk-bar-leone', 'hk-coa', 'hk-penicillin', 'hk-the-old-man']
   };
@@ -201,7 +248,8 @@
 
   const state = {
     country: 'sg', // default to Singapore
-    countryMenuOpen: null, // 'desktop' | 'mobile' | null
+    countryMenuOpen: false, // Destination Picker modal open state
+    countrySearch: '',
     records: {},
     customBars: [],
     crawls: buildDefaultCrawls(),
@@ -767,71 +815,154 @@
     `;
   }
 
-  // ==================== COUNTRY SWITCHER (TOP-RIGHT FLAG DROPDOWN) ====================
+  // ==================== DESTINATION PICKER SHEET (REGION-GROUPED + SEARCH) ====================
+  function renderCountryPickerGrid() {
+    const gridEl = document.getElementById('countryPickerGrid');
+    if (!gridEl) return;
+    const q = (state.countrySearch || '').trim().toLowerCase();
+    const clearBtn = document.getElementById('btnCountrySearchClear');
+    if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+    const totalBars = COUNTRY_ORDER.reduce((sum, code) => sum + getAllBars(code).length, 0);
+    const totalPill = document.getElementById('destTotalPill');
+    if (totalPill) totalPill.textContent = `${totalBars} bars · ${COUNTRY_ORDER.length} cities`;
+
+    const matchesQuery = code => {
+      if (!q) return true;
+      const c = countries[code];
+      const meta = COUNTRY_META[code] || {};
+      const hay = [
+        c.name,
+        c.shortLabel,
+        c.dropdownTitle,
+        c.dropdownSub,
+        meta.countryName || '',
+        meta.keywords || '',
+        ...(c.areas || [])
+      ].join(' ').toLowerCase();
+      return q.split(/\s+/).every(tok => hay.includes(tok));
+    };
+
+    const groupedCodes = new Set();
+    const sections = COUNTRY_REGIONS.map(reg => {
+      const codes = reg.codes.filter(code => COUNTRY_ORDER.includes(code) && matchesQuery(code));
+      codes.forEach(c => groupedCodes.add(c));
+      return { label: reg.label, codes };
+    }).filter(s => s.codes.length > 0);
+
+    const extraCodes = COUNTRY_ORDER.filter(code => !groupedCodes.has(code) && matchesQuery(code));
+    if (extraCodes.length) {
+      sections.push({ label: 'More Destinations', codes: extraCodes });
+    }
+
+    if (!sections.length) {
+      gridEl.innerHTML = `<div class="dest-empty">No destinations match "<strong>${esc(state.countrySearch)}</strong>". Try Singapore, Bangkok, Japan, or Hong Kong.</div>`;
+      return;
+    }
+
+    gridEl.innerHTML = sections.map(sec => {
+      const regionBars = sec.codes.reduce((sum, code) => sum + getAllBars(code).length, 0);
+      return `
+        <div class="dest-region-group">
+          <div class="dest-region-head">
+            <span class="dest-region-title">${esc(sec.label)}</span>
+            <span class="dest-region-count">${sec.codes.length} ${sec.codes.length === 1 ? 'city' : 'cities'} · ${regionBars} bars</span>
+          </div>
+          <div class="dest-card-grid" role="listbox" aria-label="${esc(sec.label)}">
+            ${sec.codes.map(code => {
+              const c = countries[code];
+              const meta = COUNTRY_META[code] || {};
+              const count = getAllBars(code).length;
+              const active = code === state.country;
+              const subLine = meta.countryName && meta.countryName.toLowerCase() !== (c.name || '').toLowerCase()
+                ? `${meta.countryName} · ${count} bars`
+                : `${count} bars`;
+              return `
+                <button type="button" class="dest-card ${active ? 'active' : ''}" role="option" aria-selected="${active}" data-country-pick="${code}">
+                  <span class="dest-card-flag">${COUNTRY_FLAGS[code] || ''}</span>
+                  <span class="dest-card-body">
+                    <div class="dest-card-name">${esc(c.name)}</div>
+                    <div class="dest-card-meta">${esc(subLine)}</div>
+                    <div class="dest-card-areas">${esc(c.dropdownSub)}</div>
+                  </span>
+                  ${active ? '<span class="dest-card-check" aria-hidden="true">✓</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   function renderCountryPickers() {
     const cfg = getCountryConfig();
     const flagSvg = COUNTRY_FLAGS[state.country] || COUNTRY_FLAGS.sg;
+    const shortCode = COUNTRY_SHORT_CODES[state.country] || state.country.toUpperCase();
     const deskFlag = document.getElementById('desktopCountryFlag');
     const mobFlag = document.getElementById('mobileCountryFlag');
+    const deskLabel = document.getElementById('desktopCountryLabel');
+    const mobCode = document.getElementById('mobileCountryCode');
     const deskBtn = document.getElementById('btnDesktopCountry');
     const mobBtn = document.getElementById('btnMobileCountry');
-    const deskMenu = document.getElementById('desktopCountryMenu');
-    const mobMenu = document.getElementById('mobileCountryMenu');
+    const sheetBackdrop = document.getElementById('countrySheetBackdrop');
 
     if (deskFlag) deskFlag.innerHTML = flagSvg;
     if (mobFlag) mobFlag.innerHTML = flagSvg;
+    if (deskLabel) deskLabel.textContent = cfg.name || cfg.shortLabel;
+    if (mobCode) mobCode.textContent = shortCode;
     if (deskBtn) {
-      deskBtn.setAttribute('aria-label', `Switch country (${cfg.dropdownTitle})`);
-      deskBtn.setAttribute('aria-expanded', String(state.countryMenuOpen === 'desktop'));
+      deskBtn.setAttribute('aria-label', `Switch destination (${cfg.dropdownTitle})`);
+      deskBtn.setAttribute('aria-expanded', String(Boolean(state.countryMenuOpen)));
     }
     if (mobBtn) {
-      mobBtn.setAttribute('aria-label', `Switch country (${cfg.dropdownTitle})`);
-      mobBtn.setAttribute('aria-expanded', String(state.countryMenuOpen === 'mobile'));
+      mobBtn.setAttribute('aria-label', `Switch destination (${cfg.dropdownTitle})`);
+      mobBtn.setAttribute('aria-expanded', String(Boolean(state.countryMenuOpen)));
     }
 
-    const menuHtml = `
-      <div class="country-dd-kicker">Destination</div>
-      ${COUNTRY_ORDER.map(code => {
-        const c = countries[code];
-        const count = getAllBars(code).length;
-        const active = code === state.country;
-        return `
-          <button type="button" class="country-opt ${active ? 'active' : ''}" role="option" aria-selected="${active}" data-country-pick="${code}">
-            <span class="country-opt-flag">${COUNTRY_FLAGS[code] || ''}</span>
-            <span class="country-opt-body">
-              <div class="country-opt-name">${esc(c.dropdownTitle)}</div>
-              <div class="country-opt-sub">${esc(c.dropdownSub)} · ${count} bars</div>
-            </span>
-            ${active ? '<span class="country-opt-check" aria-hidden="true">✓</span>' : ''}
-          </button>
-        `;
-      }).join('')}
-    `;
-
-    if (deskMenu) {
-      deskMenu.innerHTML = menuHtml;
-      deskMenu.classList.toggle('hidden', state.countryMenuOpen !== 'desktop');
+    if (sheetBackdrop) {
+      sheetBackdrop.classList.toggle('hidden', !state.countryMenuOpen);
     }
-    if (mobMenu) {
-      mobMenu.innerHTML = menuHtml;
-      mobMenu.classList.toggle('hidden', state.countryMenuOpen !== 'mobile');
+    if (state.countryMenuOpen) {
+      renderCountryPickerGrid();
+    }
+  }
+
+  function openCountryMenu() {
+    state.countryMenuOpen = true;
+    state.countrySearch = '';
+    const input = document.getElementById('countrySearchInput');
+    if (input) input.value = '';
+    renderCountryPickers();
+    // Auto-focus search only on desktop viewports so iOS doesn't force the virtual keyboard open
+    if (input && window.innerWidth >= 768) {
+      setTimeout(() => input.focus(), 60);
     }
   }
 
   function closeCountryMenu() {
     if (!state.countryMenuOpen) return;
-    state.countryMenuOpen = null;
+    state.countryMenuOpen = false;
+    state.countrySearch = '';
+    const input = document.getElementById('countrySearchInput');
+    if (input) input.value = '';
     renderCountryPickers();
   }
 
-  function toggleCountryMenu(which) {
-    state.countryMenuOpen = state.countryMenuOpen === which ? null : which;
-    renderCountryPickers();
+  function toggleCountryMenu() {
+    if (state.countryMenuOpen) {
+      closeCountryMenu();
+    } else {
+      openCountryMenu();
+    }
   }
 
   function selectCountry(code) {
     if (!COUNTRY_ORDER.includes(code)) return;
-    state.countryMenuOpen = null;
+    state.countryMenuOpen = false;
+    state.countrySearch = '';
+    const input = document.getElementById('countrySearchInput');
+    if (input) input.value = '';
     if (code === state.country) {
       renderCountryPickers();
       return;
@@ -2373,29 +2504,49 @@
     }, 150);
   });
 
-  // Top-right Country Flag Dropdown Pickers (Desktop & Mobile)
+  // Top-right Destination Picker Triggers & Modal Sheet (Desktop & Mobile)
   const btnDeskCountry = document.getElementById('btnDesktopCountry');
   const btnMobCountry = document.getElementById('btnMobileCountry');
   if (btnDeskCountry) {
-    btnDeskCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu('desktop'); };
+    btnDeskCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu(); };
   }
   if (btnMobCountry) {
-    btnMobCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu('mobile'); };
+    btnMobCountry.onclick = e => { e.stopPropagation(); toggleCountryMenu(); };
   }
-  ['desktopCountryMenu', 'mobileCountryMenu'].forEach(id => {
-    const menuEl = document.getElementById(id);
-    if (!menuEl) return;
-    menuEl.addEventListener('click', e => {
-      e.stopPropagation();
+  const countrySheetBackdrop = document.getElementById('countrySheetBackdrop');
+  const closeCountrySheetBtn = document.getElementById('closeCountrySheet');
+  const countrySearchInput = document.getElementById('countrySearchInput');
+  const btnCountrySearchClear = document.getElementById('btnCountrySearchClear');
+  const countryPickerGrid = document.getElementById('countryPickerGrid');
+
+  if (closeCountrySheetBtn) closeCountrySheetBtn.onclick = closeCountryMenu;
+  if (countrySheetBackdrop) {
+    countrySheetBackdrop.addEventListener('click', e => {
+      if (e.target.id === 'countrySheetBackdrop') closeCountryMenu();
+    });
+  }
+  if (countrySearchInput) {
+    countrySearchInput.oninput = e => {
+      state.countrySearch = e.target.value;
+      renderCountryPickerGrid();
+    };
+  }
+  if (btnCountrySearchClear) {
+    btnCountrySearchClear.onclick = () => {
+      state.countrySearch = '';
+      if (countrySearchInput) {
+        countrySearchInput.value = '';
+        countrySearchInput.focus();
+      }
+      renderCountryPickerGrid();
+    };
+  }
+  if (countryPickerGrid) {
+    countryPickerGrid.addEventListener('click', e => {
       const opt = e.target.closest('[data-country-pick]');
       if (opt) selectCountry(opt.dataset.countryPick);
     });
-  });
-  document.addEventListener('click', e => {
-    if (state.countryMenuOpen && !e.target.closest('.country-picker-wrap')) {
-      closeCountryMenu();
-    }
-  });
+  }
 
   document.getElementById('brandHome').onclick = () => { state.tab = 'explore'; state.mapOpen = false; closeCountryMenu(); resetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 

@@ -2393,7 +2393,7 @@ a { color: inherit; text-decoration: none; }
   background: #dcfce7;
 }
 
-/* ==================== TOP-RIGHT COUNTRY FLAG DROPDOWN PICKER ==================== */
+/* ==================== DESTINATION PICKER TRIGGER & RESPONSIVE SHEET ==================== */
 .country-picker-wrap {
   position: relative;
   flex-shrink: 0;
@@ -2401,7 +2401,7 @@ a { color: inherit; text-decoration: none; }
 
 .country-flag-btn {
   height: 44px;
-  padding: 0 8px 0 6px;
+  padding: 0 9px 0 6px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
@@ -2409,22 +2409,38 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
-  color: var(--ink-secondary);
+  color: var(--ink);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 
 .country-flag-btn.desktop {
   height: 40px;
-  padding: 0 10px 0 7px;
+  padding: 0 11px 0 7px;
   margin-left: 6px;
+  gap: 7px;
+}
+
+.country-btn-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.country-btn-code {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .country-flag-btn:hover {
-  border-color: var(--ink);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
-  color: var(--ink);
+  border-color: var(--rausch);
+  box-shadow: 0 3px 10px rgba(55, 14, 21, 0.12);
 }
 
 .country-flag-btn:active {
@@ -2432,15 +2448,15 @@ a { color: inherit; text-decoration: none; }
 }
 
 .country-flag-btn[aria-expanded="true"] {
-  border-color: var(--ink);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-  color: var(--ink);
+  border-color: var(--rausch);
+  background: var(--champagne-soft);
+  box-shadow: 0 3px 12px rgba(55, 14, 21, 0.14);
 }
 
 .country-flag-circle {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   overflow: hidden;
   display: inline-flex;
@@ -2451,7 +2467,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .country-flag-circle::after,
-.country-opt-flag::after {
+.dest-card-flag::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -2460,12 +2476,8 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
-.country-flag-btn.desktop .country-flag-circle {
-  width: 22px;
-  height: 22px;
-}
-
-.country-flag-circle svg {
+.country-flag-circle svg,
+.dest-card-flag svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -2473,110 +2485,172 @@ a { color: inherit; text-decoration: none; }
 
 .country-caret {
   flex-shrink: 0;
+  color: var(--ink-secondary);
   transition: transform 0.18s ease;
 }
 
 .country-flag-btn[aria-expanded="true"] .country-caret {
   transform: rotate(180deg);
+  color: var(--rausch);
 }
 
-.country-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 244px;
-  max-width: calc(100vw - 28px);
-  max-height: calc(100vh - 96px);
-  max-height: calc(100dvh - 96px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 8px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
-  z-index: 120;
+/* Destination Picker Sheet Modal */
+.destination-sheet-modal {
+  max-width: 560px;
+}
+
+.dest-total-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rausch);
+  background: var(--champagne-soft);
+  border: 1px solid rgba(227, 190, 173, 0.65);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.destination-sheet-body {
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.dest-search-box {
+  margin-bottom: 2px;
+}
+
+.dest-picker-sections {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  animation: countryDropIn 0.15s ease-out;
+  gap: 18px;
 }
 
-@keyframes countryDropIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.dest-region-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-.country-dd-kicker {
-  flex-shrink: 0;
-  padding: 6px 10px 4px;
-  font-size: 11px;
-  font-weight: 700;
+.dest-region-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.dest-region-title {
+  font-size: 11.5px;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-tertiary);
 }
 
-.country-opt {
-  width: 100%;
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  border-radius: 12px;
-  padding: 10px 10px;
+.dest-region-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+}
+
+.dest-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dest-card {
+  position: relative;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 12px 12px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   text-align: left;
   cursor: pointer;
-  transition: background 0.14s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
-.country-opt:hover {
-  background: var(--surface-subtle);
+.dest-card:hover {
+  border-color: var(--rausch);
+  box-shadow: 0 4px 14px rgba(55, 14, 21, 0.09);
+  transform: translateY(-1px);
 }
 
-.country-opt.active {
+.dest-card:active {
+  transform: scale(0.98);
+}
+
+.dest-card.active {
+  border-color: var(--rausch);
   background: var(--champagne-soft);
+  box-shadow: 0 2px 10px rgba(109, 27, 43, 0.12);
 }
 
-.country-opt-flag {
+.dest-card-flag {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   overflow: hidden;
   flex-shrink: 0;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-.country-opt-flag svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.country-opt-body {
+.dest-card-body {
   min-width: 0;
   flex: 1;
 }
 
-.country-opt-name {
+.dest-card-name {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink);
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.country-opt-sub {
-  font-size: 12px;
+.dest-card-meta {
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--ink-secondary);
   margin-top: 2px;
   line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.country-opt-check {
+.dest-card-areas {
+  display: none;
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  margin-top: 2px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 540px) {
+  .dest-card {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .dest-card-flag {
+    width: 32px;
+    height: 32px;
+  }
+  .dest-card-areas {
+    display: block;
+  }
+}
+
+.dest-card-check {
   width: 20px;
   height: 20px;
   border-radius: 999px;
@@ -2587,6 +2661,15 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   place-items: center;
   flex-shrink: 0;
+}
+
+.dest-empty {
+  text-align: center;
+  padding: 28px 16px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
 }
 
 /* ==================== OPENFREEMAP / MAPLIBRE & OSM FALLBACK ==================== */
