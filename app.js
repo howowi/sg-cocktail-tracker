@@ -14,7 +14,7 @@
   const STORAGE_KEY = 'sg50_airbnb_pwa_v1';
   const MAP_THEME_STORAGE = 'sg50_map_theme';
   const COUNTRY_STORAGE = 'sg50_country_v1';
-  const COUNTRY_ORDER = ['sg', 'my', 'sh', 'tyo', 'osa'].filter(
+  const COUNTRY_ORDER = ['sg', 'my', 'sh', 'tyo', 'osa', 'hk'].filter(
     code => Object.prototype.hasOwnProperty.call(countries, code) && countries[code]
   );
 
@@ -63,7 +63,17 @@
       </g>
     </svg>`,
     tyo: JAPAN_FLAG_SVG,
-    osa: JAPAN_FLAG_SVG
+    osa: JAPAN_FLAG_SVG,
+    hk: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" fill="#DE2910"/>
+      <g transform="translate(16 16)">
+        <g transform="rotate(0)"><path d="M0 0 C-2.4 -3.2 -2.6 -7.6 0 -9.6 C2.7 -8.0 3.3 -4.6 1.5 -1.4 Z" fill="#FFFFFF"/><circle cx="0.3" cy="-5.2" r="0.85" fill="#DE2910"/></g>
+        <g transform="rotate(72)"><path d="M0 0 C-2.4 -3.2 -2.6 -7.6 0 -9.6 C2.7 -8.0 3.3 -4.6 1.5 -1.4 Z" fill="#FFFFFF"/><circle cx="0.3" cy="-5.2" r="0.85" fill="#DE2910"/></g>
+        <g transform="rotate(144)"><path d="M0 0 C-2.4 -3.2 -2.6 -7.6 0 -9.6 C2.7 -8.0 3.3 -4.6 1.5 -1.4 Z" fill="#FFFFFF"/><circle cx="0.3" cy="-5.2" r="0.85" fill="#DE2910"/></g>
+        <g transform="rotate(216)"><path d="M0 0 C-2.4 -3.2 -2.6 -7.6 0 -9.6 C2.7 -8.0 3.3 -4.6 1.5 -1.4 Z" fill="#FFFFFF"/><circle cx="0.3" cy="-5.2" r="0.85" fill="#DE2910"/></g>
+        <g transform="rotate(288)"><path d="M0 0 C-2.4 -3.2 -2.6 -7.6 0 -9.6 C2.7 -8.0 3.3 -4.6 1.5 -1.4 Z" fill="#FFFFFF"/><circle cx="0.3" cy="-5.2" r="0.85" fill="#DE2910"/></g>
+      </g>
+    </svg>`
   };
 
   // Register Service Worker for offline iPhone PWA installability
@@ -158,13 +168,23 @@
     'negroni': ['negroni', 'campari', 'aperitivo'],
     'margarita': ['margarita', 'agave', 'tequila'],
     'craft beer': ['craft beer', 'ipa', 'draft', 'lager', 'guinness', 'ale', 'stout', 'wheat beer'],
-    'sherry': ['sherry', 'amontillado', 'oloroso', 'fino']
+    'sherry': ['sherry', 'amontillado', 'oloroso', 'fino'],
+    'perfume trees': ['perfume trees', 'hong kong gin', 'hk gin', 'cantonese botanical'],
+    'nip gin': ['n.i.p', 'nip gin', 'hong kong gin'],
+    'two moons': ['two moons', 'hong kong gin'],
+    'hong kong gin': ['hong kong gin', 'perfume trees', 'two moons', 'n.i.p'],
+    'yuk bing siu': ['yuk bing siu', 'cantonese', 'rice wine', 'mui kwai lo'],
+    'cantonese spirits': ['cantonese', 'yuk bing siu', 'mui kwai lo', 'shaoxing', 'baijiu'],
+    'fernet hunter': ['fernet hunter', 'fernet', 'amaro'],
+    'calvados': ['calvados', 'eau-de-vie', 'fruit brandy', 'pommeau'],
+    'eau-de-vie': ['eau-de-vie', 'calvados', 'fruit brandy', 'grappa']
   };
 
   const DEFAULT_CRAWL_FALLBACKS = {
     sg: ['jigger-and-pony', 'bop', 'side-door', 'cat-bite-club'],
     my: ['kl-penrose', 'kl-ps150', 'kl-cabinet-8', 'kl-lavantha'],
-    sh: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company']
+    sh: ['sh-speak-low', 'sh-coa', 'sh-bar-leone', 'sh-sober-company'],
+    hk: ['hk-bar-leone', 'hk-coa', 'hk-penicillin', 'hk-the-old-man']
   };
 
   function buildDefaultCrawls() {
